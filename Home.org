@@ -6,7 +6,7 @@ There are instructions for the installation of TimTam [[https://github.com/aezar
 
 ** Tutorials
 
-- [[https://github.com/aezarebski/timtam2/wiki/Tutorial-01][Tutorial 1]]
+- [[https://github.com/aezarebski/timtam2/wiki/Tutorial-1][Tutorial 1]]
 
 ** Glossary
 
