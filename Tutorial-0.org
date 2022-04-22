@@ -142,6 +142,10 @@ The plot of the number of infectious individuals through time along with the
 cumulative number of removed and sampled individuals is shown in the following
 Figure.
 
+[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-0-trajectories.png]]
+
 The neighbour-joining tree can be given to TempEst to assess if there is
 sufficient temporal signal for the sequences to be useful. Once an appropriate
 root has been chosen, it certainly looks like there is signal there.
+
+[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-0-tempest.png]]
