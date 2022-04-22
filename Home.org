@@ -6,6 +6,7 @@ There are instructions for the installation of TimTam [[https://github.com/aezar
 
 ** Tutorials
 
+- [[https://github.com/aezarebski/timtam2/wiki/Tutorial-0][Tutorial 0]] involves simulating data for subsequent tutorials
 - [[https://github.com/aezarebski/timtam2/wiki/Tutorial-1][Tutorial 1]]
 
 ** Glossary
