@@ -1,3 +1,75 @@
 #+title: Tutorial 1
 
-Sorry, this is not written yet.
+In this tutorial we will analyse some of the data from [[https://github.com/aezarebski/timtam2/wiki/Tutorial-0][Tutorial 0]]:
+[[https://github.com/aezarebski/timtam2/wiki/tutorial-0/sample-sequences.fasta][sample-sequences.fasta]]. The following figure shows the number of infections
+through time in the simulation.
+
+[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-0-trajectories.png]]
+
+* Creating the XML
+
+** Using BEAUti to partially generate the XML
+
+1. Launch the BEAUti application distributed with BEAST.
+2. From the File menu select "Import Alignment" and choose =sample-sequences.fasta=.
+3. In the Tip Dates tab select "Use tip dates" and use the "Auto-configure" button to extract these.
+4. In the Priors tab select the "Birth Death Skyline Serial" option.
+5. Set the clock rate to =0.001= and untick the estimation box.
+6. Again from the File menu select "Save As" and select a suitable name: =bdsky-template.xml=.
+
+** Edit the XML to use TimTam and report prevalence estimates
+
+1. Make a copy of =bdsky-template.xml= with a suitable name: =timtam.xml=.
+2. Adjust the =state= tag's parameters
+   - set the intial value of the origin to =50.0=.
+   - delete the parameters that are not needed: =becomeUninfectiousRate*=, =reproductiveNumber*=, and =samplingProportion*=
+   - add a birth rate parameter with a sensible =id= and initial value, e.g. =birthRate.t:sample-sequences= and =0.2=.
+3. Adjust the initial random tree to have a root height sitting between the origin and the time of the ealiest sample, e.g. ~rootHeight="40.0"~.
+4. Adjust the prior distribution so it looks like the snippet below.
+5. Add a scale operator for the birth rate and remove the unneeded operator tags:
+   - =StrictClockRateScaler.c:sample-sequences=
+   - =strictClockUpDownOperator.c:sample-sequences=
+   - =becomeUninfectiousRateScaler_BDSKY_Serial.t:sample-sequences=
+   - =reproductiveNumberScaler_BDSKY_Serial.t:sample-sequences=
+   - =samplingProportionScaler_BDSKY_Serial.t:sample-sequences=
+   - =updownBD_BDSKY_Serial.t:sample-sequences=
+6. Remove the unneeded log tags from the logger and add logs of the birth rate and an instance of the =TimTamLogger= to record the prevalence: ~<log id="TimTamLogger.t:sequences" spec="timtam.TimTamLogger" timtam="@TimTam.t:bds_output" />~.
+
+#+begin_src xml
+<distribution id="prior"
+              spec="util.CompoundDistribution">
+    <distribution id="TimTam.t:sample-sequences"
+                  spec="timtam.TimTam"
+                  lambda="@birthRate.t:sample-sequences"
+                  mu="0.092"
+                  psi="0.068"
+                  originTime="@origin_BDSKY_Serial.t:sample-sequences"
+                  tree="@Tree.t:sample-sequences" />
+    <prior id="originPrior_BDSKY_Serial.t:sample-sequences"
+           name="distribution"
+           x="@origin_BDSKY_Serial.t:sample-sequences">
+        <Gamma id="Gamma.1"
+               name="distr"
+               alpha="10.0"
+               beta="4.0" />
+    </prior>
+    <prior id="birthRatePrior.t:sample-sequences"
+           name="distribution"
+           x="@birthRate.t:sample-sequences">
+        <Gamma id="Gamma.2"
+               name="distr"
+               alpha="1.0"
+               beta="2.0" />
+    </prior>
+</distribution>
+#+end_src
+
+* MCMC and results
+
+There are a range of resources on methods for assessing the convergence and
+mixing of MCMC so we will not consider this here. Below we look at the estimates
+of the reproduction number and the prevalence of infection at the present.
+
+** Reproduction number
+
+** Prevalence of infection
