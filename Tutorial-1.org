@@ -68,8 +68,14 @@ through time in the simulation.
 
 There are a range of resources on methods for assessing the convergence and
 mixing of MCMC so we will not consider this here. Below we look at the estimates
-of the reproduction number and the prevalence of infection at the present.
+of the reproduction number and the prevalence of infection at the present. In
+the following figures the true value in the simulation is indicated by the solid
+vertical line.
 
 ** Reproduction number
 
+[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-1-reproduction-number.png]]
+
 ** Prevalence of infection
+
+[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-1-prevalence.png]]
