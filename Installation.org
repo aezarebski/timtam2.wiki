@@ -1,8 +1,19 @@
 #+title: Installation
 
-This package is not yet ready for [[https://compevol.github.io/CBAN/][CBAN]], but in the meantime you can still use it
-but you will need to compile it from source and install it on your machine. The
-following steps will achieve that.
+* Install with BEAUti
+
+1. Download and install [[http://www.beast2.org/][BEAST2]].
+2. Launch the BEAUti application distributed with BEAST.
+3. From the File menu select "Manage Packages".
+4. Click the "Package repositories" button at the bottom of the Package Manager dialog box.
+5. Select "Add URL" and enter the following URL: [[https://aezarebski.github.io/timtam/package.xml]].
+6. Click the "Done" button, then select "timtam" from the list of packages.
+7. Click the "Install/Upgrade" button. Once installation is complete, XML files using timtam can be run from BEAST2.
+
+* Building from source
+
+This option is primarily of interest for those interested in modifying the
+TimTam package.
 
 ** Create a directory for BEAST2 and TimTam
 
@@ -61,7 +72,7 @@ $ cd <path/to/foobar>
 #+end_example
 
 Remco Bouckaert has an [[https://www.beast2.org/2021/06/21/building-from-source.html][excellent blog post]] describing this process in more
-detail. _Don't forget to clear the Class Path in Beauti before looking for the
+detail. _Don't forget to clear the Class Path in BEAUti before looking for the
 package!_
 
 ** Test one of the example XML files runs
