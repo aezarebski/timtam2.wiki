@@ -82,7 +82,7 @@ simulation.
   json_input <- "bds_output.json"
   nexus_input <- "bds_output.nexus"
   nexus_lines <- readLines(nexus_input)
-  fasta_output <- "bds_output.fasta"
+  fasta_output <- "sample-sequences.fasta"
 
 
   transmission_tree <- read.nexus(nexus_input)
