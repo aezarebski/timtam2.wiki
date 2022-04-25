@@ -14,6 +14,8 @@ newick_output <- "bds-recon-tree.newick"
 nexus_output <- "bds-nj-tree.nexus"
 trajectory_fig_output <- "tutorial-0-trajectories.png"
 tempest_fig_output <- "tutorial-0-tempest.png"
+time_series_csv_output <- "aggregated-occurrences.csv"
+time_series_fig_output <- "tutorial-0-aggregated-occurrences.png"
 
 seq_length <- 1e4
 seq_rate <- 1e-3
@@ -95,5 +97,26 @@ fig <- ggplot(plot_df, aes(x = time, y = size, colour = population)) +
 
 ggsave(filename = trajectory_fig_output,
        plot = fig,
+       height = 10.5, width = 14.8,
+       units = "cm")
+
+occ_df <- data.frame(t = traj_data$t, cum_occ = traj_data$Z)
+occ_df$inst_occ <- c(0, diff(occ_df$cum_occ))
+agg_occs <- table(ceiling(occ_df[occ_df$inst_occ == 1, ]$t))
+agg_df <- data.frame(
+  time = as.integer(names(agg_occs)),
+  num_occ = as.integer(agg_occs)
+)
+
+write.table(x = agg_df,
+            file = time_series_csv_output,
+            sep = ",",
+            row.names = FALSE)
+
+agg_fig <- ggplot() +
+  geom_point(data = agg_df, mapping = aes(x = time, y = num_occ)) +
+  labs(x = "Time", y = "Number of occurrences")
+ggsave(filename = time_series_fig_output,
+       plot = agg_fig,
        height = 10.5, width = 14.8,
        units = "cm")
