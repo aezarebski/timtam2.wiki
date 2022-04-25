@@ -33,14 +33,12 @@ recon_tree$tip.label <- sprintf("%s_%f", recon_tree$tip.label, sample_times)
 
 write.tree(phy = recon_tree, file = newick_output)
 
-
 seqs <- simSeq(
   recon_tree,
   l = seq_length,
   rate = seq_rate,
   rootseq = seq_rootseq)
 write.phyDat(seqs, fasta_output, format = "fasta")
-
 
 demo_seqs <- as.character(seqs)
 root_mask <- as.logical(rbinom(n = seq_length, size = 1, prob = 0.1))
@@ -79,7 +77,6 @@ ggsave(filename = tempest_fig_output,
        plot = tempest_fig,
        height = 10.5, width = 14.8,
        units = "cm")
-
 
 traj_data <- read_json(json_input, simplifyVector = TRUE)
 plot_df <- data.frame(

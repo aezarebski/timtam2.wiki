@@ -7,59 +7,37 @@ birth-death-sampling process with MASTER. The parameters used are broadly
 consistent with previous estimates for SARS-CoV-2 with time measured in days.
 
 #+begin_src xml :tangle tutorial-0/birth-death-sampling.xml
-  <beast version='2.0'
-         namespace='master:master.model:master.steppers:master.conditions:master.postprocessors:master.outputs'>
-      <run spec="InheritanceTrajectory"
-           samplePopulationSizes="true"
-           simulationTime="40.0"
-           seed="2"
-           verbosity="1">
+  <beast version='2.0' namespace='master:master.model:master.steppers:master.conditions:master.postprocessors:master.outputs'>
+      <run spec="InheritanceTrajectory" samplePopulationSizes="true" simulationTime="40.0" seed="2" verbosity="1">
 
           <model spec="Model">
-              <population spec="Population"
-                          id="X"
-                          populationName="X" />
-              <population spec="Population"
-                          id="Y"
-                          populationName="Y" />
-              <population spec="Population"
-                          id="Z"
-                          populationName="Z" />
-              <reaction spec="Reaction"
-                        reactionName="infection"
-                        rate="0.185">
+              <population spec="Population" id="X" populationName="X" />
+              <population spec="Population" id="Y" populationName="Y" />
+              <population spec="Population" id="Z" populationName="Z" />
+              <reaction spec="Reaction" reactionName="infection" rate="0.185">
                   X -> 2X
               </reaction>
-              <reaction spec="Reaction"
-                        reactionName="removal"
-                        rate="0.092">
+              <reaction spec="Reaction" reactionName="death" rate="0.046">
+                  X -> 0
+              </reaction>
+              <reaction spec="Reaction" reactionName="sampling" rate="0.008">
                   X -> Y
               </reaction>
-              <reaction spec="Reaction"
-                        reactionName="sampling"
-                        rate="0.068">
+              <reaction spec="Reaction" reactionName="occurrence" rate="0.046">
                   X -> Z
               </reaction>
           </model>
 
           <initialState spec="InitState">
-              <populationSize spec="PopulationSize"
-                              population="@Y"
-                              size="0" />
-              <populationSize spec="PopulationSize"
-                              population="@Z"
-                              size="0" />
-              <lineageSeed spec="Individual"
-                           population="@X" />
+              <populationSize spec="PopulationSize" population="@Y" size="0" />
+              <populationSize spec="PopulationSize" population="@Z" size="0" />
+              <lineageSeed spec="Individual" population="@X" />
           </initialState>
 
-          <lineageEndCondition spec='LineageEndCondition'
-                               nLineages="0" />
+          <lineageEndCondition spec='LineageEndCondition' nLineages="0" />
 
-          <output spec='NexusOutput'
-                  fileName='bds_output.nexus' />
-          <output spec='JsonOutput'
-                  fileName='bds_output.json' />
+          <output spec='NexusOutput' fileName='bds_output.nexus' />
+          <output spec='JsonOutput' fileName='bds_output.json' />
       </run>
   </beast>
 #+end_src
@@ -83,46 +61,101 @@ simulation.
   nexus_input <- "bds_output.nexus"
   nexus_lines <- readLines(nexus_input)
   fasta_output <- "sample-sequences.fasta"
+  newick_output <- "bds-recon-tree.newick"
+  nexus_output <- "bds-nj-tree.nexus"
+  trajectory_fig_output <- "tutorial-0-trajectories.png"
+  tempest_fig_output <- "tutorial-0-tempest.png"
 
+  seq_length <- 1e4
+  seq_rate <- 1e-3
+  seq_rootseq <- sample(c("a", "c", "t", "g"), size = seq_length, replace = TRUE)
 
   transmission_tree <- read.nexus(nexus_input)
 
-  sampling_tip_regex <- "\\d+(?=\\[\\&type=\"X\",reaction=\"sampling\"?)"
-  sampling_tips <-
-    as.integer(str_extract_all(nexus_lines, sampling_tip_regex)[[4]])
+#+end_src
 
-  prevalence <- length(drop.fossil(transmission_tree)$tip.label)
-  recon_tree <- keep.tip(phy = transmission_tree, tip = sampling_tips)
+We need to extract the sampling times from the nexus file so that they do not
+get lost when we subsample the tree to get the reconstructed tree.
 
-  num_samples <- length(sampling_tips)
-  sample_times <- head(node.depth.edgelength(recon_tree), num_samples)
+#+begin_src R :tangle tutorial-0/post-processing.R
+  sampling_tip_regex <-
+    "(\\d+)\\[\\&type=\"X\",reaction=\"sampling\",time=([0-9.]+)\\]"
+  sample_ixs_and_times <- str_match_all(nexus_lines, sampling_tip_regex)[[4]]
+  sample_tips <- as.integer(sample_ixs_and_times[, 2])
+  sample_times <- as.numeric(sample_ixs_and_times[, 3])
+  num_samples <- length(sample_tips)
+
+  recon_tree <- keep.tip(phy = transmission_tree, tip = sample_tips)
   recon_tree$tip.label <- sprintf("%s_%f", recon_tree$tip.label, sample_times)
 
-  write.tree(phy = recon_tree, file = "bds-recon-tree.newick")
+  write.tree(phy = recon_tree, file = newick_output)
 
-  seqs <- simSeq(recon_tree, l = 1e4, rate = 1e-3)
+  seqs <- simSeq(
+    recon_tree,
+    l = seq_length,
+    rate = seq_rate,
+    rootseq = seq_rootseq)
   write.phyDat(seqs, fasta_output, format = "fasta")
 
+#+end_src
+
+We can use the known root sequence to root a neightbour-joinging tree and then
+examine the TempEst style regression to see how informative out sequences are.
+The result is here:
+
+[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-0-tempest.png]]
+
+#+begin_src R :tangle tutorial-0/post-processing.R
   demo_seqs <- as.character(seqs)
-  simple_distances <- matrix(0, num_samples, num_samples)
-  rownames(simple_distances) <- recon_tree$tip.label
-  colnames(simple_distances) <- recon_tree$tip.label
-  for (ix in 1:(num_samples - 1)) {
-    for (jx in ix:num_samples) {
-      jac <- sum(demo_seqs[ix, ] != demo_seqs[jx,])
+  root_mask <- as.logical(rbinom(n = seq_length, size = 1, prob = 0.1))
+  outgroup_seq <- seq_rootseq
+  outgroup_seq[root_mask] <- "a"
+  demo_seqs <- rbind(as.character(seqs), outgroup_seq)
+  simple_distances <- matrix(0, num_samples + 1, num_samples + 1)
+  rownames(simple_distances) <- c(recon_tree$tip.label, "outgroup")
+  colnames(simple_distances) <- c(recon_tree$tip.label, "outgroup")
+  for (ix in 1:num_samples) {
+    for (jx in ix:(num_samples + 1)) {
+      jac <- sum(demo_seqs[ix, ] != demo_seqs[jx, ])
       simple_distances[ix, jx] <- jac
       simple_distances[jx, ix] <- jac
     }
   }
   demo_nj <- nj(simple_distances)
-  write.nexus(demo_nj, file = "bds-nj-tree.nexus")
+  demo_nj_rooted <- root(
+    phy = demo_nj,
+    outgroup = "outgroup",
+    resolve.root = TRUE)
+  demo_nj_pruned <- drop.tip(demo_nj_rooted, "outgroup")
 
+  write.nexus(demo_nj_pruned, file = nexus_output)
+  tempest_df <- data.frame(
+    node_depths = head(node.depth.edgelength(demo_nj_pruned), num_samples),
+    sample_times = sample_times
+  )
+  tempest_fig <- ggplot(tempest_df, aes(x = sample_times, y = node_depths)) +
+    geom_point() +
+    geom_smooth(method = "lm") +
+    xlim(c(0, max(tempest_df$sample_times) * 1.05)) +
+    ylim(c(0, max(tempest_df$node_depths) * 1.05)) +
+    labs(x = "Sampling time", y = "Root-to-tip length")
+  ggsave(filename = tempest_fig_output,
+         plot = tempest_fig,
+         height = 10.5, width = 14.8,
+         units = "cm")
+
+#+end_src
+
+Finally, we can plot the trajectories of the population sizes which are exported
+by MASTER.
+
+#+begin_src R :tangle tutorial-0/post-processing.R
   traj_data <- read_json(json_input, simplifyVector = TRUE)
   plot_df <- data.frame(
     time = traj_data$t,
     infectious = traj_data$X,
-    removed = traj_data$Y,
-    sampled = traj_data$Z
+    samples = traj_data$Y,
+    occurrences = traj_data$Z
   ) |> melt(
          id.vars = "time",
          variable.name = "population",
@@ -132,7 +165,7 @@ simulation.
     geom_line() +
     labs(x = "Time", y = NULL, colour = "Population")
 
-  ggsave(filename = "tutorial-0-trajectories.png",
+  ggsave(filename = trajectory_fig_output,
          plot = fig,
          height = 10.5, width = 14.8,
          units = "cm")
@@ -144,8 +177,47 @@ Figure.
 
 [[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-0-trajectories.png]]
 
-The neighbour-joining tree can be given to TempEst to assess if there is
-sufficient temporal signal for the sequences to be useful. Once an appropriate
-root has been chosen, it certainly looks like there is signal there.
+There is a build script to run this process here. For future reference, note
+that it assumes there is a =lib/beast.jar= file available.
 
-[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-0-tempest.png]]
+#+begin_src xml :tangle tutorial-0/build.xml
+  <project name="timtam-tutorial-0" basedir="." default="run">
+
+      <property name="lib.dir" value="lib" />
+
+      <path id="classpath">
+          <fileset dir="${lib.dir}" includes="**/*.jar"/>
+      </path>
+
+      <target name="mastersimulation">
+          <echo>Running the MASTER simulation...</echo>
+          <java fork="true" classname="beast.app.beastapp.BeastMain">
+              <classpath>
+                  <path refid="classpath"/>
+              </classpath>
+              <arg path="birth-death-sampling.xml" />
+          </java>
+          <echo>Finished the MASTER simulation</echo>
+      </target>
+
+      <target name="postprocessing">
+          <echo>Post-processing the simulation data...</echo>
+          <exec executable="Rscript">
+              <arg path="post-processing.R" />
+          </exec>
+          <echo>Finished the post-processing</echo>
+      </target>
+
+      <target name="run" depends="mastersimulation,postprocessing" />
+
+      <target name="clean">
+          <delete file="bds_output.json" />
+          <delete file="bds_output.nexus" />
+          <delete file="sample-sequences.fasta" />
+          <delete file="bds-recon-tree.newick" />
+          <delete file="bds-nj-tree.nexus" />
+          <delete file="tutorial-0-tempest.png" />
+          <delete file="tutorial-0-trajectories.png" />
+      </target>
+  </project>
+#+end_src
