@@ -10,46 +10,83 @@ json_input <- "bds_output.json"
 nexus_input <- "bds_output.nexus"
 nexus_lines <- readLines(nexus_input)
 fasta_output <- "sample-sequences.fasta"
+newick_output <- "bds-recon-tree.newick"
+nexus_output <- "bds-nj-tree.nexus"
+trajectory_fig_output <- "tutorial-0-trajectories.png"
+tempest_fig_output <- "tutorial-0-tempest.png"
 
+seq_length <- 1e4
+seq_rate <- 1e-3
+seq_rootseq <- sample(c("a", "c", "t", "g"), size = seq_length, replace = TRUE)
 
 transmission_tree <- read.nexus(nexus_input)
 
-sampling_tip_regex <- "\\d+(?=\\[\\&type=\"X\",reaction=\"sampling\"?)"
-sampling_tips <-
-  as.integer(str_extract_all(nexus_lines, sampling_tip_regex)[[4]])
+sampling_tip_regex <-
+  "(\\d+)\\[\\&type=\"X\",reaction=\"sampling\",time=([0-9.]+)\\]"
+sample_ixs_and_times <- str_match_all(nexus_lines, sampling_tip_regex)[[4]]
+sample_tips <- as.integer(sample_ixs_and_times[, 2])
+sample_times <- as.numeric(sample_ixs_and_times[, 3])
+num_samples <- length(sample_tips)
 
-prevalence <- length(drop.fossil(transmission_tree)$tip.label)
-recon_tree <- keep.tip(phy = transmission_tree, tip = sampling_tips)
-
-num_samples <- length(sampling_tips)
-sample_times <- head(node.depth.edgelength(recon_tree), num_samples)
+recon_tree <- keep.tip(phy = transmission_tree, tip = sample_tips)
 recon_tree$tip.label <- sprintf("%s_%f", recon_tree$tip.label, sample_times)
 
-write.tree(phy = recon_tree, file = "bds-recon-tree.newick")
+write.tree(phy = recon_tree, file = newick_output)
 
-seqs <- simSeq(recon_tree, l = 1e4, rate = 1e-3)
+
+seqs <- simSeq(
+  recon_tree,
+  l = seq_length,
+  rate = seq_rate,
+  rootseq = seq_rootseq)
 write.phyDat(seqs, fasta_output, format = "fasta")
 
+
 demo_seqs <- as.character(seqs)
-simple_distances <- matrix(0, num_samples, num_samples)
-rownames(simple_distances) <- recon_tree$tip.label
-colnames(simple_distances) <- recon_tree$tip.label
-for (ix in 1:(num_samples - 1)) {
-  for (jx in ix:num_samples) {
-    jac <- sum(demo_seqs[ix, ] != demo_seqs[jx,])
+root_mask <- as.logical(rbinom(n = seq_length, size = 1, prob = 0.1))
+outgroup_seq <- seq_rootseq
+outgroup_seq[root_mask] <- "a"
+demo_seqs <- rbind(as.character(seqs), outgroup_seq)
+simple_distances <- matrix(0, num_samples + 1, num_samples + 1)
+rownames(simple_distances) <- c(recon_tree$tip.label, "outgroup")
+colnames(simple_distances) <- c(recon_tree$tip.label, "outgroup")
+for (ix in 1:num_samples) {
+  for (jx in ix:(num_samples + 1)) {
+    jac <- sum(demo_seqs[ix, ] != demo_seqs[jx, ])
     simple_distances[ix, jx] <- jac
     simple_distances[jx, ix] <- jac
   }
 }
 demo_nj <- nj(simple_distances)
-write.nexus(demo_nj, file = "bds-nj-tree.nexus")
+demo_nj_rooted <- root(
+  phy = demo_nj,
+  outgroup = "outgroup",
+  resolve.root = TRUE)
+demo_nj_pruned <- drop.tip(demo_nj_rooted, "outgroup")
+
+write.nexus(demo_nj_pruned, file = nexus_output)
+tempest_df <- data.frame(
+  node_depths = head(node.depth.edgelength(demo_nj_pruned), num_samples),
+  sample_times = sample_times
+)
+tempest_fig <- ggplot(tempest_df, aes(x = sample_times, y = node_depths)) +
+  geom_point() +
+  geom_smooth(method = "lm") +
+  xlim(c(0, max(tempest_df$sample_times) * 1.05)) +
+  ylim(c(0, max(tempest_df$node_depths) * 1.05)) +
+  labs(x = "Sampling time", y = "Root-to-tip length")
+ggsave(filename = tempest_fig_output,
+       plot = tempest_fig,
+       height = 10.5, width = 14.8,
+       units = "cm")
+
 
 traj_data <- read_json(json_input, simplifyVector = TRUE)
 plot_df <- data.frame(
   time = traj_data$t,
   infectious = traj_data$X,
-  removed = traj_data$Y,
-  sampled = traj_data$Z
+  samples = traj_data$Y,
+  occurrences = traj_data$Z
 ) |> melt(
        id.vars = "time",
        variable.name = "population",
@@ -59,7 +96,7 @@ fig <- ggplot(plot_df, aes(x = time, y = size, colour = population)) +
   geom_line() +
   labs(x = "Time", y = NULL, colour = "Population")
 
-ggsave(filename = "tutorial-0-trajectories.png",
+ggsave(filename = trajectory_fig_output,
        plot = fig,
        height = 10.5, width = 14.8,
        units = "cm")
