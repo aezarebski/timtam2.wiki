@@ -1,0 +1,55 @@
+<beast version='2.0'
+       namespace='master:master.model:master.steppers:master.conditions:master.postprocessors:master.outputs'>
+    <run spec="InheritanceTrajectory"
+         samplePopulationSizes="true"
+         simulationTime="40.0"
+         seed="2"
+         verbosity="1">
+
+        <model spec="Model">
+            <population spec="Population"
+                        id="X"
+                        populationName="X" />
+            <population spec="Population"
+                        id="Y"
+                        populationName="Y" />
+            <population spec="Population"
+                        id="Z"
+                        populationName="Z" />
+            <reaction spec="Reaction"
+                      reactionName="infection"
+                      rate="0.185">
+                X -> 2X
+            </reaction>
+            <reaction spec="Reaction"
+                      reactionName="removal"
+                      rate="0.092">
+                X -> Y
+            </reaction>
+            <reaction spec="Reaction"
+                      reactionName="sampling"
+                      rate="0.068">
+                X -> Z
+            </reaction>
+        </model>
+
+        <initialState spec="InitState">
+            <populationSize spec="PopulationSize"
+                            population="@Y"
+                            size="0" />
+            <populationSize spec="PopulationSize"
+                            population="@Z"
+                            size="0" />
+            <lineageSeed spec="Individual"
+                         population="@X" />
+        </initialState>
+
+        <lineageEndCondition spec='LineageEndCondition'
+                             nLineages="0" />
+
+        <output spec='NexusOutput'
+                fileName='bds_output.nexus' />
+        <output spec='JsonOutput'
+                fileName='bds_output.json' />
+    </run>
+</beast>
