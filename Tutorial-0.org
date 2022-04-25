@@ -65,6 +65,8 @@ simulation.
   nexus_output <- "bds-nj-tree.nexus"
   trajectory_fig_output <- "tutorial-0-trajectories.png"
   tempest_fig_output <- "tutorial-0-tempest.png"
+  time_series_csv_output <- "aggregated-occurrences.csv"
+  time_series_fig_output <- "tutorial-0-aggregated-occurrences.png"
 
   seq_length <- 1e4
   seq_rate <- 1e-3
@@ -176,6 +178,34 @@ cumulative number of removed and sampled individuals is shown in the following
 Figure.
 
 [[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-0-trajectories.png]]
+
+We are also interested in time series of daily occurrence events which can be
+computed with the following snippet and figure.
+
+[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-0-aggregated-occurrences.png]]
+
+#+begin_src R :tangle tutorial-0/post-processing.R
+  occ_df <- data.frame(t = traj_data$t, cum_occ = traj_data$Z)
+  occ_df$inst_occ <- c(0, diff(occ_df$cum_occ))
+  agg_occs <- table(ceiling(occ_df[occ_df$inst_occ == 1, ]$t))
+  agg_df <- data.frame(
+    time = as.integer(names(agg_occs)),
+    num_occ = as.integer(agg_occs)
+  )
+
+  write.table(x = agg_df,
+              file = time_series_csv_output,
+              sep = ",",
+              row.names = FALSE)
+
+  agg_fig <- ggplot() +
+    geom_point(data = agg_df, mapping = aes(x = time, y = num_occ)) +
+    labs(x = "Time", y = "Number of occurrences")
+  ggsave(filename = time_series_fig_output,
+         plot = agg_fig,
+         height = 10.5, width = 14.8,
+         units = "cm")
+#+end_src
 
 There is a build script to run this process here. For future reference, note
 that it assumes there is a =lib/beast.jar= file available.
