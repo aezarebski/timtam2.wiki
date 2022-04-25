@@ -4,6 +4,7 @@ library(phangorn)
 library(ggplot2)
 library(jsonlite)
 library(reshape2)
+library(dplyr)
 set.seed(1)
 
 json_input <- "bds_output.json"
@@ -108,13 +109,18 @@ agg_df <- data.frame(
   num_occ = as.integer(agg_occs)
 )
 
-write.table(x = agg_df,
+padding_df <- data.frame(time = seq.int(max(agg_df$time)), empty_obs = 0)
+filled_agg_df <- full_join(x = padding_df, y = agg_df, by = "time") |>
+  mutate(size = ifelse(is.na(num_occ), empty_obs, num_occ)) |>
+  select(time, size)
+
+write.table(x = filled_agg_df,
             file = time_series_csv_output,
             sep = ",",
             row.names = FALSE)
 
 agg_fig <- ggplot() +
-  geom_point(data = agg_df, mapping = aes(x = time, y = num_occ)) +
+  geom_point(data = filled_agg_df, mapping = aes(x = time, y = size)) +
   labs(x = "Time", y = "Number of occurrences")
 ggsave(filename = time_series_fig_output,
        plot = agg_fig,
