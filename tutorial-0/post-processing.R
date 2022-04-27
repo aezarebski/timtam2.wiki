@@ -1,12 +1,14 @@
 library(ape)
-library(dplyr)
+suppressPackageStartupMessages(library(dplyr))
 library(stringr)
 library(phangorn)
 library(ggplot2)
 library(jsonlite)
 library(reshape2)
+library(xml2)
 set.seed(1)
 
+master_xml <- "birth-death-sampling.xml"
 json_input <- "bds_output.json"
 nexus_input <- "bds_output.nexus"
 nexus_lines <- readLines(nexus_input)
@@ -19,7 +21,7 @@ time_series_csv_output <- "aggregated-occurrences.csv"
 time_series_fig_output <- "tutorial-0-aggregated-occurrences.png"
 
 seq_length <- 1e4
-seq_rate <- 1e-3
+seq_rate <- 1e-3 / 365 # out unit of time is days.
 seq_rootseq <- sample(c("a", "c", "t", "g"), size = seq_length, replace = TRUE)
 
 transmission_tree <- read.nexus(nexus_input)
@@ -44,7 +46,7 @@ seqs <- simSeq(
 write.phyDat(seqs, fasta_output, format = "fasta")
 
 demo_seqs <- as.character(seqs)
-root_mask <- as.logical(rbinom(n = seq_length, size = 1, prob = 0.1))
+root_mask <- as.logical(rbinom(n = seq_length, size = 1, prob = 0.01))
 outgroup_seq <- seq_rootseq
 outgroup_seq[root_mask] <- "a"
 demo_seqs <- rbind(as.character(seqs), outgroup_seq)
@@ -72,7 +74,7 @@ tempest_df <- data.frame(
 )
 tempest_fig <- ggplot(tempest_df, aes(x = sample_times, y = node_depths)) +
   geom_point() +
-  geom_smooth(method = "lm") +
+  geom_smooth(method = "lm", formula = "y ~ x", fullrange = TRUE, se = FALSE) +
   xlim(c(0, max(tempest_df$sample_times) * 1.05)) +
   ylim(c(0, max(tempest_df$node_depths) * 1.05)) +
   labs(x = "Sampling time", y = "Root-to-tip length")
@@ -119,8 +121,29 @@ write.table(x = filled_agg_df,
             sep = ",",
             row.names = FALSE)
 
+master_config <- read_xml(master_xml)
+
+read_rate <- function(rn) {
+  xp <- sprintf("//reaction[@reactionName='%s']", rn)
+  master_config |>
+    xml_find_first(xpath = xp) |>
+    xml_attr("rate") |>
+    as.numeric()
+}
+
+infection_rate <- read_rate("infection")
+death_rate <- read_rate("death")
+sampling_rate <- read_rate("sampling")
+occurrence_rate <- read_rate("occurrence")
+net_removal_rate <- death_rate + sampling_rate + occurrence_rate
+exp_t <- seq(0, max(agg_df$time), length.out = 100)
+exp_df <- data.frame(
+  x = exp_t,
+  y = (occurrence_rate / net_removal_rate) * exp((infection_rate - net_removal_rate) * exp_t)
+)
 agg_fig <- ggplot() +
   geom_point(data = filled_agg_df, mapping = aes(x = time, y = size)) +
+  geom_line(data = exp_df, mapping = aes(x = x, y = y)) +
   labs(x = "Time", y = "Number of occurrences")
 ggsave(filename = time_series_fig_output,
        plot = agg_fig,
