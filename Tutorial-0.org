@@ -50,6 +50,7 @@ simulation.
 
 #+begin_src R :tangle tutorial-0/post-processing.R
   library(ape)
+  library(dplyr)
   library(stringr)
   library(phangorn)
   library(ggplot2)
@@ -193,13 +194,18 @@ computed with the following snippet and figure.
     num_occ = as.integer(agg_occs)
   )
 
-  write.table(x = agg_df,
+  padding_df <- data.frame(time = seq.int(max(agg_df$time)), empty_obs = 0)
+  filled_agg_df <- full_join(x = padding_df, y = agg_df, by = "time") |>
+    mutate(size = ifelse(is.na(num_occ), empty_obs, num_occ)) |>
+    select(time, size)
+
+  write.table(x = filled_agg_df,
               file = time_series_csv_output,
               sep = ",",
               row.names = FALSE)
 
   agg_fig <- ggplot() +
-    geom_point(data = agg_df, mapping = aes(x = time, y = num_occ)) +
+    geom_point(data = filled_agg_df, mapping = aes(x = time, y = size)) +
     labs(x = "Time", y = "Number of occurrences")
   ggsave(filename = time_series_fig_output,
          plot = agg_fig,
@@ -241,11 +247,13 @@ that it assumes there is a =lib/beast.jar= file available.
       <target name="run" depends="mastersimulation,postprocessing" />
 
       <target name="clean">
+          <delete file="aggregated-occurrences.csv" />
           <delete file="bds_output.json" />
           <delete file="bds_output.nexus" />
           <delete file="sample-sequences.fasta" />
           <delete file="bds-recon-tree.newick" />
           <delete file="bds-nj-tree.nexus" />
+          <delete file="tutorial-0-aggregated-occurrences.png" />
           <delete file="tutorial-0-tempest.png" />
           <delete file="tutorial-0-trajectories.png" />
       </target>
