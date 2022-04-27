@@ -1,5 +1,7 @@
 #+title: Tutorial 0
 
+* Simulating an epidemic with MASTER
+
 For the following tutorials we need some data to work with. We can use MASTER to
 simulate from a birth-death-sampling process and then use this as the basis for
 subsequent tutorials. The following script shows how to simulate from the
@@ -8,7 +10,7 @@ consistent with previous estimates for SARS-CoV-2 with time measured in days.
 
 #+begin_src xml :tangle tutorial-0/birth-death-sampling.xml
   <beast version='2.0' namespace='master:master.model:master.steppers:master.conditions:master.postprocessors:master.outputs'>
-      <run spec="InheritanceTrajectory" samplePopulationSizes="true" simulationTime="40.0" seed="2" verbosity="1">
+      <run spec="InheritanceTrajectory" samplePopulationSizes="true" simulationTime="60.0" seed="2" verbosity="1">
 
           <model spec="Model">
               <population spec="Population" id="X" populationName="X" />
@@ -42,22 +44,28 @@ consistent with previous estimates for SARS-CoV-2 with time measured in days.
   </beast>
 #+end_src
 
+* Simulating the evolutionary process
+
 This simulation returns the timing of events in the process and a phylogeny
 describing the resulting transmission tree. The following R code will subset
 this to the reconstructed tree and simulate some sequences on this tree. It also
 makes a simple neighbour-joining estimate of the tree and a plot of the
 simulation.
 
+We start by configuring the post-processing.
+
 #+begin_src R :tangle tutorial-0/post-processing.R
   library(ape)
-  library(dplyr)
+  suppressPackageStartupMessages(library(dplyr))
   library(stringr)
   library(phangorn)
   library(ggplot2)
   library(jsonlite)
   library(reshape2)
+  library(xml2)
   set.seed(1)
 
+  master_xml <- "birth-death-sampling.xml"
   json_input <- "bds_output.json"
   nexus_input <- "bds_output.nexus"
   nexus_lines <- readLines(nexus_input)
@@ -70,17 +78,16 @@ simulation.
   time_series_fig_output <- "tutorial-0-aggregated-occurrences.png"
 
   seq_length <- 1e4
-  seq_rate <- 1e-3
+  seq_rate <- 1e-3 / 365 # out unit of time is days.
   seq_rootseq <- sample(c("a", "c", "t", "g"), size = seq_length, replace = TRUE)
-
-  transmission_tree <- read.nexus(nexus_input)
-
 #+end_src
 
 We need to extract the sampling times from the nexus file so that they do not
 get lost when we subsample the tree to get the reconstructed tree.
 
 #+begin_src R :tangle tutorial-0/post-processing.R
+  transmission_tree <- read.nexus(nexus_input)
+
   sampling_tip_regex <-
     "(\\d+)\\[\\&type=\"X\",reaction=\"sampling\",time=([0-9.]+)\\]"
   sample_ixs_and_times <- str_match_all(nexus_lines, sampling_tip_regex)[[4]]
@@ -99,7 +106,6 @@ get lost when we subsample the tree to get the reconstructed tree.
     rate = seq_rate,
     rootseq = seq_rootseq)
   write.phyDat(seqs, fasta_output, format = "fasta")
-
 #+end_src
 
 We can use the known root sequence to root a neightbour-joinging tree and then
@@ -110,7 +116,7 @@ The result is here:
 
 #+begin_src R :tangle tutorial-0/post-processing.R
   demo_seqs <- as.character(seqs)
-  root_mask <- as.logical(rbinom(n = seq_length, size = 1, prob = 0.1))
+  root_mask <- as.logical(rbinom(n = seq_length, size = 1, prob = 0.01))
   outgroup_seq <- seq_rootseq
   outgroup_seq[root_mask] <- "a"
   demo_seqs <- rbind(as.character(seqs), outgroup_seq)
@@ -138,7 +144,7 @@ The result is here:
   )
   tempest_fig <- ggplot(tempest_df, aes(x = sample_times, y = node_depths)) +
     geom_point() +
-    geom_smooth(method = "lm") +
+    geom_smooth(method = "lm", formula = "y ~ x", fullrange = TRUE, se = FALSE) +
     xlim(c(0, max(tempest_df$sample_times) * 1.05)) +
     ylim(c(0, max(tempest_df$node_depths) * 1.05)) +
     labs(x = "Sampling time", y = "Root-to-tip length")
@@ -146,7 +152,6 @@ The result is here:
          plot = tempest_fig,
          height = 10.5, width = 14.8,
          units = "cm")
-
 #+end_src
 
 Finally, we can plot the trajectories of the population sizes which are exported
@@ -181,7 +186,8 @@ Figure.
 [[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-0-trajectories.png]]
 
 We are also interested in time series of daily occurrence events which can be
-computed with the following snippet and figure.
+computed with the following snippet and figure. The solid line shows the
+expected number of daily occurrences under the mean-field approximation.
 
 [[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-0-aggregated-occurrences.png]]
 
@@ -204,8 +210,29 @@ computed with the following snippet and figure.
               sep = ",",
               row.names = FALSE)
 
+  master_config <- read_xml(master_xml)
+
+  read_rate <- function(rn) {
+    xp <- sprintf("//reaction[@reactionName='%s']", rn)
+    master_config |>
+      xml_find_first(xpath = xp) |>
+      xml_attr("rate") |>
+      as.numeric()
+  }
+
+  infection_rate <- read_rate("infection")
+  death_rate <- read_rate("death")
+  sampling_rate <- read_rate("sampling")
+  occurrence_rate <- read_rate("occurrence")
+  net_removal_rate <- death_rate + sampling_rate + occurrence_rate
+  exp_t <- seq(0, max(agg_df$time), length.out = 100)
+  exp_df <- data.frame(
+    x = exp_t,
+    y = (occurrence_rate / net_removal_rate) * exp((infection_rate - net_removal_rate) * exp_t)
+  )
   agg_fig <- ggplot() +
     geom_point(data = filled_agg_df, mapping = aes(x = time, y = size)) +
+    geom_line(data = exp_df, mapping = aes(x = x, y = y)) +
     labs(x = "Time", y = "Number of occurrences")
   ggsave(filename = time_series_fig_output,
          plot = agg_fig,
