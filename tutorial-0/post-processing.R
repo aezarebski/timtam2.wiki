@@ -75,8 +75,8 @@ tempest_df <- data.frame(
 tempest_fig <- ggplot(tempest_df, aes(x = sample_times, y = node_depths)) +
   geom_point() +
   geom_smooth(method = "lm", formula = "y ~ x", fullrange = TRUE, se = FALSE) +
-  xlim(c(0, max(tempest_df$sample_times) * 1.05)) +
-  ylim(c(0, max(tempest_df$node_depths) * 1.05)) +
+  xlim(c(0 - max(tempest_df$sample_times) * 0.05, max(tempest_df$sample_times) * 1.05)) +
+  ylim(c(0 - max(tempest_df$node_depths) * 0.05, max(tempest_df$node_depths) * 1.05)) +
   labs(x = "Sampling time", y = "Root-to-tip length")
 ggsave(filename = tempest_fig_output,
        plot = tempest_fig,
