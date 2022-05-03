@@ -19,6 +19,8 @@ trajectory_fig_output <- "tutorial-0-trajectories.png"
 tempest_fig_output <- "tutorial-0-tempest.png"
 time_series_csv_output <- "aggregated-occurrences.csv"
 time_series_fig_output <- "tutorial-0-aggregated-occurrences.png"
+plot_data_json_output <- "tutorial-0-plot-data.json"
+plot_data <- list()
 
 seq_length <- 1e4
 seq_rate <- 1e-3 / 365 # out unit of time is days.
@@ -72,11 +74,14 @@ tempest_df <- data.frame(
   node_depths = head(node.depth.edgelength(demo_nj_pruned), num_samples),
   sample_times = sample_times
 )
+plot_data$tempest <- list(data = tempest_df)
 tempest_fig <- ggplot(tempest_df, aes(x = sample_times, y = node_depths)) +
   geom_point() +
   geom_smooth(method = "lm", formula = "y ~ x", fullrange = TRUE, se = FALSE) +
-  xlim(c(0 - max(tempest_df$sample_times) * 0.05, max(tempest_df$sample_times) * 1.05)) +
-  ylim(c(0 - max(tempest_df$node_depths) * 0.05, max(tempest_df$node_depths) * 1.05)) +
+  xlim(c(0 - max(tempest_df$sample_times) * 0.05,
+         max(tempest_df$sample_times) * 1.05)) +
+  ylim(c(0 - max(tempest_df$node_depths) * 0.05,
+         max(tempest_df$node_depths) * 1.05)) +
   labs(x = "Sampling time", y = "Root-to-tip length")
 ggsave(filename = tempest_fig_output,
        plot = tempest_fig,
@@ -149,3 +154,9 @@ ggsave(filename = time_series_fig_output,
        plot = agg_fig,
        height = 10.5, width = 14.8,
        units = "cm")
+
+jsonlite::write_json(
+            x = plot_data,
+            path = plot_data_json_output,
+            auto_unbox = T
+          )
