@@ -1,5 +1,5 @@
 <beast version='2.0' namespace='master:master.model:master.steppers:master.conditions:master.postprocessors:master.outputs'>
-    <run spec="InheritanceTrajectory" samplePopulationSizes="true" simulationTime="60.0" seed="2" verbosity="1">
+    <run spec="InheritanceTrajectory" samplePopulationSizes="true" simulationTime="70.0" seed="2" verbosity="1">
 
         <model spec="Model">
             <population spec="Population" id="X" populationName="X" />

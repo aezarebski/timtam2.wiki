@@ -1,59 +1,108 @@
-library(ggplot2)
 library(dplyr)
+library(reshape2)
+library(ggplot2)
+library(magrittr)
+library(purrr)
+library(jsonlite)
+library(xml2)
 
-read_beast2_log <- function(filename) {
-  read.csv(filename, sep = "\t", comment.char = "#")
+rates_output_file <- "bdsky-rates-with-data.xml"
+timtam_with_ts_output_file <- "timtam-with-data-and-time-series.xml"
+master_xml <- "birth-death-sampling.xml"
+bdsky_log <- "bdsky-rates.log"
+timtam_log <- "timtam-with-ts.log"
+num_to_burn <- 100
+plot_data_json_output <- "tutorial-1-plot-data.json"
+plot_data <- list()
+params_png <- "tutorial-1-marginals.png"
+prev_png <- "tutorial-1-prevalence.png"
+
+true_death_rate <- master_xml |>
+  read_xml() |>
+  xml_find_first(xpath = "//reaction[@reactionName='death']") |>
+  xml_attr("rate") |> as.numeric()
+true_occ_rate <- master_xml |>
+  read_xml() |>
+  xml_find_first(xpath = "//reaction[@reactionName='occurrence']") |>
+  xml_attr("rate") |> as.numeric()
+
+read_beast2_log <- function(filename, burn=0) {
+  y <- read.csv(filename, sep = "\t", comment.char = "#")
+  return(tail(y, nrow(y) - burn))
 }
 
-log_file <- "sample-sequences.log"
-
-mcmc_df <- read_beast2_log(log_file)
-
-death_rate <- 0.092
-sampling_rate <- 0.068
-true_birth_rate <- 0.185
-true_prevalence <- 7
-
-mcmc_df <- log_file |>
-  read_beast2_log() |>
+bdsky_post <- bdsky_log |>
+  read_beast2_log(burn = num_to_burn) |>
   mutate(
-    r_naught = birthRate / (death_rate + sampling_rate),
-    prev_nb_mean = TimTam.prevalence.mean,
-    prev_nb_size = ((TimTam.prevalence.mean ^ 2) /
-                    (TimTam.prevalence.variance - TimTam.prevalence.mean))
+    r0 = birthRate / (samplingRate + true_death_rate + true_occ_rate),
+    model = "bdsky"
   ) |>
-  select(r_naught, prev_nb_mean, prev_nb_size)
+  rename(clock_rate = clockRate) |>
+  select(origin, r0, clock_rate, model) |>
+  melt(id.vars = c("model"))
+
+timtam_post <- timtam_log |>
+  read_beast2_log(burn = num_to_burn) |>
+  mutate(
+    r0 = birthRate / (samplingRate + true_death_rate + nuProb),
+    model = "timtam"
+  ) |>
+  rename(clock_rate = clockRate) |>
+  select(origin, r0, clock_rate, model) |>
+  melt(id.vars = c("model"))
+
+plot_df <- rbind(bdsky_post, timtam_post)
+
+params_fig <- ggplot() +
+  geom_histogram(
+    data = filter(plot_df, variable != "clock_rate"),
+    mapping = aes(x = value),
+    bins = 20
+  ) +
+  facet_grid(model ~ variable, scales = "free")
+
+ggsave(filename = params_png,
+       plot = params_fig,
+       height = 14.8, width = 21.0,
+       units = "cm")
+
+plot_data$posterior_marginals <- list(data = plot_df)
+
+
+
+prev_helper <- timtam_log |>
+  read_beast2_log(burn = num_to_burn) |>
+  mutate(
+    prev_nb_mean = treePrior..t0.sequences.prevalence.mean,
+    prev_nb_size = ((treePrior..t0.sequences.prevalence.mean ^ 2) /
+                    (treePrior..t0.sequences.prevalence.variance - treePrior..t0.sequences.prevalence.mean))
+  )
 
 prev_df <- data.frame(
+  sample = prev_helper$Sample,
   prevalence = rnbinom(
-    n = nrow(mcmc_df),
-    mu = mcmc_df$prev_nb_mean,
-    size = mcmc_df$prev_nb_size
+    n = nrow(prev_helper),
+    mu = prev_helper$prev_nb_mean,
+    size = prev_helper$prev_nb_size
   )
 )
 
-repro_gg <- ggplot() +
-  geom_histogram(
-    data = mcmc_df,
-    mapping = aes(x = r_naught, y = ..density..),
-    bins = 20
-  ) +
-  geom_vline(xintercept = true_birth_rate / (death_rate + sampling_rate))
-
-ggsave(filename = "tutorial-1-reproduction-number.png",
-       plot = repro_gg,
-       height = 10.5, width = 14.8,
-       units = "cm")
-
-prev_gg <- ggplot() +
+prev_fig <- ggplot() +
   geom_histogram(
     data = prev_df,
     mapping = aes(x = prevalence, y = ..density..),
     bins = 20
-  ) +
-  geom_vline(xintercept = true_prevalence)
+  )
 
-ggsave(filename = "tutorial-1-prevalence.png",
-       plot = prev_gg,
+ggsave(filename = prev_png,
+       plot = prev_fig,
        height = 10.5, width = 14.8,
        units = "cm")
+
+plot_data$posterior_prevalence <- list(data = prev_df)
+
+jsonlite::write_json(
+            x = plot_data,
+            path = plot_data_json_output,
+            auto_unbox = T
+          )

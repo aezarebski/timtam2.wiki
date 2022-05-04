@@ -7,11 +7,28 @@ beautify_xml <- function(x) {
   system2(command = "html-beautify", args = c("-f", x, "-r"))
 }
 
+## Look up the true death rate because we assume that this is available via
+## other means and we need to provide this to avoid an identifiability issue.
+master_xml <- "birth-death-sampling.xml"
+true_death_rate_string <- master_xml |>
+  read_xml() |>
+  xml_find_first(xpath = "//reaction[@reactionName='death']") |>
+  xml_attr("rate")
+true_occ_rate <- master_xml |>
+  read_xml() |>
+  xml_find_first(xpath = "//reaction[@reactionName='occurrence']") |>
+  xml_attr("rate") |>
+  as.numeric()
+bdsky_death_rate_string <-
+  as.character(true_occ_rate + as.numeric(true_death_rate_string))
+
+time_series_csv <- "aggregated-occurrences.csv"
 ## We use a template so that the same basic set up is used for both the BDSKY
 ## and the TimTam analyses.
 template_file <- "bdsky-rates-template.xml"
 rates_output_file <- "bdsky-rates-with-data.xml"
 timtam_output_file <- "timtam-with-data.xml"
+timtam_with_ts_output_file <- "timtam-with-data-and-time-series.xml"
 input_fasta <- "sample-sequences.fasta"
 
 fasta_seqs <- read.dna(input_fasta, format = "fasta")
@@ -21,10 +38,17 @@ trait_value_string <- paste0(
   sprintf(
     "%s=%s",
     taxon_strings,
-    str_match(taxon_strings, pattern = "[0-9.]+$")),
+    str_match(taxon_strings, pattern = "[0-9.]+$")
+  ),
   sep = "",
   collapse = ","
 )
+## Extract the time of the last sequence because this acts as our zero. This is
+## useful to have when we are looking at occurrence and scheduled observations.
+last_sample_time <- taxon_strings |>
+  str_match(pattern = "[0-9.]+$") |>
+  as.numeric() |>
+  max()
 
 ## Read the template and fill in the values. We use xml2 rather than a
 ## templating engine because this way we do not need to manage the syntax of the
@@ -74,7 +98,7 @@ xml_set_attr(
 xml_set_attr(
   x = tree_prior_node,
   attr = "deathRate",
-  value = "@deathRate.t"
+  value = bdsky_death_rate_string
 )
 xml_set_attr(
   x = tree_prior_node,
@@ -138,7 +162,7 @@ xml_set_attr(
 xml_set_attr(
   x = tree_prior_node,
   attr = "mu",
-  value = "@deathRate.t"
+  value = true_death_rate_string
 )
 xml_set_attr(
   x = tree_prior_node,
@@ -153,3 +177,69 @@ xml_set_attr(
 
 write_xml(timtam_beast_xml, timtam_output_file)
 beautify_xml(timtam_output_file)
+
+## And then we will make another instance of this but with the occurrence data
+## included as disasters. This is a little bit more involved because it requires
+## adding a few nodes to the graph.
+
+agg_occ_df <- read.csv(time_series_csv)
+disaster_times <- str_flatten(
+  string = last_sample_time - agg_occ_df$time,
+  collapse = " "
+)
+disaster_sizes <- str_flatten(
+  string = agg_occ_df$size,
+  collapse = " "
+)
+
+
+nu_param_xml <- "<parameter id=\"nuProb.t\" spec=\"parameter.RealParameter\" lower=\"0.0\" upper=\"1.0\" name=\"stateNode\">0.75</parameter>"
+nu_log_xml <- "<log idref=\"nuProb.t\" />"
+nu_operator_xml <- "<operator id=\"nuScalar.t:t0-sequences\" spec=\"ScaleOperator\" parameter=\"@nuProb.t\" weight=\"2.0\" />"
+prev_log_xml <- "<log id=\"TimTamLogger.t:sequences\" spec=\"timtam.TimTamLogger\" timtam=\"@treePrior.t:t0-sequences\" />"
+
+state_node <- xml_find_first(
+  x = timtam_beast_xml,
+  xpath = "//state[@id='state']"
+)
+nu_param_node <- read_xml(nu_param_xml)
+xml_add_child(state_node, nu_param_node)
+
+tree_prior_node <- xml_find_first(
+  x = timtam_beast_xml,
+  xpath = "//distribution[@id='treePrior.t:t0-sequences']"
+)
+xml_set_attr(
+  x = tree_prior_node,
+  attr = "nu",
+  value = "@nuProb.t"
+)
+xml_set_attr(
+  x = tree_prior_node,
+  attr = "disasterTimes",
+  value = disaster_times
+)
+xml_set_attr(
+  x = tree_prior_node,
+  attr = "disasterSizes",
+  value = disaster_sizes
+)
+
+origin_scalar_node <- xml_find_first(
+  x = timtam_beast_xml,
+  xpath = "//operator[@id='origScaler.t']"
+)
+nu_operator_node <- read_xml(nu_operator_xml)
+xml_add_sibling(origin_scalar_node, nu_operator_node)
+
+logger_node <- xml_find_first(
+  x = timtam_beast_xml,
+  xpath = "//logger[@id='tracelog']"
+)
+nu_log_node <- read_xml(nu_log_xml)
+xml_add_child(logger_node, nu_log_node)
+prev_log_node <- read_xml(prev_log_xml)
+xml_add_child(logger_node, prev_log_node)
+
+write_xml(timtam_beast_xml, timtam_with_ts_output_file)
+beautify_xml(timtam_with_ts_output_file)

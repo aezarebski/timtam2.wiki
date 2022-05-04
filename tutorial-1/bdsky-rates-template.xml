@@ -20,7 +20,7 @@ name="alignment">
 <map name="InverseGamma" >beast.math.distributions.InverseGamma</map>
 <map name="OneOnX" >beast.math.distributions.OneOnX</map>
 
-<run id="mcmc" spec="MCMC" chainLength="10000000">
+<run id="mcmc" spec="MCMC" chainLength="$(chainLength)">
     <state id="state" spec="State" storeEvery="5000">
         <tree id="Tree.t:t0-sequences" spec="beast.evolution.tree.Tree" name="stateNode">
             <trait id="dateTrait.t:t0-sequences" spec="beast.evolution.tree.TraitSet" traitname="date" units="day" >
@@ -30,13 +30,12 @@ name="alignment">
             </trait>
             <taxonset idref="TaxonSet.t0-sequences"/>
         </tree>
-        <parameter id="clockRate.c:t0-sequences" spec="parameter.RealParameter" name="stateNode">1.0</parameter>
-        <parameter id="origin.t" spec="parameter.RealParameter" lower="0.0" name="stateNode" upper="Infinity">1000.0</parameter>
-        <parameter id="birthRate.t" spec="parameter.RealParameter" lower="0.0" name="stateNode" upper="Infinity">1.0</parameter>
-        <parameter id="deathRate.t" spec="parameter.RealParameter" lower="0.0" name="stateNode" upper="Infinity">0.5</parameter>
-        <parameter id="samplingRate.t" spec="parameter.RealParameter" lower="0.0" name="stateNode" upper="Infinity">0.5</parameter>
+        <parameter id="clockRate.c:t0-sequences" spec="parameter.RealParameter" name="stateNode">0.00001</parameter>
+        <parameter id="origin.t" spec="parameter.RealParameter" lower="0.0" name="stateNode" upper="Infinity">100.0</parameter>
+        <parameter id="birthRate.t" spec="parameter.RealParameter" lower="0.0" name="stateNode" upper="Infinity">0.75</parameter>
+        <parameter id="samplingRate.t" spec="parameter.RealParameter" lower="0.0" name="stateNode" upper="Infinity">0.25</parameter>
     </state>
-    <init id="RandomTree.t:t0-sequences" spec="beast.evolution.tree.RandomTree" estimate="false" initial="@Tree.t:t0-sequences" taxa="@t0-sequences">
+    <init id="RandomTree.t:t0-sequences" spec="beast.evolution.tree.RandomTree" estimate="false" initial="@Tree.t:t0-sequences" taxa="@t0-sequences" rootHeight="90.0">
         <populationModel id="ConstantPopulation0.t:t0-sequences" spec="ConstantPopulation">
             <parameter id="randomPopSize.t:t0-sequences" spec="parameter.RealParameter" name="popSize">1.0</parameter>
         </populationModel>
@@ -50,12 +49,6 @@ name="alignment">
                     <parameter id="RealParameter.4" spec="parameter.RealParameter" estimate="false" name="S">1.0</parameter>
                 </LogNormal>
             </prior>
-            <prior id="deathRatePrior.t" name="distribution" x="@deathRate.t">
-                <LogNormal id="LogNormalDistributionModel.1" name="distr">
-                    <parameter id="RealParameter.5" spec="parameter.RealParameter" estimate="false" name="M">0.0</parameter>
-                    <parameter id="RealParameter.6" spec="parameter.RealParameter" estimate="false" name="S">1.0</parameter>
-                </LogNormal>
-            </prior>
             <prior id="samplingRatePrior.t" name="distribution" x="@samplingRate.t">
                 <LogNormal id="LogNormalDistributionModel.2" name="distr">
                     <parameter id="RealParameter.7" spec="parameter.RealParameter" estimate="false" name="M">0.0</parameter>
@@ -66,7 +59,7 @@ name="alignment">
                 <Uniform id="Uniform.0" name="distr" upper="Infinity"/>
             </prior>
             <prior id="originPrior.t" name="distribution" x="@origin.t">
-                <Uniform id="Uniform.3" name="distr" upper="Infinity"/>
+                <Normal name="distr" mean="100" sigma="30" />
             </prior>
         </distribution>
         <distribution id="likelihood" spec="util.CompoundDistribution" useThreads="true">
@@ -94,18 +87,17 @@ name="alignment">
     <operator id="treeWide.t:t0-sequences" spec="Exchange" isNarrow="false" tree="@Tree.t:t0-sequences" weight="3.0"/>
     <operator id="treeWilsonBalding.t:t0-sequences" spec="WilsonBalding" tree="@Tree.t:t0-sequences" weight="3.0"/>
     <operator id="birthRateScaler.t" spec="ScaleOperator" parameter="@birthRate.t" weight="2.0"/>
-    <operator id="deathRateScaler.t" spec="ScaleOperator" parameter="@deathRate.t" weight="2.0"/>
     <operator id="samplingRateScaler.t" spec="ScaleOperator" parameter="@samplingRate.t" weight="2.0"/>
     <operator id="updownBD.t" spec="UpDownOperator" scaleFactor="0.75" weight="2.0">
         <up idref="birthRate.t"/>
-        <down idref="deathRate.t"/>
+        <down idref="samplingRate.t"/>
     </operator>
     <operator id="updownBS.t" spec="UpDownOperator" scaleFactor="0.75" weight="2.0">
         <up idref="birthRate.t"/>
         <down idref="samplingRate.t"/>
     </operator>
     <operator id="origScaler.t" spec="ScaleOperator" parameter="@origin.t" weight="1.0"/>
-    <logger id="tracelog" spec="Logger" fileName="$(logFileName).log" logEvery="1000" model="@posterior" sanitiseHeaders="true" sort="smart">
+    <logger id="tracelog" spec="Logger" fileName="$(logFileName)" logEvery="1000" model="@posterior" sanitiseHeaders="true" sort="smart">
         <log idref="posterior"/>
         <log idref="likelihood"/>
         <log idref="prior"/>
@@ -115,7 +107,6 @@ name="alignment">
         <log idref="treePrior.t:t0-sequences"/>
         <log idref="origin.t"/>
         <log idref="birthRate.t"/>
-        <log idref="deathRate.t"/>
         <log idref="samplingRate.t"/>
     </logger>
     <logger id="screenlog" spec="Logger" logEvery="1000">
