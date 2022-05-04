@@ -45,18 +45,22 @@ name="alignment">
             <distribution id="treePrior.t:t0-sequences" tree="@Tree.t:t0-sequences"/>
             <prior id="birthRatePrior.t" name="distribution" x="@birthRate.t">
                 <LogNormal id="LogNormalDistributionModel.0" name="distr">
-                    <parameter id="RealParameter.3" spec="parameter.RealParameter" estimate="false" name="M">0.0</parameter>
-                    <parameter id="RealParameter.4" spec="parameter.RealParameter" estimate="false" name="S">1.0</parameter>
+                    <parameter spec="parameter.RealParameter" estimate="false" name="M">-2</parameter>
+                    <parameter spec="parameter.RealParameter" estimate="false" name="S">1.0</parameter>
                 </LogNormal>
             </prior>
             <prior id="samplingRatePrior.t" name="distribution" x="@samplingRate.t">
                 <LogNormal id="LogNormalDistributionModel.2" name="distr">
-                    <parameter id="RealParameter.7" spec="parameter.RealParameter" estimate="false" name="M">0.0</parameter>
-                    <parameter id="RealParameter.8" spec="parameter.RealParameter" estimate="false" name="S">1.0</parameter>
+                    <parameter spec="parameter.RealParameter" estimate="false" name="M">-2</parameter>
+                    <parameter spec="parameter.RealParameter" estimate="false" name="S">1.0</parameter>
                 </LogNormal>
             </prior>
             <prior id="ClockPrior.c:t0-sequences" name="distribution" x="@clockRate.c:t0-sequences">
-                <Uniform id="Uniform.0" name="distr" upper="Infinity"/>
+                <LogNormal name="distr">
+                    <!-- log(1e-3 / 365) is approximately -13 -->
+                    <parameter spec="parameter.RealParameter" estimate="false" name="M">-13</parameter>
+                    <parameter spec="parameter.RealParameter" estimate="false" name="S">1.0</parameter>
+                </LogNormal>
             </prior>
             <prior id="originPrior.t" name="distribution" x="@origin.t">
                 <Normal name="distr" mean="100" sigma="30" />
@@ -75,7 +79,7 @@ name="alignment">
         </distribution>
     </distribution>
     <operator id="StrictClockRateScaler.c:t0-sequences" spec="ScaleOperator" parameter="@clockRate.c:t0-sequences" weight="3.0"/>
-    <operator id="strictClockUpDownOperator.c:t0-sequences" spec="UpDownOperator" scaleFactor="0.75" weight="3.0">
+    <operator id="strictClockUpDownOperator.c:t0-sequences" spec="UpDownOperator" scaleFactor="0.9" weight="3.0">
         <up idref="clockRate.c:t0-sequences"/>
         <down idref="Tree.t:t0-sequences"/>
     </operator>
@@ -86,17 +90,21 @@ name="alignment">
     <operator id="treeNarrow.t:t0-sequences" spec="Exchange" tree="@Tree.t:t0-sequences" weight="15.0"/>
     <operator id="treeWide.t:t0-sequences" spec="Exchange" isNarrow="false" tree="@Tree.t:t0-sequences" weight="3.0"/>
     <operator id="treeWilsonBalding.t:t0-sequences" spec="WilsonBalding" tree="@Tree.t:t0-sequences" weight="3.0"/>
-    <operator id="birthRateScaler.t" spec="ScaleOperator" parameter="@birthRate.t" weight="2.0"/>
+    <operator id="birthRateScaler.t" spec="ScaleOperator" scaleFactor="0.9" parameter="@birthRate.t" weight="2.0"/>
     <operator id="samplingRateScaler.t" spec="ScaleOperator" parameter="@samplingRate.t" weight="2.0"/>
-    <operator id="updownBD.t" spec="UpDownOperator" scaleFactor="0.75" weight="2.0">
+    <operator id="updownBD.t" spec="UpDownOperator" scaleFactor="0.9" weight="2.0">
         <up idref="birthRate.t"/>
         <down idref="samplingRate.t"/>
     </operator>
-    <operator id="updownBS.t" spec="UpDownOperator" scaleFactor="0.75" weight="2.0">
+    <operator id="updownBS.t" spec="UpDownOperator" scaleFactor="0.9" weight="2.0">
         <up idref="birthRate.t"/>
         <down idref="samplingRate.t"/>
     </operator>
-    <operator id="origScaler.t" spec="ScaleOperator" parameter="@origin.t" weight="1.0"/>
+    <operator id="updownOC.t" spec="UpDownOperator" scaleFactor="0.9" weight="2.0">
+        <up idref="origin.t"/>
+        <down idref="clockRate.c:t0-sequences"/>
+    </operator>
+    <operator id="origScaler.t" spec="ScaleOperator" scaleFactor="0.9" parameter="@origin.t" weight="1.0"/>
     <logger id="tracelog" spec="Logger" fileName="$(logFileName)" logEvery="1000" model="@posterior" sanitiseHeaders="true" sort="smart">
         <log idref="posterior"/>
         <log idref="likelihood"/>
@@ -104,7 +112,6 @@ name="alignment">
         <log idref="treeLikelihood.t0-sequences"/>
         <log id="TreeHeight.t:t0-sequences" spec="beast.evolution.tree.TreeHeightLogger" tree="@Tree.t:t0-sequences"/>
         <log idref="clockRate.c:t0-sequences"/>
-        <log idref="treePrior.t:t0-sequences"/>
         <log idref="origin.t"/>
         <log idref="birthRate.t"/>
         <log idref="samplingRate.t"/>
