@@ -11,7 +11,7 @@ timtam_with_ts_output_file <- "timtam-with-data-and-time-series.xml"
 master_xml <- "birth-death-sampling.xml"
 bdsky_log <- "bdsky-rates.log"
 timtam_log <- "timtam-with-ts.log"
-num_to_burn <- 100
+num_to_burn <- 1000
 plot_data_json_output <- "tutorial-1-plot-data.json"
 plot_data <- list()
 params_png <- "tutorial-1-marginals.png"
@@ -54,14 +54,16 @@ plot_df <- rbind(bdsky_post, timtam_post)
 params_fig <- ggplot() +
   geom_histogram(
     data = plot_df,
-    mapping = aes(x = value),
+    mapping = aes(x = value, y = ..density..),
     bins = 20
   ) +
-  facet_grid(model ~ variable, scales = "free")
+  geom_vline(xintercept = 1.85) +
+  facet_wrap(~ model, scales = "free") +
+  labs(x = "Reproduction number", y = "Posterior density")
 
 ggsave(filename = params_png,
        plot = params_fig,
-       height = 14.8, width = 21.0,
+       height = 10.5, width = 14.8,
        units = "cm")
 
 plot_data$posterior_marginals <- list(data = plot_df)
@@ -90,7 +92,8 @@ prev_fig <- ggplot() +
     data = prev_df,
     mapping = aes(x = prevalence, y = ..density..),
     bins = 20
-  )
+  ) +
+  labs(x = "Final prevalence of infection", y = "Posterior density")
 
 ggsave(filename = prev_png,
        plot = prev_fig,

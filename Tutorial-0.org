@@ -10,7 +10,7 @@ consistent with previous estimates for SARS-CoV-2 with time measured in days.
 
 #+begin_src xml :tangle tutorial-0/birth-death-sampling.xml
   <beast version='2.0' namespace='master:master.model:master.steppers:master.conditions:master.postprocessors:master.outputs'>
-      <run spec="InheritanceTrajectory" samplePopulationSizes="true" simulationTime="60.0" seed="2" verbosity="1">
+      <run spec="InheritanceTrajectory" samplePopulationSizes="true" simulationTime="70.0" seed="2" verbosity="1">
 
           <model spec="Model">
               <population spec="Population" id="X" populationName="X" />
@@ -52,6 +52,8 @@ this to the reconstructed tree and simulate some sequences on this tree. It also
 makes a simple neighbour-joining estimate of the tree and a plot of the
 simulation.
 
+** Configuration
+
 We start by configuring the post-processing.
 
 #+begin_src R :tangle tutorial-0/post-processing.R
@@ -82,6 +84,8 @@ We start by configuring the post-processing.
   seq_rootseq <- sample(c("a", "c", "t", "g"), size = seq_length, replace = TRUE)
 #+end_src
 
+** Sequence simulation
+
 We need to extract the sampling times from the nexus file so that they do not
 get lost when we subsample the tree to get the reconstructed tree.
 
@@ -107,6 +111,8 @@ get lost when we subsample the tree to get the reconstructed tree.
     rootseq = seq_rootseq)
   write.phyDat(seqs, fasta_output, format = "fasta")
 #+end_src
+
+** TempEst
 
 We can use the known root sequence to root a neightbour-joinging tree and then
 examine the TempEst style regression to see how informative out sequences are.
@@ -145,14 +151,16 @@ The result is here:
   tempest_fig <- ggplot(tempest_df, aes(x = sample_times, y = node_depths)) +
     geom_point() +
     geom_smooth(method = "lm", formula = "y ~ x", fullrange = TRUE, se = FALSE) +
-    xlim(c(0, max(tempest_df$sample_times) * 1.05)) +
-    ylim(c(0, max(tempest_df$node_depths) * 1.05)) +
+    xlim(c(0 - max(tempest_df$sample_times) * 0.05, max(tempest_df$sample_times) * 1.05)) +
+    ylim(c(0 - max(tempest_df$node_depths) * 0.05, max(tempest_df$node_depths) * 1.05)) +
     labs(x = "Sampling time", y = "Root-to-tip length")
   ggsave(filename = tempest_fig_output,
          plot = tempest_fig,
          height = 10.5, width = 14.8,
          units = "cm")
 #+end_src
+
+** Trajectory visualisation
 
 Finally, we can plot the trajectories of the population sizes which are exported
 by MASTER.
@@ -239,6 +247,8 @@ expected number of daily occurrences under the mean-field approximation.
          height = 10.5, width = 14.8,
          units = "cm")
 #+end_src
+
+* Running
 
 There is a build script to run this process here. For future reference, note
 that it assumes there is a =lib/beast.jar= file available.

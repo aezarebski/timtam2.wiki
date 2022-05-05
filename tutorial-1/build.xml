@@ -3,7 +3,7 @@
          default="run">
 
     <property name="seed" value="2" />
-    <property name="chainLength" value="500000" />
+    <property name="chainLength" value="2000000" />
     <property name="bdsky.xml" value="bdsky-rates-with-data.xml" />
     <property name="bdsky.log" value="bdsky-rates.log" />
     <property name="timtam.xml" value="timtam-with-data-and-time-series.xml" />
@@ -47,7 +47,7 @@
         <echo>Finished the BEAST chain for BDSKY</echo>
     </target>
 
-    <target name="beastTimTamWithTS">
+    <target name="beastTimTam">
         <echo>Running the BEAST chain for TimTam with the time series...</echo>
         <java fork="true" classname="beast.app.beastapp.BeastMain">
             <classpath>
@@ -68,7 +68,7 @@
     </target>
 
     <target name="setup" depends="fetchData,makeBeastXmls" />
-    <target name="beast" depends="beastBDSKY,beastTimTamWithTS" />
+    <target name="beast" depends="beastBDSKY,beastTimTam" />
     <target name="run" depends="setup,beast,postprocessing" />
 
     <target name="clean">
