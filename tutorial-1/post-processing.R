@@ -1,9 +1,9 @@
-library(dplyr)
+suppressPackageStartupMessages(library(dplyr))
 library(reshape2)
 library(ggplot2)
 library(magrittr)
-library(purrr)
-library(jsonlite)
+suppressPackageStartupMessages(library(purrr))
+suppressPackageStartupMessages(library(jsonlite))
 library(xml2)
 
 rates_output_file <- "bdsky-rates-with-data.xml"
@@ -37,8 +37,7 @@ bdsky_post <- bdsky_log |>
     r0 = birthRate / (samplingRate + true_death_rate + true_occ_rate),
     model = "bdsky"
   ) |>
-  rename(clock_rate = clockRate) |>
-  select(origin, r0, clock_rate, model) |>
+  select(r0, model) |>
   melt(id.vars = c("model"))
 
 timtam_post <- timtam_log |>
@@ -47,15 +46,14 @@ timtam_post <- timtam_log |>
     r0 = birthRate / (samplingRate + true_death_rate + nuProb),
     model = "timtam"
   ) |>
-  rename(clock_rate = clockRate) |>
-  select(origin, r0, clock_rate, model) |>
+  select(r0, model) |>
   melt(id.vars = c("model"))
 
 plot_df <- rbind(bdsky_post, timtam_post)
 
 params_fig <- ggplot() +
   geom_histogram(
-    data = filter(plot_df, variable != "clock_rate"),
+    data = plot_df,
     mapping = aes(x = value),
     bins = 20
   ) +
