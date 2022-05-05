@@ -195,7 +195,8 @@ disaster_sizes <- str_flatten(
 
 nu_param_xml <- "<parameter id=\"nuProb.t\" spec=\"parameter.RealParameter\" lower=\"0.0\" upper=\"1.0\" name=\"stateNode\">0.75</parameter>"
 nu_log_xml <- "<log idref=\"nuProb.t\" />"
-nu_operator_xml <- "<operator id=\"nuScalar.t:t0-sequences\" spec=\"ScaleOperator\" parameter=\"@nuProb.t\" weight=\"2.0\" />"
+nu_scalar_xml <- "<operator id=\"nuScalar.t:t0-sequences\" spec=\"ScaleOperator\" scaleFactor=\"0.9\" parameter=\"@nuProb.t\" weight=\"1.0\" />"
+nu_walk_xml <- "<operator id=\"nuWalk.t:t0-sequences\" spec=\"RealRandomWalkOperator\" windowSize=\"0.01\" parameter=\"@nuProb.t\" weight=\"1.0\" />"
 prev_log_xml <- "<log id=\"TimTamLogger.t:sequences\" spec=\"timtam.TimTamLogger\" timtam=\"@treePrior.t:t0-sequences\" />"
 
 state_node <- xml_find_first(
@@ -225,12 +226,14 @@ xml_set_attr(
   value = disaster_sizes
 )
 
-origin_scalar_node <- xml_find_first(
-  x = timtam_beast_xml,
-  xpath = "//operator[@id='origScaler.t']"
+logger_node <- xml_find_first(
+  timtam_beast_xml,
+  xpath = "//logger[@id='tracelog']"
 )
-nu_operator_node <- read_xml(nu_operator_xml)
-xml_add_sibling(origin_scalar_node, nu_operator_node)
+nu_scalar_node <- read_xml(nu_scalar_xml)
+nu_walk_node <- read_xml(nu_walk_xml)
+xml_add_sibling(logger_node, nu_scalar_node, .where = "before")
+xml_add_sibling(logger_node, nu_walk_node, .where = "before")
 
 logger_node <- xml_find_first(
   x = timtam_beast_xml,
