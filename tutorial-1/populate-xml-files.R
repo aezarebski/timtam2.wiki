@@ -114,8 +114,9 @@ xml_set_attr(
 write_xml(rates_beast_xml, rates_output_file)
 beautify_xml(rates_output_file)
 
-## The process with the TimTam data is pretty much the same although some of the
-## input names are slightly different so these need to be different.
+## The process with the TimTam data is pretty much the same but with the
+## occurrence data included as disasters. This is a little bit more involved
+## because it requires adding a few nodes to the graph.
 
 timtam_beast_xml <- read_xml(template_file)
 timtam_data_node <- xml_find_first(x = timtam_beast_xml, xpath = "//data")
@@ -175,12 +176,6 @@ xml_set_attr(
   value = "@origin.t"
 )
 
-write_xml(timtam_beast_xml, timtam_output_file)
-beautify_xml(timtam_output_file)
-
-## And then we will make another instance of this but with the occurrence data
-## included as disasters. This is a little bit more involved because it requires
-## adding a few nodes to the graph.
 
 agg_occ_df <- read.csv(time_series_csv)
 disaster_times <- str_flatten(

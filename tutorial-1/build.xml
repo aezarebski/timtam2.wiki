@@ -1,4 +1,4 @@
-<project name="timtam-tutorial-0"
+<project name="timtam-tutorial-1"
          basedir="."
          default="run">
 
@@ -6,10 +6,8 @@
     <property name="chainLength" value="500000" />
     <property name="bdsky.xml" value="bdsky-rates-with-data.xml" />
     <property name="bdsky.log" value="bdsky-rates.log" />
-    <!-- <property name="timtam.xml" value="timtam-with-data.xml" />
-         <property name="timtam.log" value="timtam.log" /> -->
-    <property name="timtam-with-ts.xml" value="timtam-with-data-and-time-series.xml" />
-    <property name="timtam-with-ts.log" value="timtam-with-ts.log" />
+    <property name="timtam.xml" value="timtam-with-data-and-time-series.xml" />
+    <property name="timtam.log" value="timtam-with-ts.log" />
 
     <property name="lib.dir" value="lib" />
 
@@ -49,26 +47,14 @@
         <echo>Finished the BEAST chain for BDSKY</echo>
     </target>
 
-    <!-- <target name="beastTimTam">
-         <echo>Running the BEAST chain for TimTam...</echo>
-         <java fork="true" classname="beast.app.beastapp.BeastMain">
-         <classpath>
-         <path refid="classpath"/>
-         </classpath>
-         <arg line="-overwrite -seed ${seed} -D &quot;logFileName=${timtam.log},chainLength=${chainLength}&quot;" />
-         <arg path="${timtam.xml}" />
-         </java>
-         <echo>Finished the BEAST chain for TimTam</echo>
-         </target> -->
-
     <target name="beastTimTamWithTS">
         <echo>Running the BEAST chain for TimTam with the time series...</echo>
         <java fork="true" classname="beast.app.beastapp.BeastMain">
             <classpath>
                 <path refid="classpath"/>
             </classpath>
-            <arg line="-overwrite -seed ${seed} -D &quot;logFileName=${timtam-with-ts.log},chainLength=${chainLength}&quot;" />
-            <arg path="${timtam-with-ts.xml}" />
+            <arg line="-overwrite -seed ${seed} -D &quot;logFileName=${timtam.log},chainLength=${chainLength}&quot;" />
+            <arg path="${timtam.xml}" />
         </java>
         <echo>Finished the BEAST chain for TimTam with the time series</echo>
     </target>
@@ -83,7 +69,6 @@
 
     <target name="setup" depends="fetchData,makeBeastXmls" />
     <target name="beast" depends="beastBDSKY,beastTimTamWithTS" />
-    <!-- <target name="run" depends="setup,beastBDSKY,beastTimTam,beastTimTamWithTS" /> -->
     <target name="run" depends="setup,beast,postprocessing" />
 
     <target name="clean">
@@ -94,12 +79,11 @@
         <delete file="sample-sequences.trees" />
         <delete file="${bdsky.xml}" />
         <delete file="${bdsky.log}" />
-        <!-- <delete file="${timtam.xml}" />
-             <delete file="${timtam.log}" /> -->
-        <delete file="${timtam-with-ts.xml}" />
-        <delete file="${timtam-with-ts.log}" />
+        <delete file="${timtam.xml}" />
+        <delete file="${timtam.log}" />
         <delete file="tutorial-1-plot-data.json" />
         <delete file="tutorial-1-marginals.png" />
+        <delete file="tutorial-1-prevalence.png" />
     </target>
 
 </project>
