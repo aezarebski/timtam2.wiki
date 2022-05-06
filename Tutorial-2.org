@@ -1,0 +1,122 @@
+#+title: Tutorial 2
+
+* Data and model
+
+In this tutorial we will simulate a new data set with the same parameters as in
+Tutorial 0, however now we will reduce the brth rate part way through the
+simulation. The MASTER XML for this simulation is [[https://github.com/aezarebski/timtam2/wiki/tutorial-2/simulation.xml][simulation.xml]]. The sequence
+simulation on top of these trees is achieved with the R script [[https://github.com/aezarebski/timtam2/wiki/tutorial-2/pre-processing.R][pre-processing.R]].
+The simulation that results from this is shown in the following figure.
+
+[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-2-trajectories.png]]
+
+And here is the time series of unsequenced cases.
+
+[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-2-aggregated-occurrences.png
+]]
+* Results
+
+Once the chains have run (you may want to get a cup of coffee while this is
+running) the R script [[https://github.com/aezarebski/timtam2/wiki/tutorial-2/post-processing.R][post-processing.R]] generates the figures below. The first
+shows the marginal distributions under the posterior.
+
+[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-2-marginals.png]]
+
+The second shows the estimate of the reproduction number under the posterior.
+Note that there are two values here because the birth rate changes.
+
+[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-2-r-naught.png]]
+
+The third shows the estimate of the prevalence at the time of the last
+observation.
+
+[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-2-prevalence.png]]
+
+* Running
+
+There is a build script to run this process here. For future reference, note
+that it assumes there is a =lib/beast.jar= file available.
+
+#+begin_src xml :tangle tutorial-2/build.xml
+  <project name="timtam-tutorial-2" basedir="." default="run">
+
+      <property name="lib.dir" value="lib" />
+      <property name="seed" value="1" />
+      <property name="chainLength" value="2000000" />
+      <property name="timtam.xml" value="timtam-analysis.xml" />
+      <property name="timtam.log" value="timtam-posterior-samples.log" />
+
+      <path id="classpath">
+          <fileset dir="${lib.dir}" includes="**/*.jar"/>
+      </path>
+
+      <target name="mastersimulation">
+          <echo>Running the MASTER simulation...</echo>
+          <java fork="true" classname="beast.app.beastapp.BeastMain">
+              <classpath>
+                  <path refid="classpath"/>
+              </classpath>
+              <arg path="simulation.xml" />
+          </java>
+          <echo>Finished the MASTER simulation</echo>
+      </target>
+
+      <target name="preprocessing">
+          <echo>Pre-processing simulation data...</echo>
+          <exec executable="Rscript">
+              <arg path="pre-processing.R" />
+          </exec>
+          <echo>Finished pre-processing</echo>
+      </target>
+
+      <target name="makebeastxml">
+          <echo>Making the XML file...</echo>
+          <exec executable="Rscript" >
+              <arg path="populate-xml-template.R" />
+          </exec>
+          <echo>Finished making the XML file</echo>
+      </target>
+
+      <target name="beasttimtam">
+          <echo>Running the BEAST chain for TimTam with the time series...</echo>
+          <java fork="true" classname="beast.app.beastapp.BeastMain">
+              <classpath>
+                  <path refid="classpath"/>
+              </classpath>
+              <arg line="-overwrite -seed ${seed} -D &quot;logFileName=${timtam.log},chainLength=${chainLength}&quot;" />
+              <arg path="${timtam.xml}" />
+          </java>
+          <echo>Finished the BEAST chain for TimTam with the time series</echo>
+      </target>
+
+      <target name="postprocessing">
+          <echo>Post-processing the posterior samples...</echo>
+          <exec executable="Rscript">
+              <arg path="post-processing.R" />
+          </exec>
+          <echo>Finished the post-processing</echo>
+      </target>
+
+      <target name="setup" depends="mastersimulation,preprocessing,makebeastxml" />
+      <target name="beast" depends="beasttimtam" />
+      <target name="run" depends="setup,beast,postprocessing" />
+
+      <target name="clean">
+          <delete file="simulation-output.nexus" />
+          <delete file="simulation-output.json" />
+          <delete file="tutorial-2-aggregated-occurrences.csv" />
+          <delete file="tutorial-2-aggregated-occurrences.png" />
+          <delete file="tutorial-2-plot-data.json" />
+          <delete file="tutorial-2-sample-sequences.fasta" />
+          <delete file="tutorial-2-tempest.png" />
+          <delete file="tutorial-2-trajectories.png" />
+          <delete file="tutorial-2-marginals.png" />
+          <delete file="tutorial-2-r-naught.png" />
+          <delete file="tutorial-2-prevalence.png" />
+          <delete file="timtam-analysis.xml" />
+          <delete file="timtam-analysis.xml.state" />
+          <delete file="timtam-posterior-samples.log" />
+          <delete file="timtam-posterior-samples.log.trees" />
+      </target>
+  </project>
+#+end_src
