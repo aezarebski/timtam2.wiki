@@ -1,5 +1,9 @@
 #+title: Installation
 
+You can install TimTam via BEAUti or by compiling it from source and installing
+the package yourself. Unless you are interested in actually developing the
+package, the BEAUti based solution is probably the one you want to use.
+
 * Install with BEAUti
 
 1. Download and install [[http://www.beast2.org/][BEAST2]].

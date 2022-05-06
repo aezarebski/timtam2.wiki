@@ -20,7 +20,7 @@ Where possible this Wiki should use the terminology outlined in this [[https://g
 
 ** Citing TimTam
 
-If you use MASTER as part of research that leads to a publication, we ask that
+If you use TIMTAM as part of research that leads to a publication, we ask that
 you cite the following article:
 
 Zarebski AE, du Plessis L, Parag KV, Pybus OG (2022) A computationally tractable
