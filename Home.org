@@ -18,6 +18,13 @@ There are instructions for the installation of TimTam [[https://github.com/aezar
 
 Where possible this Wiki should use the terminology outlined in this [[https://github.com/aezarebski/timtam2/wiki/Glossary][glossary]].
 
+** Related work
+
+- [[https://doi.org/10.1016/j.jtbi.2020.110400][Manceau /et al/ (2021)]] The probability distribution of the ancestral population
+  size conditioned on the reconstructed phylogenetic tree with occurrence data
+- *PREPRINT* [[https://doi.org/10.1101/2020.10.27.356758][Andréoletti /et al/ (2020)]] A skyline birth-death process for inferring
+  the population size from a reconstructed tree with occurrences
+
 ** Citing TimTam
 
 If you use TIMTAM as part of research that leads to a publication, we ask that
