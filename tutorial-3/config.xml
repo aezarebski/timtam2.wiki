@@ -1,0 +1,36 @@
+<properties>
+    <libDir>lib</libDir>
+    <seed>2</seed>
+    <mcmc chainLength="1000000"
+          logFileName="timtam.log" />
+    <parameters>
+        <epidemic duration="40.0"
+                  populationSize="4000">
+            <rate infection="0.0001"
+                  recovery="0.1"
+                  sampling="0.02"
+                  occurrence="0.08" />
+        </epidemic>
+        <genetic sequenceLength="1e3"
+                 substitutionRate="1.0e-3" />
+        <inference>
+            <lambda changeTimes="10.0"
+                    initValue="0.2" />
+        </inference>
+    </parameters>
+    <files timtamTemplate="template.xml"
+           timtamXml="timtam.xml">
+        <epidemic masterXml="epidemic-simulation.xml"
+                  masterTemplate="epidemic-template.xml"
+                  nexusOutput="tutorial-3-simulation-output.nexus"
+                  jsonOutput="tutorial-3-simulation-output.json"
+                  timeSeries="tutorial-3-time-series.csv" />
+        <figures mcmcDiagnostic="tutorial-3-mcmc-diagnostic.png"
+                 plotData="tutorial-3-plot-data.json"
+                 rEffective="tutorial-3-r-effective.png"
+                 rEffectiveEstimate="tutorial-3-r-effective-estimate.png"
+                 tempest="tutorial-3-tempest.png"
+                 trajectories="tutorial-3-trajectories.png" />
+        <genetic sequences="tutorial-3-sequences.fasta" />
+    </files>
+</properties>

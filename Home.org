@@ -13,6 +13,8 @@ There are instructions for the installation of TimTam [[https://github.com/aezar
 - [[https://github.com/aezarebski/timtam2/wiki/Tutorial-2][Tutorial 2]] simulates a new data set with a varying birth rate but otherwise is
   similar to Tutorial 1. This will show you how to infer rates that change
   through time.
+- [[https://github.com/aezarebski/timtam2/wiki/Tutorial-3][Tutorial 3]] simulates an SIR type epidemic and then estimates the effective
+  reproduction number through time based off of both genetic and case data.
 
 ** Glossary
 
@@ -22,8 +24,8 @@ Where possible this Wiki should use the terminology outlined in this [[https://g
 
 - [[https://doi.org/10.1016/j.jtbi.2020.110400][Manceau /et al/ (2021)]] The probability distribution of the ancestral population
   size conditioned on the reconstructed phylogenetic tree with occurrence data
-- *PREPRINT* [[https://doi.org/10.1101/2020.10.27.356758][Andréoletti /et al/ (2020)]] A skyline birth-death process for inferring
-  the population size from a reconstructed tree with occurrences
+- [[https://doi.org/10.1093/sysbio/syac037][Andréoletti /et al/ (2022)]] The Occurrence Birth-Death Process for
+  combined-evidence analysis in macroevolution and epidemiology
 
 ** Citing TimTam
 

@@ -1,0 +1,59 @@
+<beast version='2.0'
+       namespace='master:master.model:master.steppers:master.conditions:master.postprocessors:master.outputs'>
+    <run spec="InheritanceTrajectory"
+         samplePopulationSizes="true"
+         simulationTime=""
+         seed="">
+
+        <model spec='Model'
+               id='model'>
+            <population spec='Population'
+                        id='S'
+                        populationName='S' />
+            <population spec='Population'
+                        id='I'
+                        populationName='I' />
+            <populationType spec="PopulationType"
+                            typeName="R"
+                            dim="3"
+                            id="R" />
+
+            <reaction spec='Reaction'
+                      reactionName="Infection"
+                      rate="">
+                S + I -> 2I
+            </reaction>
+            <reaction spec='Reaction'
+                      reactionName="Recovery"
+                      rate="">
+                I -> R[0]
+            </reaction>
+            <reaction spec='Reaction'
+                      reactionName="Sampling"
+                      rate="">
+                I -> R[1]
+            </reaction>
+            <reaction spec='Reaction'
+                      reactionName="Occurrence"
+                      rate="">
+                I -> R[2]
+            </reaction>
+        </model>
+
+        <initialState spec='InitState'>
+            <populationSize spec='PopulationSize'
+                            population='@S'
+                            size="" />
+            <lineageSeed spec='Individual'
+                         population='@I' />
+        </initialState>
+
+        <lineageEndCondition spec='LineageEndCondition'
+                             nLineages="0" />
+
+        <output spec='NexusOutput'
+                fileName="" />
+        <output spec='JsonOutput'
+                fileName="" />
+    </run>
+</beast>

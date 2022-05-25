@@ -1,0 +1,23 @@
+#+title: Tutorial 3
+
+* Data and model
+
+In this tutorial we will simulate a new data set from an SIR model using [[http://tgvaughan.github.io/MASTER/][MASTER]].
+ We will model this data as resulting from a birth-death-process with a time
+ varying birth rate to account for the depletion of the susceptible portion of
+ the population. The trajectories of the number of susceptible and infectious
+ individuals, along with the cumulative number of removed/sampled/observed
+ infections are shown in the figure below.
+
+[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-3-trajectories.png]]
+
+The XML file to analyse these data is [[https://github.com/aezarebski/timtam2/wiki/tutorial-3/timtam.xml][here]]. It's assembly is a little bit
+complicated, but the whole process is described in [[https://github.com/aezarebski/timtam2/wiki/tutorial-3/build.xml][this]] build file.
+
+* Results
+
+A visualisation of the estimate of the effective reproduction number through
+time is shown below along with the value of this parameter in the full
+simulation.
+
+[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-3-r-effective-estimate.png]]

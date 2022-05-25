@@ -1,0 +1,82 @@
+<project name="timtam-tutorial-3"
+         basedir="."
+         default="run">
+
+    <xmlproperty file="config.xml"
+                 collapseAttributes="true" />
+
+    <path id="classpath">
+        <fileset dir="${properties.libDir}"
+                 includes="**/*.jar" />
+    </path>
+
+    <target name="simulateEpidemic">
+        <echo>Making the MASTER XML file...</echo>
+        <exec executable="Rscript" >
+            <arg path="make-master-from-template.R" />
+        </exec>
+        <echo>Finished making the MASTER XML file</echo>
+        <echo>Running the MASTER simulation...</echo>
+        <java fork="true"
+              classname="beast.app.beastapp.BeastMain">
+            <classpath>
+                <path refid="classpath" />
+            </classpath>
+            <arg path="${properties.files.epidemic.masterXml}" />
+        </java>
+        <echo>Finished the MASTER simulation</echo>
+    </target>
+
+    <target name="preprocessing">
+        <echo>Pre-processing simulation data...</echo>
+        <exec executable="Rscript">
+            <arg path="pre-processing.R" />
+        </exec>
+        <echo>Finished pre-processing</echo>
+    </target>
+
+    <target name="makebeastxml">
+        <echo>Making the XML file...</echo>
+        <exec executable="Rscript" >
+            <arg path="make-beast-from-template.R" />
+        </exec>
+        <echo>Finished making the XML file</echo>
+    </target>
+
+    <target name="mcmc">
+        <echo>Running the MCMC...</echo>
+        <java fork="true" classname="beast.app.beastapp.BeastMain">
+            <classpath>
+                <path refid="classpath"/>
+            </classpath>
+            <arg line="-overwrite -seed 1 -D &quot;logFileName=${properties.mcmc.logFileName},chainLength=${properties.mcmc.chainLength}&quot;" />
+            <arg path="${properties.files.timtamXml}" />
+        </java>
+        <echo>Finished the MCMC</echo>
+    </target>
+
+    <target name="postprocessing">
+        <echo>Post-processing the posterior samples...</echo>
+        <exec executable="Rscript">
+            <arg path="post-processing.R" />
+        </exec>
+        <echo>Finished the post-processing</echo>
+    </target>
+
+    <target name="setup"
+            depends="simulateEpidemic,preprocessing,makebeastxml"/>
+    <target name="run"
+            depends="setup,mcmc,postprocessing" />
+
+    <target name="clean">
+        <delete file="${properties.files.timtamXml}" />
+        <delete file="${properties.files.epidemic.nexusOutput}" />
+        <delete file="${properties.files.epidemic.jsonOutput}" />
+        <delete file="${properties.files.epidemic.timeSeries}" />
+        <delete file="${properties.files.figures.plotData}" />
+        <delete file="${properties.files.figures.rEffective}" />
+        <delete file="${properties.files.figures.tempest}" />
+        <delete file="${properties.files.figures.trajectories}" />
+        <delete file="${properties.files.genetic.sequences}" />
+    </target>
+</project>
