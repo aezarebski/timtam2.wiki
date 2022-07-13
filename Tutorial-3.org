@@ -36,7 +36,7 @@ consider a birth rate that has a single change at \(10\) days before the present
      the =TimTam.t:sample-sequences= node, change the dimension of =birthRate=
      to \(2\), and add ~conditionOnObservation="false"~ in in this node as well.
    - (Optional) set the =chainLength= to a small value if you are in a hurry.
-   - The final XML should look like [[https://github.com/aezarebski/timtam2/wiki/tutorial-3/timtam-analysis.xml][timtam.xml]].
+   - The final XML should look like [[https://github.com/aezarebski/timtam2/wiki/tutorial-3/timtam.xml][timtam.xml]].
 4. Run MCMC (you may want to grab a coffee while this is running.)
 5. Plot results using [[https://github.com/aezarebski/timtam2/wiki/tutorial-3/post-processing.R][post-processing.R]]
 

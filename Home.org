@@ -10,9 +10,9 @@ There are instructions for the installation of TimTam [[https://github.com/aezar
 - [[https://github.com/aezarebski/timtam2/wiki/Tutorial-1][Tutorial 1]] involves estimating the reproduction number and prevalence assuming
   that the death and sampling rate are known using the sequences from
   Tutorial 0.
-- [[https://github.com/aezarebski/timtam2/wiki/Tutorial-2][Tutorial 2]] simulates a new data set with a varying birth rate but otherwise is
-  similar to Tutorial 1. This will show you how to infer rates that change
-  through time.
+- *UNDER CONSTRUCTION* [[https://github.com/aezarebski/timtam2/wiki/Tutorial-2][Tutorial 2]] simulates a new data set with a varying birth
+  rate but otherwise is similar to Tutorial 1. This will show you how to infer
+  rates that change through time.
 - [[https://github.com/aezarebski/timtam2/wiki/Tutorial-3][Tutorial 3]] simulates an SIR type epidemic and then estimates the effective
   reproduction number through time based off of both genetic and case data.
 
