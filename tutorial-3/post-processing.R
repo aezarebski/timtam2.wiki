@@ -1,15 +1,58 @@
 suppressPackageStartupMessages(library(dplyr))
 library(reshape2)
 library(ggplot2)
-library(magrittr)
-suppressPackageStartupMessages(library(purrr))
 library(jsonlite)
-library(stringr)
-library(cowplot)
-library(xml2)
-set.seed(1)
 
-## _____________________________________________________________________________
+read_beast2_log <- function(filename, burn=0) {
+  y <- read.csv(filename, sep = "\t", comment.char = "#")
+  return(tail(y, nrow(y) - burn))
+}
+
+timtam_log <- "sample-sequences.log"
+simulation_data_json <- "tutorial-3-simulation-output.json"
+params_png <- "tutorial-3-marginals.png"
+prev_png <- "tutorial-3-prevalence.png"
+num_to_burn <- 100
+true_inf_rate <- 0.0001
+true_death_rate <- 0.1
+true_occ_rate <- 0.08
+true_sampling_rate <- 0.02
+net_removal_rate <- true_death_rate + true_occ_rate + true_sampling_rate
+lambda_change_times <- 10.0
+sim_duration <- 40.0
+
+timtam_post <- timtam_log |>
+  read_beast2_log(burn = num_to_burn) |>
+  mutate(
+    r0_1 = birthRate.1 / (samplingRate + true_death_rate + nuProb),
+    r0_2 = birthRate.2 / (samplingRate + true_death_rate + nuProb)
+  )
+
+
+#'==============================================================================
+#' START R_EFF SUMMARY
+#'
+#' Since the effective reproduction number of this process depends on the
+#' realisation of the simulation, computing it is a bit fiddly, so feel free to
+#' skip this part of the code on a first reading. All you need to know is that
+#' we are building a dataframe that contains the effective reproduction number
+#' through time based on the simulation.
+
+sim_data <- read_json(simulation_data_json, simplifyVector = TRUE)
+sim_r_eff <- data.frame(
+  time = sim_data$t,
+  r_eff = sim_data$S * true_inf_rate / net_removal_rate
+)
+#' END R_EFF SUMMARY
+#'==============================================================================
+
+#'==============================================================================
+#' START STEP FUNCTION SUMMARY
+#'
+#' Summarising the step function is a bit fiddly, so feel free to skip this part
+#' of the code on a first reading. All you need to know is that we are building
+#' a dataframe that contains a summary of the estimated values of the basic
+#' reproduction number through time based on the parameters of the model.
 
 #' Compute a posterior summary of the samples of a piece-wise constant function.
 #'
@@ -34,120 +77,15 @@ step_function_cri <- function(ts, vss) {
   return(result)
 }
 
-#' Read a BEAST2 log file into a data frame.
-#'
-#' @param filename is the path to the log file.
-#'
-#' @return data frame containing the samples.
-#'
-read_beast2_log <- function(filename) {
-  read.csv(filename, sep = "\t", comment.char = "#")
-}
-
-#' Find the first matching node and return the named attribute
-#'
-#' @param x the XML document
-#' @param xp the xpath
-#' @param the attribute
-#' @param as_numeric boolean for casting to numeric (default is FALSE)
-#'
-xml_find_attr <- function(x, xp, attr, as_numeric=FALSE) {
-  a <- xml_attr(xml_find_first(x, xpath = xp), attr)
-  if (!as_numeric) {
-    a
-  } else {
-    as.numeric(a)
-  }
-}
-
-#' Find the first matching node and set the named attribute
-#'
-#' @param x the XML document
-#' @param xp the xpath
-#' @param attr the attribute
-#' @param v the value for the attribute
-#'
-xml_find_set_attr <- function(x, xp, attr, v) {
-  n <- xml_find_first(x, xpath = xp)
-  xml_set_attr(n, attr, v)
-}
-
-#' Find the first matching node and set the text to the given value
-#'
-#' @param x the XML document
-#' @param xp the xpath
-#' @param t the text to use
-#'
-xml_find_set_text <- function(x, xp, t) {
-  n <- xml_find_first(x, xpath = xp)
-  xml_set_text(n, value = t)
-}
-
-#' Format an XML file in place using js-beautify
-#'
-#' @param x is the filepath
-#'
-beautify_xml <- function(x) {
-  system2(command = "html-beautify", args = c("-f", x, "-r"))
-}
-
-## _____________________________________________________________________________
-
-## All the configuration is stored in \code{config.xml} but this is more
-## convenient.
-config <- read_xml("config.xml")
-input_files <- list(
-  log = xml_find_attr(config, "//mcmc", "logFileName")
-)
-output_files <- list(
-  mcmc = xml_find_attr(config, "//files/figures", "mcmcDiagnostic"),
-  r_eff = xml_find_attr(config, "//files/figures", "rEffectiveEstimate")
-)
-
-## _____________________________________________________________________________
-
-true_mu <- xml_find_attr(config, "//parameters/epidemic/rate", "recovery", TRUE)
-true_pop_size <- xml_find_attr(
-  config,
-  "//parameters/epidemic",
-  "populationSize",
-  TRUE)
-## posterior_samples <- read_beast2_log(input_files$log) |>
-##   select(starts_with("birthRate"), samplingRate.t, nuProb.t) |>
-##   mutate(
-##     r_eff_1 = birthRate.t.1 / (samplingRate.t + nuProb.t + true_mu),
-##     r_eff_2 = birthRate.t.2 / (samplingRate.t + nuProb.t + true_mu),
-##     r_eff_3 = birthRate.t.3 / (samplingRate.t + nuProb.t + true_mu)
-##   )
-posterior_samples <- read_beast2_log(input_files$log) |>
-  select(starts_with("birthRate"), samplingRate.t, nuProb.t) |>
-  mutate(
-    r_eff_1 = birthRate.t.1 / (samplingRate.t + nuProb.t + true_mu),
-    r_eff_2 = birthRate.t.2 / (samplingRate.t + nuProb.t + true_mu)
-  )
-lambda_change_times <-
-  xml_find_attr(config, "//inference/lambda", "changeTimes") |>
-  str_split(" ", simplify = TRUE) |>
-  as.numeric()
-sim_duration <- xml_find_attr(config, "//parameters/epidemic", "duration", TRUE)
-
-sim_data <- read_json(xml_find_attr(config, "//files/figures", "plotData"))
-sim_r_eff <- sim_data$rEffective |>
-  map(as.data.frame) |>
-  bind_rows()
-## _____________________________________________________________________________
-
 sf_times <- sim_duration - c(sim_duration, lambda_change_times, 0.0)
-## sf_samples <- list(
-##   posterior_samples$r_eff_1,
-##   posterior_samples$r_eff_2,
-##   posterior_samples$r_eff_3
-## )
 sf_samples <- list(
-  posterior_samples$r_eff_1,
-  posterior_samples$r_eff_2
+  timtam_post$r0_1,
+  timtam_post$r0_2
 )
 estimate_cri <- step_function_cri(sf_times, sf_samples)
+
+#' END STEP FUNCTION SUMMARY
+#'==============================================================================
 
 gg_r_eff <-
   ggplot() +
@@ -165,9 +103,42 @@ gg_r_eff <-
     mapping = aes(x = time, y = r_eff)
   ) +
   labs(x = "Days since outbreak began",
-       y = "Effective reproduction number")
+       y = "Effective reproduction number") +
+  theme_classic()
 
-ggsave(filename = output_files$r_eff,
+ggsave(filename = params_png,
        plot = gg_r_eff,
+       height = 10.5, width = 14.8,
+       units = "cm")
+
+
+prev_helper <- timtam_log |>
+  read_beast2_log(burn = num_to_burn) |>
+  mutate(
+    prev_nb_mean = TimTam.prevalence.mean,
+    prev_nb_size = ((TimTam.prevalence.mean ^ 2) /
+                    (TimTam.prevalence.variance - TimTam.prevalence.mean))
+  )
+
+prev_df <- data.frame(
+  sample = prev_helper$Sample,
+  prevalence = rnbinom(
+    n = nrow(prev_helper),
+    mu = prev_helper$prev_nb_mean,
+    size = prev_helper$prev_nb_size
+  )
+)
+
+prev_fig <- ggplot() +
+  geom_histogram(
+    data = prev_df,
+    mapping = aes(x = prevalence, y = ..density..),
+    bins = 20
+  ) +
+  labs(x = "Final prevalence of infection", y = "Posterior density") +
+  theme_classic()
+
+ggsave(filename = prev_png,
+       plot = prev_fig,
        height = 10.5, width = 14.8,
        units = "cm")
