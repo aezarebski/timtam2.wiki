@@ -1,42 +1,69 @@
 #+title: Tutorial 1
 
+This tutorial demonstrates how to use TimTam to estimate the reproduction number
+and prevalence of infection using a sequence alignment and a time series of
+confirmed cases.
+
 * Data and model
 
-In this tutorial we will analyse some of the data from [[https://github.com/aezarebski/timtam2/wiki/Tutorial-0][Tutorial 0]]:
-[[https://github.com/aezarebski/timtam2/wiki/tutorial-0/sample-sequences.fasta][sample-sequences.fasta]] and [[https://github.com/aezarebski/timtam2/wiki/tutorial-0/aggregated-occurrences.csv][aggregated-occurrences.csv]]. The following figure
-shows the number of infections through time in the simulation.
+The data we will analyse in this tutorial consists of a sequence alignment,
+[[https://github.com/aezarebski/timtam2/wiki/tutorial-0/sample-sequences.fasta][sample-sequences.fasta]], and a time series of daily case counts,
+[[https://github.com/aezarebski/timtam2/wiki/tutorial-0/aggregated-occurrences.csv][aggregated-occurrences.csv]]. These data were simulated from a birth-death process
+in which individuals give birth (infect) new individuals and die (cease to be
+infectious). There are three ways in which an individual can cease to be
+infectious, they can recover (in which case we don't observe their infection at
+all), they can generate a sequenced sample, (in which case we get a time stamped
+sequence) or they can generate an unsequenced sample, (in which case they appear
+in the dataset but there is no sequence data). For the unsequenced samples they
+are then aggregated into daily counts giving rise to the time series data.
+
+The following figure shows the number of infectious individuals ("infectious")
+through time along with the cumulative number of sequenced ("samples") and
+unsequenced samples ("occurrences") that have been collected:
 
 [[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-0-trajectories.png]]
 
-To simplify this tutorial we will assume that the death rate (\(0.046\)) is
-known along with the clock rate (\(10^{-3} / 365\)) and the origin time
-(\(70\)).
+Note that at the end of the simulation there are approximately 2250 infectious
+individuals, in the parameters used for this simulation, the basic reproduction
+number is \(1.85\). To simplify this tutorial we will assume that the death rate
+(\(0.046\)) is known along with the clock rate (\(10^{-3} / 365\)) and the
+origin time (\(70\)).
 
 * Analysis
 
-1. Create XML using BEAUti.
-   1. Load the sequence data into BEAUti with the tip-dates auto-configured.
-   2. Select the tree prior to /Tim Tam Model/.
-   3. Set the clock rate to =0.00000274=.
-2. Compute the offset for the time series of cases using [[https://github.com/aezarebski/timtam2/wiki/tutorial-1/print-disaster-data.R][print-disaster-data.R]].
-   Save the output of this script as you'll need it in the next step.
-3. Tweak the XML:
-   - Remove operators relating to the clock rate.
-   - Include the output from the R script as the values of =disasterTimes=
-     and =disasterSizes=.
-   - (Optional) set the =chainLength= to a small value if you are in a hurry.
+1. Create a new folder to work in and put copies of [[https://github.com/aezarebski/timtam2/wiki/tutorial-0/sample-sequences.fasta][sample-sequences.fasta]], and
+   [[https://github.com/aezarebski/timtam2/wiki/tutorial-0/aggregated-occurrences.csv][aggregated-occurrences.csv]] there.
+2. Create an XML file using BEAUti.
+   1. Load the sequence data into BEAUti
+   2. Include the tip-dates, the default auto-configured values should work.
+   3. Leave the site model on the default values.
+   4. Set the clock rate to =0.00000274= in the clock model.
+   5. Select the tree prior to /Tim Tam Model/.
+   6. (Optional) set the chain length to a smaller value if you are in a hurry.
+   7. Save the resulting file as an XML.
+3. Download and run [[https://github.com/aezarebski/timtam2/wiki/tutorial-1/print-disaster-data.R][print-disaster-data.R]] and keep a copy of the data that gets
+   printed out, this is the representation of the time series data that TimTam
+   expects. Because we are working with times relative to date of the last
+   sequence we have to shift the times to agree with that.
+4. Tweak the XML:
+   - Remove operators relating to the clock rate (there should be two of them.)
+   - Include the output from the R script as the values of =disasterTimes= and
+     =disasterSizes= in the TimTam distribution node, if you have followed the
+     steps above, this should have the ID =TimTam.t:sample-sequences=.
    - The final XML should look like [[https://github.com/aezarebski/timtam2/wiki/tutorial-1/timtam-analysis.xml][timtam-analysis.xml]].
-4. Run MCMC (you may want to grab a coffee while this is running.)
-5. Plot results using [[https://github.com/aezarebski/timtam2/wiki/tutorial-1/post-processing.R][post-processing.R]]
+5. Run MCMC (you may want to grab a coffee while this is running.)
+6. Plot results using [[https://github.com/aezarebski/timtam2/wiki/tutorial-1/post-processing.R][post-processing.R]], this should produce the two figures
+   shown below.
 
 * Results
 
 The first figure shows the posterior distribution of the (basic) reproduction
-number and the true value used in the simulation.
+number and the true value used in the simulation (shown as the vertical line).
 
 [[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-1-marginals.png]]
 
 The second figure shows the posterior distribution of the prevalence at the time
-of the last datum.
+of the last observation, i.e. the number of infectious people at the present.
+Recall from above that this is approximately 2250.
 
 [[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-1-prevalence.png]]

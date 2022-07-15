@@ -101,7 +101,9 @@ plot_df <- data.frame(
 
 fig <- ggplot(plot_df, aes(x = time, y = size, colour = population)) +
   geom_line() +
-  labs(x = "Time", y = NULL, colour = "Population")
+  labs(x = "Days", y = NULL, colour = "Population") +
+  theme_classic() +
+  theme(legend.position = c(0.2, 0.8))
 
 ggsave(filename = trajectory_fig_output,
        plot = fig,

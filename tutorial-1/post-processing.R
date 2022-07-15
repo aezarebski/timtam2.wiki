@@ -1,6 +1,7 @@
 suppressPackageStartupMessages(library(dplyr))
 library(reshape2)
 library(ggplot2)
+library(magrittr)
 
 read_beast2_log <- function(filename, burn=0) {
   y <- read.csv(filename, sep = "\t", comment.char = "#")
@@ -14,12 +15,15 @@ num_to_burn <- 100
 true_death_rate <- 0.046
 true_occ_rate <- 0.046
 
-timtam_post <- timtam_log |>
-  read_beast2_log(burn = num_to_burn) |>
+## Make a figure showing what the posterior distribution of the reproduction
+## number looks like.
+
+timtam_post <- timtam_log %>%
+  read_beast2_log(burn = num_to_burn) %>%
   mutate(
     r0 = birthRate / (samplingRate + true_death_rate + nuProb)
-  ) |>
-  select(r0) |>
+  ) %>%
+  select(r0) %>%
   melt(id.vars = c())
 
 params_fig <- ggplot() +
@@ -37,11 +41,11 @@ ggsave(filename = params_png,
        height = 10.5, width = 14.8,
        units = "cm")
 
+## Make a figure showing what the posterior distribution of the prevalence looks
+## like.
 
-
-
-prev_helper <- timtam_log |>
-  read_beast2_log(burn = num_to_burn) |>
+prev_helper <- timtam_log %>%
+  read_beast2_log(burn = num_to_burn) %>%
   mutate(
     prev_nb_mean = TimTam.prevalence.mean,
     prev_nb_size = ((TimTam.prevalence.mean ^ 2) /
