@@ -1,16 +1,29 @@
 #+title: Tutorial 3
 
+This tutorial demonstrates how to use TimTam to estimate the reproduction number
+and prevalence of infection using a sequence alignment and a time series of
+confirmed cases generated during an SIR type epidemic.
+
 * Data and model
 
-In this tutorial we will simulate a new data set from an SIR model using [[http://tgvaughan.github.io/MASTER/][MASTER]].
- The sequence data is [[https://github.com/aezarebski/timtam2/wiki/tutorial-3/sample-sequences.fasta][sample-sequences.fasta]] and the timeseries data is
- [[https://github.com/aezarebski/timtam2/wiki/tutorial-3/aggregated-occurrences.csv][aggregated-occurrences.csv]]. We will model this data as resulting from a
- birth-death-process with a time varying birth rate to account for the depletion
- of the susceptible portion of the population. The trajectories of the number of
- susceptible and infectious individuals, along with the cumulative number of
- removed/sampled/observed infections are shown in the figure below.
+The data we will analyse in this tutorial consists of a sequence alignment,
+[[https://github.com/aezarebski/timtam2/wiki/tutorial-3/sample-sequences.fasta][sample-sequences.fasta]], and a time series of daily case counts,
+[[https://github.com/aezarebski/timtam2/wiki/tutorial-3/aggregated-occurrences.csv][aggregated-occurrences.csv]]. These data come from a simulation of an SIR model
+with [[http://tgvaughan.github.io/MASTER/][MASTER]]. The figure below shows the number of people in the population who
+are susceptible, infectious or removed through time. The figure also shows the
+/cumulative/ number of infectious people that have been either sequenced, or
+observed to be infectious but not sequenced.
 
 [[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-3-simulation-trajectory.png]]
+
+In the SIR model the force of infection decreases as the number of susceptible
+individuals declines. To account for this in our analysis of these data we will
+use a time varying birth rate.
+
+Note that at the end of the simulation there are approximately \(400\)
+infectious individuals. To simplify this tutorial we will assume that the death
+rate (\(0.1\)) is known along with the clock rate (\(10^{-3}\)) and the origin
+time (\(40\)).
 
 * Analysis
 
@@ -18,27 +31,36 @@ To simplify this tutorial we will assume that the death rate of \(0.1\) is known
 along with the clock rate (\(0.0001\)) and the origin time (\(40\)). We will
 consider a birth rate that has a single change at \(10\) days before the present
 
-1. Create XML using BEAUti.
-   1. Load the sequence data into BEAUti with the tip-dates auto-configured.
-   2. Select the tree prior to /Tim Tam Model/.
-   3. Set the clock rate to =0.001=.
-2. Compute the offset for the time series of cases using [[https://github.com/aezarebski/timtam2/wiki/tutorial-3/print-disaster-data.R][print-disaster-data.R]].
-   Save the output of this script as you'll need it in the next step.
-3. Tweak the XML:
-   - Remove operators relating to the clock rate.
+1. Create a new folder to work in and put copies of the data there:
+   [[https://github.com/aezarebski/timtam2/wiki/tutorial-3/sample-sequences.fasta][sample-sequences.fasta]], [[https://github.com/aezarebski/timtam2/wiki/tutorial-3/aggregated-occurrences.csv][aggregated-occurrences.csv]].
+2. Create an XML file using BEAUti.
+   1. Load the sequence data into BEAUti
+   2. Include the tip-dates, the default auto-configured values should work.
+   3. Leave the site model on the default values.
+   4. Set the clock rate to =0.001= in the clock model.
+   5. Select the tree prior to /Tim Tam Model/.
+   6. (Optional) set the chain length to a smaller value if you are in a hurry.
+   7. Save the resulting file as an XML.
+3. Download and run [[https://github.com/aezarebski/timtam2/wiki/tutorial-3/print-disaster-data.R][print-disaster-data.R]] and keep a copy of the data that gets
+   printed out, this is the representation of the time series data that TimTam
+   expects. Because we are working with times relative to date of the last
+   sequence we have to shift the times to agree with that.
+4. Tweak the XML:
+   - Remove operators relating to the clock rate (there should be two of them.)
    - Set the removal rate, =mu= to \(0.1\) and the origin time to \(40\).
    - Set the initial values of the parameters to values close to those from the
      simulation --- yes, this is cheating --- \(\psi=0.02\), \(\nu=0.08\), and
      \(\lambda=0.4\)
-   - Include the output from the R script as the values of =disasterTimes=
-     and =disasterSizes=.
+   - Include the output from the R script as the values of =disasterTimes= and
+     =disasterSizes= in the TimTam distribution node, if you have followed the
+     steps above, this should have the ID =TimTam.t:sample-sequences=.
    - Set the change point for the birth rate by adding the XML snippet below to
      the =TimTam.t:sample-sequences= node, change the dimension of =birthRate=
      to \(2\), and add ~conditionOnObservation="false"~ in in this node as well.
-   - (Optional) set the =chainLength= to a small value if you are in a hurry.
    - The final XML should look like [[https://github.com/aezarebski/timtam2/wiki/tutorial-3/timtam.xml][timtam.xml]].
-4. Run MCMC (you may want to grab a coffee while this is running.)
-5. Plot results using [[https://github.com/aezarebski/timtam2/wiki/tutorial-3/post-processing.R][post-processing.R]]
+5. Run MCMC (you may want to grab a coffee while this is running.)
+6. Plot results using [[https://github.com/aezarebski/timtam2/wiki/tutorial-3/post-processing.R][post-processing.R]], this should produce the two figures
+   shown below.
 
 #+begin_src xml
   <parameter spec="parameter.RealParameter" estimate="false" name="lambdaChangeTimes">10.0</parameter>
@@ -47,12 +69,23 @@ consider a birth rate that has a single change at \(10\) days before the present
 
 * Results
 
-A visualisation of the estimate of the effective reproduction number through
-time is shown below along with the value of this parameter in the full
-simulation.
+The first figure below shows the posterior distribution of the effective
+reproduction number through time along with the value of this parameter in the
+full simulation.
 
 [[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-3-marginals.png]]
 
-and
+The next figure shows the posterior distribution of the prevalence at the time
+of the last observation, i.e. the number of infectious people at the present.
+Recall from above that this is approximately 400.
 
 [[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-3-prevalence.png]]
+
+* Appendix
+
+** Simulation
+
+The data used in this tutorial was simulated with [[http://tgvaughan.github.io/MASTER/][MASTER]]. The simulation follows
+an SIR type epidemic in a closed population of 4000 people. The XML that
+specified this simulation is [[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/tutorial-3/epidemic-simulation.xml][epidemic-simulation.xml]] and the R script to extract
+sequences and the time series of cases is [[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/tutorial-3/pre-processing.R][pre-processing.R]].

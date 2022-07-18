@@ -7,6 +7,7 @@ suppressPackageStartupMessages(library(purrr))
 library(reshape2)
 library(stringr)
 library(xml2)
+library(magrittr)
 set.seed(1)
 
 sim_json <- "tutorial-3-simulation-output.json"
@@ -28,7 +29,7 @@ plot_traj_df <- data.frame(
   removed = sim_data$R[1,],
   sampled = sim_data$R[2,],
   occurrence = sim_data$R[3,]
-) |> melt(id.vars = "time")
+) %>% melt(id.vars = "time")
 
 gg_traj <- ggplot() +
   geom_line(
@@ -80,8 +81,8 @@ agg_df <- data.frame(
 )
 
 padding_df <- data.frame(time = seq.int(max(agg_df$time)), empty_obs = 0)
-filled_agg_df <- full_join(x = padding_df, y = agg_df, by = "time") |>
-  mutate(size = ifelse(is.na(num_occ), empty_obs, num_occ)) |>
+filled_agg_df <- full_join(x = padding_df, y = agg_df, by = "time") %>%
+  mutate(size = ifelse(is.na(num_occ), empty_obs, num_occ)) %>%
   select(time, size)
 
 write.table(x = filled_agg_df,

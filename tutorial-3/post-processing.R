@@ -2,6 +2,7 @@ suppressPackageStartupMessages(library(dplyr))
 library(reshape2)
 library(ggplot2)
 library(jsonlite)
+library(magrittr)
 
 read_beast2_log <- function(filename, burn=0) {
   y <- read.csv(filename, sep = "\t", comment.char = "#")
@@ -21,8 +22,8 @@ net_removal_rate <- true_death_rate + true_occ_rate + true_sampling_rate
 lambda_change_times <- 10.0
 sim_duration <- 40.0
 
-timtam_post <- timtam_log |>
-  read_beast2_log(burn = num_to_burn) |>
+timtam_post <- timtam_log %>%
+  read_beast2_log(burn = num_to_burn) %>%
   mutate(
     r0_1 = birthRate.1 / (samplingRate + true_death_rate + nuProb),
     r0_2 = birthRate.2 / (samplingRate + true_death_rate + nuProb)
@@ -112,8 +113,8 @@ ggsave(filename = params_png,
        units = "cm")
 
 
-prev_helper <- timtam_log |>
-  read_beast2_log(burn = num_to_burn) |>
+prev_helper <- timtam_log %>%
+  read_beast2_log(burn = num_to_burn) %>%
   mutate(
     prev_nb_mean = TimTam.prevalence.mean,
     prev_nb_size = ((TimTam.prevalence.mean ^ 2) /
