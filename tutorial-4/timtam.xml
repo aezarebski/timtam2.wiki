@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><beast beautitemplate='Standard' beautistatus='' namespace="beast.core:beast.evolution.alignment:beast.evolution.tree.coalescent:beast.core.util:beast.evolution.nuc:beast.evolution.operators:beast.evolution.sitemodel:beast.evolution.substitutionmodel:beast.evolution.likelihood" required="" version="2.6">
+
+    <data
+id="sample-sequences"
+spec="Alignment"
+name="alignment">
+                        <sequence id="seq_100_35.547160" spec="Sequence" taxon="100_35.547160" totalcount="4" value="aacacattccttactcccgaataaaccaacccagttgtcacctgggcgatcagaaagtcttgcagccactccagtgcttccgtgagatagatcgttcaaa"/>
+                        <sequence id="seq_1010_28.619922" spec="Sequence" taxon="1010_28.619922" totalcount="4" value="agtacactgggtaagtacctataaagcaacgcggttgacgccggcgagcgcaggatccgttccagccaccgcagtgctgacgtgagaaccatggtaagca"/>
+                        <sequence id="seq_1015_21.074732" spec="Sequence" taxon="1015_21.074732" totalcount="4" value="agtacactggttaagcacctataaagcaacgcggtagacgccggcgagcgcaggatccgttccgcccaccgcagtgatgtcgtcagaaacatagtaagca"/>
+                        <sequence id="seq_1019_21.053510" spec="Sequence" taxon="1019_21.053510" totalcount="4" value="agtacactggttaagcacctataaagcaacgcggtagacggcggcgagcgcaggatccgttccgcccaccgcagtgatgtcgtcagaaacatagtaagca"/>
+                        <sequence id="seq_1025_36.320701" spec="Sequence" taxon="1025_36.320701" totalcount="4" value="agttcattgagcacaccccccgcaggcaacccagtagaggccggcgcgaccaggatgcattccggccacccgagtggtgtcgtcaatgagatagtaagca"/>
+                        <sequence id="seq_1031_25.715729" spec="Sequence" taxon="1031_25.715729" totalcount="4" value="agttcattgcgcaaacccctgaaaggcaacacagttgacgccggggagcccaggatgccttcaggccaccccagtgctgtcgtgaggatgatagtaagca"/>
+                        <sequence id="seq_1043_31.373270" spec="Sequence" taxon="1043_31.373270" totalcount="4" value="agttcattgcgcaaccccctgtaaggcaacccagtagtcgcaggaccgtccaggataccttccggccaccccaatcctgtcgtgagtgagatagtgagca"/>
+                        <sequence id="seq_1047_38.268270" spec="Sequence" taxon="1047_38.268270" totalcount="4" value="aattcaatgcgcatcccccagaaaggcaaaccagtagacgtcggggcgccaaggatgccgtccggccagcccagtgctttagtcagagagatagtaagca"/>
+                        <sequence id="seq_104_28.822553" spec="Sequence" taxon="104_28.822553" totalcount="4" value="aattcattccttaatcccgaataaaccaacccagtagtcccctgggcgatcaggatgtcttccggcaaccccagtgcttccgtgagatagatcgttcgaa"/>
+                        <sequence id="seq_1061_25.316807" spec="Sequence" taxon="1061_25.316807" totalcount="4" value="ggtacactccgcacaccgctataaagcagccgggtagtccacggggcgcgcccgctgccttccggacactccagtgctgtcctgagatagatcttacgca"/>
+                        <sequence id="seq_1062_25.851462" spec="Sequence" taxon="1062_25.851462" totalcount="4" value="ggtagactccgcacaccgctacaaagcagcccggtagtccacggggcgcgcaggttgtcttccgggcactgcagtgctgtcctgagatagatcttacgca"/>
+                        <sequence id="seq_1100_20.272336" spec="Sequence" taxon="1100_20.272336" totalcount="4" value="ggtacactacgtaaagccctataaagcaacccggtactccccggggcgcgcaggatgccttccggccactccagtgctgtcgtgagatagatgttacgca"/>
+                        <sequence id="seq_1111_20.053518" spec="Sequence" taxon="1111_20.053518" totalcount="4" value="ggtacactccgtaaacccctataaagcaacccggtactccccggggcgcgcaggatgccttctggccactccagtgctgtcgtgagttagatcttacgca"/>
+                        <sequence id="seq_112_25.332605" spec="Sequence" taxon="112_25.332605" totalcount="4" value="gttacatcccttaatgccgtctaaaccaacccagtagtccgctgggcgttcaggataccttcaggcaatcccagtgcttgcgttagataaatcgtgcgca"/>
+                        <sequence id="seq_1144_29.446121" spec="Sequence" taxon="1144_29.446121" totalcount="4" value="ggtacatcccgtaaaccctgataaagcaaccacgtagtccccggggcgcgcaggatgcctgccggctactccagtgctaacggtagatagatcgtaagca"/>
+                        <sequence id="seq_1146_28.988912" spec="Sequence" taxon="1146_28.988912" totalcount="4" value="ggtacattcggtaaaccccgatcaagcaaccacatagtccccgcggcgcgcagcatgcctgccggctaccccattgctaacggtagatagatcttaagca"/>
+                        <sequence id="seq_1158_26.545804" spec="Sequence" taxon="1158_26.545804" totalcount="4" value="agtacattcggcaaacccctataaagcaccgccgtcgtccccggtgcgcgcagcatgcctgccggctactccagtgctgtcgtttgatagatcttaagca"/>
+                        <sequence id="seq_1174_29.552898" spec="Sequence" taxon="1174_29.552898" totalcount="4" value="agtacattccttacccccctataaagtaagcccgtggtccacggggcgtgcaggaggactgccgggcaccccagtgctgtggtgagatagaccttcagca"/>
+                        <sequence id="seq_1189_29.449192" spec="Sequence" taxon="1189_29.449192" totalcount="4" value="agtacattccgtaaacctctataaagccaccccttggtcccgggggcgtgcagtatgcctgccggccaccccagtgctgtcgtgagatagctctttagca"/>
+                        <sequence id="seq_1217_25.032435" spec="Sequence" taxon="1217_25.032435" totalcount="4" value="agtacattccgtaaaccaatataaagcagccccgtagtccccggggcgcgcttcgtgccggccggccaccctagagctgtcgtgagatagatctcaagca"/>
+                        <sequence id="seq_1222_22.466692" spec="Sequence" taxon="1222_22.466692" totalcount="4" value="agtacattccttaaacccctacaaagcgaccccgtattctccgggccgcgcagggtgcctaccgggcaccccggtgctgtcgtgagaaagatcttaagca"/>
+                        <sequence id="seq_1245_32.504375" spec="Sequence" taxon="1245_32.504375" totalcount="4" value="ggtacattacgtaaacccctatcaagcaacgcggcagtccccgggtagcgcaaggtgccggccggccaccccagtgctctcgagagacagatcgttcgca"/>
+                        <sequence id="seq_1253_25.827895" spec="Sequence" taxon="1253_25.827895" totalcount="4" value="agtccattcggtaaacgcctataaagccacacccaagtccgcgggcaccccagggtgcgtgccggccacccaagtgctgtcgtgagacagatcgtaagca"/>
+                        <sequence id="seq_125_35.474511" spec="Sequence" taxon="125_35.474511" totalcount="4" value="actacattgcttaatcccgtataaaacaacccagtagtcccccgggcgatctggcggacttcccgcaacccctgtgcttgcgatagatagatagttcgct"/>
+                        <sequence id="seq_1302_24.633759" spec="Sequence" taxon="1302_24.633759" totalcount="4" value="agttcactccgtaaacccctataaagcaaccccctagtccgcgggtctcgcatggtgcctgccggccaccccactgatgttgtgacttagatcttaagca"/>
+                        <sequence id="seq_131_26.229432" spec="Sequence" taxon="131_26.229432" totalcount="4" value="attacattccttaatcccgtttaaacctacccagtagtccacttggcgatcgggatgccttacggcaacctcagtcctttcgttggatagatcgttaaca"/>
+                        <sequence id="seq_1322_32.475866" spec="Sequence" taxon="1322_32.475866" totalcount="4" value="agtacattccgtaaacccttgtcaaggaaccccgttgtagccggagcgcgcaggatgcctcccgttcaccccagagctatcgtgagatagatgttaagcc"/>
+                        <sequence id="seq_1338_28.104319" spec="Sequence" taxon="1338_28.104319" totalcount="4" value="agtccattccgtacacccacctagagcaatcccgtaggcgccggggcgcgcaggattcctcccggccatcccagtggtgttgtgagatagaacttcagca"/>
+                        <sequence id="seq_1357_38.528785" spec="Sequence" taxon="1357_38.528785" totalcount="4" value="aggacattccttgaacccctataaagcaatccagtggtccaccgggcgctcaagatgccctcagttcaccccggtgtttgcgttagattcatcgtaagca"/>
+                        <sequence id="seq_1360_29.472292" spec="Sequence" taxon="1360_29.472292" totalcount="4" value="agtacattgcttaaacgcctataaagtaatccagtagttcactgggcgctcaagatgcctttcgtccaccccggtgtttgcgttagatcgatcgtaagca"/>
+                        <sequence id="seq_1384_39.626422" spec="Sequence" taxon="1384_39.626422" totalcount="4" value="agtacattcgctagagccctctaaagcaaactagttgccccctccgagctcaagattcctgccggccacaaatgtactgtcactagtttgatggtgacca"/>
+                        <sequence id="seq_1398_24.766962" spec="Sequence" taxon="1398_24.766962" totalcount="4" value="agtccattccttaaacccctctaaaccaatccagtagtcctgagggcgctcaacatgccttctggccacgccactgcttgcgctagttagatcgtaagct"/>
+                        <sequence id="seq_139_26.274783" spec="Sequence" taxon="139_26.274783" totalcount="4" value="attacattccttaggaccgtataaacatttccagtagccccctgggcgttcacgatgccttgcggcaacaccagggcctgcgttagagagatggttagca"/>
+                        <sequence id="seq_1410_21.602004" spec="Sequence" taxon="1410_21.602004" totalcount="4" value="agtacattccttaaacccctataaagaaatccagtagtcccctgggcgctccagatgccttccggcaaccccagtgtttgcgctggttagatcgtaagca"/>
+                        <sequence id="seq_1411_26.922143" spec="Sequence" taxon="1411_26.922143" totalcount="4" value="tgtacattccttaaacccctatgaagaaatccagtagtcccctgtgcgctccagatgccttcaggcaaccccagtgtttgcgctggttagaccgtaagca"/>
+                        <sequence id="seq_1421_24.877420" spec="Sequence" taxon="1421_24.877420" totalcount="4" value="agtacgttccttaaacccctataaagaaatccagtagtcccctgggcggtcaagatgccttccggccaccccagtgtttgcgctggtaaaatcgtaagca"/>
+                        <sequence id="seq_1422_27.147518" spec="Sequence" taxon="1422_27.147518" totalcount="4" value="agtacattccttaaacccctattaagaaatccagtagtcacctgggcggtcaagctgccttccggccaacccagtgtttgcgctggttaaatcgtaagca"/>
+                        <sequence id="seq_1423_28.569216" spec="Sequence" taxon="1423_28.569216" totalcount="4" value="agcacattccttaaacccctataaagaaatccagtagtcccctcggcggtcaagctgccttccgaccaacccagtgtttgcgctggttaaatcgtaagca"/>
+                        <sequence id="seq_1424_24.201486" spec="Sequence" taxon="1424_24.201486" totalcount="4" value="agtacattccttaaacccctataaagaaatccagtagtcccctgggcggtcaagatgccttccggccaccccagtgtttgcgctggttaaatcgtaagca"/>
+                        <sequence id="seq_1435_27.150363" spec="Sequence" taxon="1435_27.150363" totalcount="4" value="agtacattcctgaaacccctatacaccaagtcagttgtctcctgggcgttcaagatgccttccggccaccccagtgcttgcgctggatagatcgttagca"/>
+                        <sequence id="seq_1446_21.752578" spec="Sequence" taxon="1446_21.752578" totalcount="4" value="agaacattccttaaacccctataaagcaatccagtagtcccctgggcgctcaagataccttccggccacatcagtgtttgcgctggttaggtcgtaagca"/>
+                        <sequence id="seq_1458_30.068010" spec="Sequence" taxon="1458_30.068010" totalcount="4" value="agtacattccttaaacccctataaagcaatctactggtcccctgggcgctcaagataccttccggccaccccagtttttgcgctggttagctcgtaagga"/>
+                        <sequence id="seq_1468_30.444329" spec="Sequence" taxon="1468_30.444329" totalcount="4" value="agtacattccttaaagccctataatgcaacccacttgtccccttggcgctcaagatggcctcccggtcctccagtgtttgcgctgcctagcccttgcgca"/>
+                        <sequence id="seq_1478_37.142038" spec="Sequence" taxon="1478_37.142038" totalcount="4" value="agtacattccgacaagccctataaagcaatccactagccccctgggcgctcacgatgccttctgaccacgcgagggtttgcgatggctaccccttaagca"/>
+                        <sequence id="seq_1488_23.445004" spec="Sequence" taxon="1488_23.445004" totalcount="4" value="tgtacattccataaacccctataaagcggtccagtagtccactgggcgctcaagatgcctgccggccaccccagtgtctgcgctggttaggtcgttagca"/>
+                        <sequence id="seq_1492_24.603319" spec="Sequence" taxon="1492_24.603319" totalcount="4" value="agcacattccttaaacctctataatgcaatccagtacgccccagggcgctgaagatgccttccggccaccccagtgttggcggttgttagatcgtatgca"/>
+                        <sequence id="seq_1509_33.263351" spec="Sequence" taxon="1509_33.263351" totalcount="4" value="agtacattgcttaagcctttataaggcactccagtattccccgggacactgaagaagccttccggagaccccactgttggcgcaggtaagaacctaagca"/>
+                        <sequence id="seq_152_27.317206" spec="Sequence" taxon="152_27.317206" totalcount="4" value="ttcccaggcattaaggccgtatcacccatgccaggccctccctgcgcgatcaggatgctttccgggcacgctactgcctgcatcagagagatagtttggt"/>
+                        <sequence id="seq_1533_26.151672" spec="Sequence" taxon="1533_26.151672" totalcount="4" value="agtacattccttaaccccctataacgcaatacatcagtcccctgggcgctcaagatcccatcctcccaccaaagtgcttgcgttagatagctcgtaagaa"/>
+                        <sequence id="seq_1558_36.685405" spec="Sequence" taxon="1558_36.685405" totalcount="4" value="ccttgagtcggacgccccttagaacgcactccaggggagcccggggagctaaagctcccttcccggcacccaagtgtttgggctagatagatcgtaagca"/>
+                        <sequence id="seq_1577_27.034465" spec="Sequence" taxon="1577_27.034465" totalcount="4" value="atttcattcctataccccctataaagcactccagtagtgcccggggagctcaagatcccttcggcgcacccaagtttttgctatggatagatcgtcagca"/>
+                        <sequence id="seq_1598_30.752252" spec="Sequence" taxon="1598_30.752252" totalcount="4" value="agtacttgccctagacccatttaaatcagcccagaagtgccctgggctgcaacgatgacttccggccacgccactgcttgcgatacctacatcgtatgca"/>
+                        <sequence id="seq_1605_39.436765" spec="Sequence" taxon="1605_39.436765" totalcount="4" value="agtctttgccctatacccgtttaaatcgggtcagaagtgccctgggctgcaacgatgacttcccgccacgccaatgcttgcgatacctacatcgaatgca"/>
+                        <sequence id="seq_1627_22.435414" spec="Sequence" taxon="1627_22.435414" totalcount="4" value="agtacttgccctatacccctataaagctccccagaagtgccctgggctgcaacgatgccttccggtcacgccagtgcttgcgttacctagatcgtaagca"/>
+                        <sequence id="seq_1678_32.098206" spec="Sequence" taxon="1678_32.098206" totalcount="4" value="aatactatcttaacatcaataccagacgagccagtagccccctgggcgaaccggatgtgttcagcccaccgccttgcttgccttagagagctcgtatgca"/>
+                        <sequence id="seq_1681_27.957799" spec="Sequence" taxon="1681_27.957799" totalcount="4" value="agtactatcttaacatcaatatcagacgagccagtagccccctgggcgaacaggctttcttcagcccaccgccttgcttgcattagagaggtcgcatgcg"/>
+                        <sequence id="seq_1684_33.298930" spec="Sequence" taxon="1684_33.298930" totalcount="4" value="agtacaatcataacccaaatatcagccggcccaatagccccctggggcaaccggatgtcttaaggccagcgccttgcttgcatttgaaagatcgtatgca"/>
+                        <sequence id="seq_1702_39.439600" spec="Sequence" taxon="1702_39.439600" totalcount="4" value="agtactatcacaacgccgatatcacatggcccagtagccacatgggggaacaggctttttttaggccaccgcattccttgtattagaaagcccgtatgca"/>
+                        <sequence id="seq_1730_28.633020" spec="Sequence" taxon="1730_28.633020" totalcount="4" value="aatgcattaattacacccatatcagacaacccaatagtaccctgggcaattaggatgacttccggccatcccattgcttgggctagactgatcgttacca"/>
+                        <sequence id="seq_1751_26.980805" spec="Sequence" taxon="1751_26.980805" totalcount="4" value="agttcactcattaaacccctacgaaagaacccactagtcccctgtgtcatcaagctgcctcgcggcccccctattacttttcttagttagatcgaaggca"/>
+                        <sequence id="seq_175_23.157408" spec="Sequence" taxon="175_23.157408" totalcount="4" value="agtccatcccttaagcccgtattaaccatgccagtagtcccctgtgcgatcaagacgccttccggcaacgccagtgcttgcttcagagagaccgtgagca"/>
+                        <sequence id="seq_1771_23.388539" spec="Sequence" taxon="1771_23.388539" totalcount="4" value="aggacattccttctgcgcccataaaacaacccagtgctcgccgaggcgatccggatgcgttccggccacccttttccttgtgttagagaaaccgtaagca"/>
+                        <sequence id="seq_1772_24.329700" spec="Sequence" taxon="1772_24.329700" totalcount="4" value="aggacattccttctgcgcccataaaagaacccagtgctcgcctaggcgatccggatgcgttccggccacccttttccttgtgttagaggaaccgtaagca"/>
+                        <sequence id="seq_1775_26.733070" spec="Sequence" taxon="1775_26.733070" totalcount="4" value="aggacattgtttatgcgcccataaaacaacccagcgctcgcctaggggatccggatgcgttccggccacccttttccttgtgttagaaaaactgtaagca"/>
+                        <sequence id="seq_1786_20.205656" spec="Sequence" taxon="1786_20.205656" totalcount="4" value="aggacattccttatgcccccataaaacaacccagtgctccccaaggcgatccggatgccttccggccacccttttccttgtgatagaaaaatcgtaagca"/>
+                        <sequence id="seq_1793_21.500864" spec="Sequence" taxon="1793_21.500864" totalcount="4" value="agtaaattcctaacgcccccataaaacaccccagtagtcgcctaggcaatcaggatgccctctggccacggttttgcttgtgttacagacatcgtaacca"/>
+                        <sequence id="seq_1802_24.955919" spec="Sequence" taxon="1802_24.955919" totalcount="4" value="agtacatgtctaacgcccttataaaaaaacctagcagtcccctaggtgatcaagatgccttccggcagcccttttgcttgtgttaaaaagatggtatgca"/>
+                        <sequence id="seq_1822_20.026401" spec="Sequence" taxon="1822_20.026401" totalcount="4" value="agtacattccctacgcccctgtaaaacatctcagtagtcccataggcgatcaggcttccttccggccccccttttgcttgtgttagagagatcataaaca"/>
+                        <sequence id="seq_1859_27.073245" spec="Sequence" taxon="1859_27.073245" totalcount="4" value="agtacataccctggacccctgtaaaacatctcagtagtcccctcggcgataaggcttcctaccggccatccttttgcttgtgatagagagatcgtaagta"/>
+                        <sequence id="seq_1883_29.696712" spec="Sequence" taxon="1883_29.696712" totalcount="4" value="agtgcagtctttacgcccccaaaacacaactaactaggcacataggcgatcaggctccctgcccgccaccattttgtatctgttgaagagatcgtaagca"/>
+                        <sequence id="seq_1928_20.625819" spec="Sequence" taxon="1928_20.625819" totalcount="4" value="agtacactacttacacccccataaaacaacacagtagtcccctaggtgatcagtatggcttcctgtcacccttttgcttgttttaaagagatcgtaagaa"/>
+                        <sequence id="seq_192_29.545973" spec="Sequence" taxon="192_29.545973" totalcount="4" value="actccataccttaggccagtattatccatgccaggagtcccctgggcaataaggatgccttccggcaacgtcagtgcttgcttcagaacgatcgttagca"/>
+                        <sequence id="seq_1971_26.783054" spec="Sequence" taxon="1971_26.783054" totalcount="4" value="agtccactcctaacacccccataaaacaagccattagtccccgaggcgatcagaatgcgctccggtcacccttttgcttgttttagagagatcttaagca"/>
+                        <sequence id="seq_1976_39.791171" spec="Sequence" taxon="1976_39.791171" totalcount="4" value="agcacactcctcgtccccccatgtaacaagccacgattcccctaggagatcagattggcctcagctaacccatttggtttttttagggacaacgtaatca"/>
+                        <sequence id="seq_1982_36.201554" spec="Sequence" taxon="1982_36.201554" totalcount="4" value="agtacacgccttacagccccataaaacaagccaatagttccattggcgatcagagtgccctccggtcaaacttttggttgttataaagagatcgacagga"/>
+                        <sequence id="seq_1993_34.092395" spec="Sequence" taxon="1993_34.092395" totalcount="4" value="agttccctccttacacccccataaaacaacccagtagtcccctgggcgatcagtatggcttctggtcacacttttgcttgttttatagagatcctacgca"/>
+                        <sequence id="seq_19_23.629600" spec="Sequence" taxon="19_23.629600" totalcount="4" value="agtaccaacctgaagcccgaactaaacatcccagtagtcgtctgggagctcaggatgccttccggcttcccaagtgcttacgttagagagattgttagcg"/>
+                        <sequence id="seq_2005_37.346800" spec="Sequence" taxon="2005_37.346800" totalcount="4" value="agtaaactccttacacccccatcaaaaaacccagttgtcacctaggcaatcagaatgcgttccggtcacccttttgcttattttggagagatagtaagca"/>
+                        <sequence id="seq_2024_25.414551" spec="Sequence" taxon="2024_25.414551" totalcount="4" value="agcacattactaacgctgctttaaaacaacgcggtagtcctctaggtcataaggatgcattcctcctaccctattacttgtgttagagagatcgtaatta"/>
+                        <sequence id="seq_2026_22.214155" spec="Sequence" taxon="2026_22.214155" totalcount="4" value="agcacattcctaacgctgctttaaaacaacgcggtagtcctctaggtcataagtatgcattccgcccaccctattacttgtgttagagagatcgtaatta"/>
+                        <sequence id="seq_2045_20.290489" spec="Sequence" taxon="2045_20.290489" totalcount="4" value="aggacattcctcaggccactataagtcaacccagtagtcccctaggtgatcagggtgcttcccgaccaccctattgtttgtgttagacagctcgtaagca"/>
+                        <sequence id="seq_2051_22.536453" spec="Sequence" taxon="2051_22.536453" totalcount="4" value="agaacattcctcatgccgctataagtcaacccagtagtcccctaggtgatcagcatgccttccggccaccctattgtttgtgttagacagctcgtaagca"/>
+                        <sequence id="seq_2076_21.455301" spec="Sequence" taxon="2076_21.455301" totalcount="4" value="agcacattcctaaggcggctataagtcaacgccgtaatcccctaggttatcaggatgccttccggccaccctattgcttgtgttagcgagctcgtaagca"/>
+                        <sequence id="seq_2078_29.083577" spec="Sequence" taxon="2078_29.083577" totalcount="4" value="agcacattccccagacggctataagtccagcgagtattaccctactttatcagcatgccttacgaccaccccattgctttggttagcgagatcgtaagct"/>
+                        <sequence id="seq_2102_25.181087" spec="Sequence" taxon="2102_25.181087" totalcount="4" value="agcacattcctcaggccgctatatgtcaacacaagagtgccctaggttataatgatgccctccggccaccctattccttgtgttagagagctcgtaagcc"/>
+                        <sequence id="seq_211_34.037515" spec="Sequence" taxon="211_34.037515" totalcount="4" value="tgtcccttccttaagcccgtatttaccattccacgagtcccgttggcgatcaggaagcctctcggaaaagccagtgattgcgtcagagagtacgttagga"/>
+                        <sequence id="seq_2125_20.721468" spec="Sequence" taxon="2125_20.721468" totalcount="4" value="aggactttccgcacgccgctataaaacaaagcagtagtcccctaggtgatctggatgccttctggacaccctattgcgtgtgttagagaactcgtaagca"/>
+                        <sequence id="seq_2157_22.795581" spec="Sequence" taxon="2157_22.795581" totalcount="4" value="aggacattcctcactccgctataaaactacccagaagtaccctaggtgatcaggttgccttccggccactctattgcttgagttagagaactcgcacgcc"/>
+                        <sequence id="seq_2166_25.561317" spec="Sequence" taxon="2166_25.561317" totalcount="4" value="aatacattgctcacgccgctataaatcttcccagaagtctcctcggtgatcaggttgccttccggacacccaattgcttgtgttagagaactcgtaagca"/>
+                        <sequence id="seq_2202_24.934445" spec="Sequence" taxon="2202_24.934445" totalcount="4" value="agcacattcctcacgccgctataaaactagccagtagttccattggtgatcaggatgcgttcgtgccaccctattgcttatcttagagagctcgaaagca"/>
+                        <sequence id="seq_2225_26.081608" spec="Sequence" taxon="2225_26.081608" totalcount="4" value="aggacatttttcacgctgcaataaaacaatccagtcctcccctaggtgctcgggatgtcttcacgccaccgcattgcttgtggtagagagctcgtaagca"/>
+                        <sequence id="seq_2244_28.072357" spec="Sequence" taxon="2244_28.072357" totalcount="4" value="aggagattcctctcgccgcgataaaacaacccagtagtcccctaggtcatcaggaagtcttccggccaccctaaagcttgcgttagagcgggcgtaagcc"/>
+                        <sequence id="seq_2264_31.779076" spec="Sequence" taxon="2264_31.779076" totalcount="4" value="aggagattcctcaggctcctataaaacaacccagcagtccgcagggtgaccaggatgtcttccggagacccttatactaccgttagagagcgcgtaagct"/>
+                        <sequence id="seq_2282_27.947933" spec="Sequence" taxon="2282_27.947933" totalcount="4" value="tggacattcctaacgtcgctttaaaaaaacccagcaggcaccacggtgttcaggccgccttccgtccaccgtcttacttgccgtcgagagcgcgtaagca"/>
+                        <sequence id="seq_2284_29.729785" spec="Sequence" taxon="2284_29.729785" totalcount="4" value="aggacactcctcacgcagctataaaacaacctagtagtgccgtaggtgatttggataccttccggccaccctatttcttgtgtttgagaccgcgtaatca"/>
+                        <sequence id="seq_2301_20.738317" spec="Sequence" taxon="2301_20.738317" totalcount="4" value="aggaccttcctcacgccgctataaaacaacccagtattcccctaggtgatccggctgccttccggccaccctattgcttgtgttagagagctggtacgca"/>
+                        <sequence id="seq_2322_21.158605" spec="Sequence" taxon="2322_21.158605" totalcount="4" value="tggactttcctcacgccactataaaacaagccagtattctcctaggggatctggatgccttccggccaccatattgcttgtgttagagagctcgtatgca"/>
+                        <sequence id="seq_2336_26.375830" spec="Sequence" taxon="2336_26.375830" totalcount="4" value="aggacattcctaccgctgctctaacagaacccggaagtccccttggtgatcaggatgccttccggccacctgattatttgtgttagggagctcgtaagcg"/>
+                        <sequence id="seq_2339_30.312465" spec="Sequence" taxon="2339_30.312465" totalcount="4" value="aggacgttccacacgccgctctaaaacaaccccgtagtccctaaggttaacaggatgcgttccggccacccgattgcttgtggttgggcgcccggaagaa"/>
+                        <sequence id="seq_2347_32.256361" spec="Sequence" taxon="2347_32.256361" totalcount="4" value="aggacgttcctcacgccgctctaaaacaaccacgtaatcccctaggttaacgggacttcttctggccacccgattgcttgtggatgggcgctagcaagca"/>
+                        <sequence id="seq_2358_25.216387" spec="Sequence" taxon="2358_25.216387" totalcount="4" value="agtacgttcctcacgccgctctaaaacaaccccgtagtcccctaggttaacaggatgccttccggccacccgatggcttgtggttcggcgctcggaaaca"/>
+                        <sequence id="seq_2419_31.036120" spec="Sequence" taxon="2419_31.036120" totalcount="4" value="atgacattcctcacgacgctataaaacaacccagtgggccgataggtgatgaggatgcagtccggccatcagcttgcttggtttagagagctcgtaagcc"/>
+                        <sequence id="seq_2427_20.053674" spec="Sequence" taxon="2427_20.053674" totalcount="4" value="aagacattcctcacgccggtataaaacaacccactagtcccctaagtgatcaggatgcattccggccaccagattgcttgttttagtgagctcgtaagcc"/>
+                        <sequence id="seq_242_24.283937" spec="Sequence" taxon="242_24.283937" totalcount="4" value="agtccattccttaagcccgtctaaaccattccaggagtcccctgggcgatctggccgccttctggcaatgcgattgattgcgtcacagagatcgttaggg"/>
+                        <sequence id="seq_2451_39.447859" spec="Sequence" taxon="2451_39.447859" totalcount="4" value="aggacattcctcacgcgggtataagacattctactcgtccccctagggatcagtatgcattccggccaataaattgcttgttttagtgagctcataagcc"/>
+                        <sequence id="seq_2467_27.147449" spec="Sequence" taxon="2467_27.147449" totalcount="4" value="aggacattcctcccgccggtgtaaaaaaacccagtagacccctaggtgatcaggatgcattcccggcagcagctcgaaagttttagagagctcgtaagac"/>
+                        <sequence id="seq_2472_35.795127" spec="Sequence" taxon="2472_35.795127" totalcount="4" value="agcacatgcctcacgccagggtaaaacaacccagtagacccataggtgataaggatgtattcccgcccccagcaccgttgatttagacagctcgtaaacc"/>
+                        <sequence id="seq_2486_28.025944" spec="Sequence" taxon="2486_28.025944" totalcount="4" value="aggacattcctcccgccgcttaaaagcaacccagtaggcttctaggtgatcagtctcctgtccggccattcgattgcatatgatagagagctcgtaagca"/>
+                        <sequence id="seq_2495_24.747526" spec="Sequence" taxon="2495_24.747526" totalcount="4" value="aggacattcctcacgccgctagaaacaaacccagtaggctactaggtgatcaagatgctgcccggccatccgattggttctgttagacagctcgtaagca"/>
+                        <sequence id="seq_2497_29.932501" spec="Sequence" taxon="2497_29.932501" totalcount="4" value="aggccattcctcacgcggctaaaaaccaacccagtaggctcctaggtcatcaggctgctgcccggccatccgattgcttctgttagagagatcgtaacca"/>
+                        <sequence id="seq_2504_28.625820" spec="Sequence" taxon="2504_28.625820" totalcount="4" value="aggacgtacctcacgccgctacaaaccaaaccagtagtcccctaggtgatcaggctgccttctggccggccgatttcttcggttagagagctggcaagca"/>
+                        <sequence id="seq_2505_30.300946" spec="Sequence" taxon="2505_30.300946" totalcount="4" value="aggacattcctgacggcgctacaaaccaacccagtaggcccctgggtgatcaggctgccttctggccatccgatttcttccgttagagagctggcaagca"/>
+                        <sequence id="seq_2538_32.373066" spec="Sequence" taxon="2538_32.373066" totalcount="4" value="aggacattcctccagtcgctaaaaaccgacccagtagtcctctagcaggtcaggctgccttcccgccacccgattgcttctgttagagagttggcaagca"/>
+                        <sequence id="seq_2541_25.895613" spec="Sequence" taxon="2541_25.895613" totalcount="4" value="aggacattcctcaagccgctaaaaacctacccagtagtcccctaggaggtcaggctgccttccggccacccgattgcttctgttagagagctggcaagca"/>
+                        <sequence id="seq_2544_20.759045" spec="Sequence" taxon="2544_20.759045" totalcount="4" value="aggacattcctcacgccgctaaaaaccaacccattagtcccctaggtgatcaggctgccttccggccatccgtttgcttctgttagagagctcgtaagca"/>
+                        <sequence id="seq_2599_25.945499" spec="Sequence" taxon="2599_25.945499" totalcount="4" value="aggactttacttccgcagctataatccaacccagtaggccccagggtgatcaggctgccttccggccatccgatagcttctgatagagagatcgtaagca"/>
+                        <sequence id="seq_2603_24.055918" spec="Sequence" taxon="2603_24.055918" totalcount="4" value="acgacattccttccgcagctagaatccaacccagtgggccccagggtgatcaggcggccttccggccatccgatagcttctgatagagagatcgtaagca"/>
+                        <sequence id="seq_2616_25.688708" spec="Sequence" taxon="2616_25.688708" totalcount="4" value="aggacattcctcacgccgctataacaccaccttgtagtcctctaggtgatcaggctgcgttcccgccacccgactcctcctgtgagagagctcgtaatca"/>
+                        <sequence id="seq_2618_24.395558" spec="Sequence" taxon="2618_24.395558" totalcount="4" value="aggaatttgctcacgcggctataacaccaccttgtagtcccctaggtggtcaggctgcctacccgccacccgaatccttctgatagagagctcgtaatca"/>
+                        <sequence id="seq_2621_38.013723" spec="Sequence" taxon="2621_38.013723" totalcount="4" value="aggactttcctcacgcggctagaacatcatcttgtcgtcctctaggtgaccaggctgcctacgcgccagccgaatccttctgttggagagctcgcaatca"/>
+                        <sequence id="seq_2637_33.358584" spec="Sequence" taxon="2637_33.358584" totalcount="4" value="aggacattcctcactcagtgataacacagcccagtaatcccctaggtgatcagtctgccttcccgccacaagattgcttgtgtttcagagctcgtagtca"/>
+                        <sequence id="seq_2672_33.221556" spec="Sequence" taxon="2672_33.221556" totalcount="4" value="acgacattcatctttcagctagaacacatcccagtcgtcccctaggagacccggctgcgttcccggcaccagattgcttctgtttgagagctcgtaagca"/>
+                        <sequence id="seq_2685_25.389154" spec="Sequence" taxon="2685_25.389154" totalcount="4" value="aggacattcctcacgccgctataaaacaaccaagtggtcgcctagttgatcaggctgccttcggggcaaccgatagcttctgtatgagtgctcgtaagca"/>
+                        <sequence id="seq_2688_25.547015" spec="Sequence" taxon="2688_25.547015" totalcount="4" value="aggacattcctcacgccgctataaaacaaccaagtagtcgcctaggtgatcaggctgccgaccgggcacccgatagcttctgtatgagtgctcgtaagca"/>
+                        <sequence id="seq_270_35.992132" spec="Sequence" taxon="270_35.992132" totalcount="4" value="agtccattccttaggtccgtattaaccttcccaggagcccactggggaatcgggacggtactctgcatcaacagtgcttgagtcagagagatggttaaga"/>
+                        <sequence id="seq_271_37.722988" spec="Sequence" taxon="271_37.722988" totalcount="4" value="agtccaatccctaggtccgtaataaccttccaaggattccagtgggggatcgggacgttacccggcaacaacagtgcttgagccagagagatggttagga"/>
+                        <sequence id="seq_2730_29.047927" spec="Sequence" taxon="2730_29.047927" totalcount="4" value="aggactttcctcacgccgctataaaacaaccccgtagtcgcctaggtgatgaggctgtcttccgggcacccgatcgcttctgtttgagggcttggaagca"/>
+                        <sequence id="seq_2733_29.773555" spec="Sequence" taxon="2733_29.773555" totalcount="4" value="aggacgttcctcacgccgctatacaacaacccagtagtcgcgtaggtgatcaggccgacctccagccgcccgatgacttctgtttgagagcttggaagca"/>
+                        <sequence id="seq_273_32.746708" spec="Sequence" taxon="273_32.746708" totalcount="4" value="agttcattcctttagtccgtattaaccttcccaggagtccaatgggcgatcagaacggcatacggcaacaactgtgcatgagtcacagagatcgtcagag"/>
+                        <sequence id="seq_2751_21.417039" spec="Sequence" taxon="2751_21.417039" totalcount="4" value="aggacattcctaaagccgctataaaacatcccagaggtcctttaggtgataagtacgccttccggacacaagattgcttgtgctagagagctcgtacgca"/>
+                        <sequence id="seq_2767_30.000425" spec="Sequence" taxon="2767_30.000425" totalcount="4" value="aggacattcctaaagccgctataaaacgtcgcagtagtcctttaggtggtaagtatgccttcctgccacacgattgctagtgctagagagctcgtaataa"/>
+                        <sequence id="seq_2778_23.126137" spec="Sequence" taxon="2778_23.126137" totalcount="4" value="aggacactcccaacggggctataaaacgacccagtagacctctgggcgatctggattccttccggccgccctattgttcgcgctagaaagatcgtaagca"/>
+                        <sequence id="seq_2788_33.667636" spec="Sequence" taxon="2788_33.667636" totalcount="4" value="aggaaactcacaacgccgcattaaaggaacccaggagtccactaggtgctaaggataccttccagccaccctattggttgtcctacaaagattgtgttca"/>
+                        <sequence id="seq_2789_35.726315" spec="Sequence" taxon="2789_35.726315" totalcount="4" value="aggaaactcacaacgccgctagaaaggaacccaggagtccattaggtgctaaggataccttccagccaccctattggatgtccaacaaagagtgtgatca"/>
+                        <sequence id="seq_2807_23.215810" spec="Sequence" taxon="2807_23.215810" totalcount="4" value="agaacattcccaatgccgctataagacaatacagtagtcccctaggcgataatgatgccttccggccaccctattgcttatgctagaaacatcctaagca"/>
+                        <sequence id="seq_2817_23.427272" spec="Sequence" taxon="2817_23.427272" totalcount="4" value="aggacattcccaacgccgctataaaacaacccagtagtcccctaggcgataataatgccttccggccaccctattgcttattctagaaaaatcgtaaaca"/>
+                        <sequence id="seq_2852_23.575565" spec="Sequence" taxon="2852_23.575565" totalcount="4" value="aggacagtcctaacgccctaaaagatcatcccagtagtcccattggcgctcaggatgcctcccggtcaccctatagcttgtcttagagagatcgtgtgca"/>
+                        <sequence id="seq_2865_20.848861" spec="Sequence" taxon="2865_20.848861" totalcount="4" value="aggtcaatcccaacgccgctataagacaccccagtagtccccaaggcgtgcaggatgtcttccggctacctcatagcttgtgttagtgagttcgtgagca"/>
+                        <sequence id="seq_2866_21.188650" spec="Sequence" taxon="2866_21.188650" totalcount="4" value="aggtcaatcctaacgccgctataagacaccctagtagtccccatggcgttcaggatgacttccggccaccccattgcttgtgttagtgagatcgtgggca"/>
+                        <sequence id="seq_2880_25.290246" spec="Sequence" taxon="2880_25.290246" totalcount="4" value="aggaccatcctcacgccgctataaaacacccgagtagtccccaaggctttaaggatgacttccggccaccttgttgcttcagttgatgagatcgtgagct"/>
+                        <sequence id="seq_2881_22.094066" spec="Sequence" taxon="2881_22.094066" totalcount="4" value="aggaccatcctaacgccgctataaaacacccgagtagtccccaaggctttaaggatgacttccggccacattattgcttctgttggtgagatcgtgagct"/>
+                        <sequence id="seq_2901_25.910013" spec="Sequence" taxon="2901_25.910013" totalcount="4" value="aggacattcctaacgccgctataaaacacccgagtagtccccagggcgcttaggatgacttccggccaccacactgctagctttagtgagatcgtgagca"/>
+                        <sequence id="seq_2912_32.875432" spec="Sequence" taxon="2912_32.875432" totalcount="4" value="atgccaacacttatgccgctctaaaagaaaccagtagtcccccagtcgataatgataagttccggccgcaccattgctggtattagagagatcttgagca"/>
+                        <sequence id="seq_2920_22.839676" spec="Sequence" taxon="2920_22.839676" totalcount="4" value="gtgccactccttacgccgctataaaagaacccagtattccccatggtgttctggatgacttctgggcacaccattgcttgtgttggtgagatcgggagca"/>
+                        <sequence id="seq_2923_29.088347" spec="Sequence" taxon="2923_29.088347" totalcount="4" value="tcgccacaccttacgccgctataaaagaacccagtattctccaaggtgctcaggatgacttccgggcaaacccttgcttgtgttggtgagatcgtgagca"/>
+                        <sequence id="seq_2926_32.208886" spec="Sequence" taxon="2926_32.208886" totalcount="4" value="ttgccaccggttacgccgctataaaagaactcagtattctccaaagtgctcaggatgacgtccggacacacccttgcttgtgttggtgagatcgtgagca"/>
+                        <sequence id="seq_2934_27.070751" spec="Sequence" taxon="2934_27.070751" totalcount="4" value="tcgccacgccttacgtcgctataaaagaacccagtattcaccaaggctttcatgattacttccgggcacaccattgcttgtgatgatgagatcgtgagca"/>
+                        <sequence id="seq_2936_36.598695" spec="Sequence" taxon="2936_36.598695" totalcount="4" value="tggcaactccttgcgccgctataaaagagtcgagtattccccaaggtcgtaaggatgacacgtgggcacaccatttccaatgttggtgagatcgtgcgca"/>
+                        <sequence id="seq_2995_26.031272" spec="Sequence" taxon="2995_26.031272" totalcount="4" value="agtacatgcgtttcacccctgtcaaacgacccagtagtccggtcggctaagaaaatggctaccgtccaccctaaagcttgtgttagagagatcacaagta"/>
+                        <sequence id="seq_2999_24.990814" spec="Sequence" taxon="2999_24.990814" totalcount="4" value="agtacatgcgtttcacccctgtcaaacgacccagtagtcccgtcggcgaagaaaatggctacgggccaccctattgcttgtgttagagagatcacaagta"/>
+                        <sequence id="seq_3003_23.124766" spec="Sequence" taxon="3003_23.124766" totalcount="4" value="agtacatgcgtttcacccctgtcaaacgacccagtagtcccgtcggcgaagaaaatggctaccggccaccctattgcttgtgttagagagatcacaagta"/>
+                        <sequence id="seq_3012_31.040837" spec="Sequence" taxon="3012_31.040837" totalcount="4" value="tgaccattcctcacacccatataaaacaaggccgaaatccccggggtgatcaggttggcttccggccacagtattacttgtgttagagtgatcttaggca"/>
+                        <sequence id="seq_3020_33.027935" spec="Sequence" taxon="3020_33.027935" totalcount="4" value="agtacattccttacacccatataaaacaagcccgtagtacccggggtgatcggcatggtttactgctaaactattgcttgtgtcagagagatcttaggca"/>
+                        <sequence id="seq_3036_20.753099" spec="Sequence" taxon="3036_20.753099" totalcount="4" value="agtacatttcttacacccatataaaacaagcccgtagtccccggggtgatcgggatggtttccggccacactattgcttgtgttagagagatcataggca"/>
+                        <sequence id="seq_3048_37.835801" spec="Sequence" taxon="3048_37.835801" totalcount="4" value="cgtaaattctttatacgttaaacaagcaatccagtattcgaatggggggccaggtaggcttctaacgcccctattgcttgggttagaaagatcatatgca"/>
+                        <sequence id="seq_3067_27.004185" spec="Sequence" taxon="3067_27.004185" totalcount="4" value="ggtactttccttacacatcaattaaacaacccagtagtccactgggggatcaggtaggcgcccggcccccctattgcatgtgttagatagatcatatgcg"/>
+                        <sequence id="seq_3078_39.593288" spec="Sequence" taxon="3078_39.593288" totalcount="4" value="ggtacataccttgaacctcccaaaaataacccagtagtccccttgggggtcaggtaggcgtacggtccccctcttgcgtgtgttcgttagatcttaggct"/>
+                        <sequence id="seq_3080_28.005606" spec="Sequence" taxon="3080_28.005606" totalcount="4" value="ggtacattccttaaacctggacaaaacaacccagtagtcccctgggggatcaggtaggcgtccgggccccctcttgcttctgtcagttagatcataggca"/>
+                        <sequence id="seq_3093_21.749048" spec="Sequence" taxon="3093_21.749048" totalcount="4" value="ggtacattccttacacccctagaaaacaagccagtagtccactgggggatcaggtaggcttccagcaacccttttgcttgtgtccgatagatcataggca"/>
+                        <sequence id="seq_309_29.277576" spec="Sequence" taxon="309_29.277576" totalcount="4" value="agcccactccttaagcccgtatagaacatcccggtattccgctgggcgatctgaatgccttccggcaaccccagcgcgtgcgtcggagaggtcgttaaca"/>
+                        <sequence id="seq_3100_29.814776" spec="Sequence" taxon="3100_29.814776" totalcount="4" value="gttacattccttagacccctataaaacaagccggtagtccactgagggatcaggtatgtttccggagccactattgcttgtgtttgtaagatcatgggca"/>
+                        <sequence id="seq_3104_30.814475" spec="Sequence" taxon="3104_30.814475" totalcount="4" value="ggtattttccttagacctctataaaaccagccctgagtccactgagggatcaggtatgctttcggcgacactattgcttgtgttagttagatcatgggca"/>
+                        <sequence id="seq_3110_24.219721" spec="Sequence" taxon="3110_24.219721" totalcount="4" value="ggtacctaccttacacccctattaaacaacccagtactccactgggggatgaggtaggctgccggccaccggatacctggtgttagatacatcacaggca"/>
+                        <sequence id="seq_3113_22.989267" spec="Sequence" taxon="3113_22.989267" totalcount="4" value="ggtaccttcttgacacccctataaaacaacccagtactccactaggggatcaggtaggcttccggccaccatattgctggtgtttgataaatcataggca"/>
+                        <sequence id="seq_311_26.226118" spec="Sequence" taxon="311_26.226118" totalcount="4" value="agcccactccataagcccgtacagaacatccaagtagtcccctgggcgatctgaaggacttccggcaaccccagcgcttgcgtaggagagatcgttagga"/>
+                        <sequence id="seq_3122_23.478285" spec="Sequence" taxon="3122_23.478285" totalcount="4" value="ggtaccttctttacacccatataaaacaacccagtaatccactgggggatcagttgggcttccggccaccctattgcttgtgttagatagttcagcgaca"/>
+                        <sequence id="seq_3132_25.116677" spec="Sequence" taxon="3132_25.116677" totalcount="4" value="ggtaccttctttacgcccatataatccaaaccagtaatccactgggggatcagtggggcttccggccaccctattgcttgtgttagatagttcatcgaca"/>
+                        <sequence id="seq_3135_27.594815" spec="Sequence" taxon="3135_27.594815" totalcount="4" value="ggttccttctctacgcccatataatccaaaccagtaatcccctgggggatcactagggcttccggccaccctattgcttctgttagatagttcatctaca"/>
+                        <sequence id="seq_313_22.612706" spec="Sequence" taxon="313_22.612706" totalcount="4" value="agcccaatccttaataccgtatagaacatcccagtagtcccctgggcgatctgaatgccttccggcaaccgcagcgcttgcgtcggagagttcgttagca"/>
+                        <sequence id="seq_3147_21.388038" spec="Sequence" taxon="3147_21.388038" totalcount="4" value="ggtaccttctttacacccctataaaacaacccagtactccactgggggatcaggtaggcttccggccaccctattgcttgtgttagatagatcatagaca"/>
+                        <sequence id="seq_3155_28.788611" spec="Sequence" taxon="3155_28.788611" totalcount="4" value="tgtcgtttccttacacccgtagaaaacatcccggtaggtccctgggccatcaagctgccttcggggcgacatgttgccaacgttagagagatcataggca"/>
+                        <sequence id="seq_316_20.335560" spec="Sequence" taxon="316_20.335560" totalcount="4" value="agcccacgccttaagcccgtatagaacatcccagtagtcccctgggcgatctgaatgccttccggcaaccccagcgcttgcgtcggagagttcgttagca"/>
+                        <sequence id="seq_3185_28.869561" spec="Sequence" taxon="3185_28.869561" totalcount="4" value="agtagcttccttacaccactctaaaacaacccattagtcccctattcgatcaggctggcttcggtacgccgtagagcaagtgttcgagagatcagcggcg"/>
+                        <sequence id="seq_3190_23.843068" spec="Sequence" taxon="3190_23.843068" totalcount="4" value="attatcttccttacacccctataaaacatcccagtagtcccctaggcgctcatgctggcttccggacgccctactgccagtgttagaaacatcttaggca"/>
+                        <sequence id="seq_319_34.795611" spec="Sequence" taxon="319_34.795611" totalcount="4" value="agaccactccttatgcccggatataagatccctgtagtaccgaaggcgatctaagtgccttccggcaacccaagcggttgcgtcggagcgattgttagca"/>
+                        <sequence id="seq_3201_23.654231" spec="Sequence" taxon="3201_23.654231" totalcount="4" value="agtgtcttccttacacccccatgaaacatcgcagtactcccctaggcgatcatgctgtctgccggacgccctagtgccagtgtgagagagctcataggca"/>
+                        <sequence id="seq_3207_32.498710" spec="Sequence" taxon="3207_32.498710" totalcount="4" value="agtatcttccatagacccagataaaacatcccagtagtcccctaggcgatcatgctggccaccggaggccctagtgccagtctttgagagattataggaa"/>
+                        <sequence id="seq_3220_38.006579" spec="Sequence" taxon="3220_38.006579" totalcount="4" value="agtaccttccttataccccgctaaaagatctcagcattcccctagtcgatcatgccggatcccggccgcactagtctcagtgttagagacctaaaaggcc"/>
+                        <sequence id="seq_3229_26.229906" spec="Sequence" taxon="3229_26.229906" totalcount="4" value="agtatcttccttacacccctataaaacatctcagtagtccccaaggcgattatgctggcttccggacgcactagtgccagtgttagagatataatgggca"/>
+                        <sequence id="seq_3252_20.355745" spec="Sequence" taxon="3252_20.355745" totalcount="4" value="agtatattccttacacccctataaagcatcccagtagtcctctgggggatcaggatggcttccggccaaccgattgcttgtgttatggagatcataggca"/>
+                        <sequence id="seq_3269_31.663134" spec="Sequence" taxon="3269_31.663134" totalcount="4" value="aggatcttccttaagcaactataaaacatcccagtagtcccctgggggagcagggtggcttccggccaacctacggctagtgttagaaagttcatcggca"/>
+                        <sequence id="seq_3285_30.065252" spec="Sequence" taxon="3285_30.065252" totalcount="4" value="agtatgttccccagacagctttaaaacatcataggagtacctagggggctcaggctggcttcaggccaacctattgcttgtgtaagagagatcatcggca"/>
+                        <sequence id="seq_3292_29.835109" spec="Sequence" taxon="3292_29.835109" totalcount="4" value="agtatcgttctcagaccgctataaaacatgccaggagccccctgggggagcaggatggctttcggccaacctattgcttgtgttagggagatcgtcggca"/>
+                        <sequence id="seq_3306_31.119737" spec="Sequence" taxon="3306_31.119737" totalcount="4" value="aatatgagcgttacacccctataaaacatcacagtcgtcccctggcggaaccagacgggttccggcctacctattacttctgttagagacatcttagatc"/>
+                        <sequence id="seq_3312_33.710148" spec="Sequence" taxon="3312_33.710148" totalcount="4" value="aatatgatcgatacacccctataaaacctcacagtcgtcccctggcggaactagactggttccggcctacctattacttctgttagagagatcttagatc"/>
+                        <sequence id="seq_3313_27.884216" spec="Sequence" taxon="3313_27.884216" totalcount="4" value="aatataatagttacccccctataaaacatcacagtcgtcccctggcggaaccggacgggttccggccaacctattgcttgtgttagagagatcttagaac"/>
+                        <sequence id="seq_3327_26.519840" spec="Sequence" taxon="3327_26.519840" totalcount="4" value="agcatatcccttactcccctctaaaagaacccactagtcccctgggcgatccggatggcttcaggccacgttattgcttgtatttgagagatcattggca"/>
+                        <sequence id="seq_3329_26.214830" spec="Sequence" taxon="3329_26.214830" totalcount="4" value="agtacatttcttactcccctatacaagaaccgagtagtcccctgggcgatgcggatggcatccgtccacgctattgattgtatttgagagatcatcggca"/>
+                        <sequence id="seq_3332_35.963829" spec="Sequence" taxon="3332_35.963829" totalcount="4" value="agtacattccttattcccctataatagaacttattagtcccctggccgatcccgatgtcttccgaccaagcttttgcatgtagttgacaggtcattggga"/>
+                        <sequence id="seq_3364_26.671341" spec="Sequence" taxon="3364_26.671341" totalcount="4" value="agcacattccttactcccctataaaaaaacctagtagtctcctgggcgatccggatggcttcctgccacgctattgcatgtatttgaggaatcattggca"/>
+                        <sequence id="seq_3433_27.050320" spec="Sequence" taxon="3433_27.050320" totalcount="4" value="agctctttccttacacccccatcactcaacccagtagtcccctgggcgatcgggatgcctcccggcacgcctatcgcttgccttagacatatcgtaagca"/>
+                        <sequence id="seq_3455_22.521679" spec="Sequence" taxon="3455_22.521679" totalcount="4" value="agtacattgcttaaagccctatacaacaacccacaagcaccctgggcgatcaggacgcagttcggcccccctattgcttgcgtttgaaagcgcataagga"/>
+                        <sequence id="seq_3471_28.464333" spec="Sequence" taxon="3471_28.464333" totalcount="4" value="acttcattccctaaaccccgatacgacaactcactagtcgctagggcgatcgagacgcattacggcccccctattgatagcgtttgagaaatcgtaacca"/>
+                        <sequence id="seq_34_24.729741" spec="Sequence" taxon="34_24.729741" totalcount="4" value="agtacataccttaaacccgaataaaacatcccagtagtacgctgggcgaaaaggatgccttccatcaacaccagttcttgcgttgtagcgctggttagcg"/>
+                        <sequence id="seq_3501_22.173603" spec="Sequence" taxon="3501_22.173603" totalcount="4" value="actacattccctaaacacctatacaataacctactagtcccttgggcgaccaggacgcatgccggcacctctgttgcttgcgtttgagagagcttaatct"/>
+                        <sequence id="seq_3504_20.286655" spec="Sequence" taxon="3504_20.286655" totalcount="4" value="actacattccctaaacacctatacaacaacctactagtcccttgggcgtccaggacgcatgccggcacctctattgcttgcgtttgagagagcgtaatct"/>
+                        <sequence id="seq_350_30.311893" spec="Sequence" taxon="350_30.311893" totalcount="4" value="agcaaattcctgaagctcgtataaaccatcgcaggagtcccttgggcgatcagaatgacttccggcatcccctatgctcgcgttagatagatcgatggca"/>
+                        <sequence id="seq_352_31.186442" spec="Sequence" taxon="352_31.186442" totalcount="4" value="agaaaatcccttaagctcgtataaaccatcgcaggtgtcctgtgggcgatcagcttgccttgcggcatccccggtgcttgcgtaagatagatcgatatca"/>
+                        <sequence id="seq_3567_22.196892" spec="Sequence" taxon="3567_22.196892" totalcount="4" value="atgacattccttaaacccctataaaacaaaccagtggtcccctgggcgattaggatgcattccagcgcccccattccttgcgtttgagagagcgtgagaa"/>
+                        <sequence id="seq_3571_21.380926" spec="Sequence" taxon="3571_21.380926" totalcount="4" value="atgactttccttaaccccctataaaacaacccagtagtcccgtgggcgattaggatgcattccagcgccccgattgcttccgtttgagagagcgtaagaa"/>
+                        <sequence id="seq_3588_27.674166" spec="Sequence" taxon="3588_27.674166" totalcount="4" value="aggacattccttaaacccctagaaaacaacacagtagtacacggggcgatcaggatgcataccagcacccccattgctcccgtttcagggatcgtacgaa"/>
+                        <sequence id="seq_3591_28.096815" spec="Sequence" taxon="3591_28.096815" totalcount="4" value="aggacattccttaaaccccgcgaaaacaacacagtagtacacggggggatcaagatgcataccagcacccccattgctcccgttgcagggatcgtacgaa"/>
+                        <sequence id="seq_3724_21.367155" spec="Sequence" taxon="3724_21.367155" totalcount="4" value="agtacattccttaaacatctataaaacaagcctctactcccctggtcatccaggatgtattccgacccccccacttcttgcgttgaagagagcgtaagga"/>
+                        <sequence id="seq_3729_32.405128" spec="Sequence" taxon="3729_32.405128" totalcount="4" value="aggacatacgttaaacctctataaaacaatcctatagtcccctgtgcattcaggatgcattccgccgcctccagcgcttgcattggagagagcgtaatgt"/>
+                        <sequence id="seq_3744_24.734489" spec="Sequence" taxon="3744_24.734489" totalcount="4" value="agtacattccttaaacatctctaaaacaacccactattcccctgcgccttcagaatccattccgacccctccaacgcttgaataggagagagcgtaataa"/>
+                        <sequence id="seq_3768_22.093300" spec="Sequence" taxon="3768_22.093300" totalcount="4" value="agtacattccttaaacatctataaaacaacccactggtcccctgggcgttcatgatgcattctgacccccccattgcttgcgttggagtgtccgtaagaa"/>
+                        <sequence id="seq_3775_27.617097" spec="Sequence" taxon="3775_27.617097" totalcount="4" value="agtacattccttcaacatctatagaacaacccactggtccactgggcgttcaggatgcattacgacccccccactgcgtgcgttggagagagcgtaagaa"/>
+                        <sequence id="seq_3783_28.749008" spec="Sequence" taxon="3783_28.749008" totalcount="4" value="agtactttccttcaacatctttagaacatcccactggtcccctgggcgttcaggatgcattccgacccccccattgcgtccgttggagagggcgtaagaa"/>
+                        <sequence id="seq_3790_27.232993" spec="Sequence" taxon="3790_27.232993" totalcount="4" value="agtacattccttcatcatccataaaacaacccactggtcccctgggcgttcaggatgcattccgacccacccattgcttgcgttggagagagcgtaagaa"/>
+                        <sequence id="seq_3817_21.453028" spec="Sequence" taxon="3817_21.453028" totalcount="4" value="attatattactgaaacccctataaaactacccacaagtcccctgggcaatcaggatgtattacagccacaccattccttccattggtgggagcgaaagaa"/>
+                        <sequence id="seq_3842_23.025728" spec="Sequence" taxon="3842_23.025728" totalcount="4" value="agtacattacttaaacccctacaaaataacccactagtctcctgggcgctcaggatgcattccgtcccccccattgctggcgttggagggagcctaagaa"/>
+                        <sequence id="seq_3850_38.266939" spec="Sequence" taxon="3850_38.266939" totalcount="4" value="agtacatgagttacaccactaaaaaataacccgttagtcccctgggcgatcaggatgcattcctgcacccgcattgcgtgcgttgacgggagtctaagaa"/>
+                        <sequence id="seq_3918_26.435371" spec="Sequence" taxon="3918_26.435371" totalcount="4" value="agttacttacttaaacccctagtaaccagcccagtaattcccgagtggatcatgatgccttccggcctaccatttgtttgccttagacagatcgtaatca"/>
+                        <sequence id="seq_3919_21.220173" spec="Sequence" taxon="3919_21.220173" totalcount="4" value="agtttcttacttaaacccctataaaccaacccagtaattcccgaggcgatcatgatgcattccggcctccctcttgtttgcgttatacagatcgtaatca"/>
+                        <sequence id="seq_3958_29.581329" spec="Sequence" taxon="3958_29.581329" totalcount="4" value="agtacattccttaaacccctataacaccacgcagtaataactggggccatcaggctgcctcgcggcctccccattgtttgcgtaagaaaaaacgtgaaca"/>
+                        <sequence id="seq_3973_30.152402" spec="Sequence" taxon="3973_30.152402" totalcount="4" value="agtacatacctgatgcccctataactcaacccagtaagtcccggggcgatcaggatgcctcgaggcctccccactgtttgtgttagaccgatcgtaatca"/>
+                        <sequence id="seq_3978_32.136838" spec="Sequence" taxon="3978_32.136838" totalcount="4" value="agtacataccggataccgctataactcaacgcagaaattcccggggcgatcagggtgccttctgggctccccactgtttgcgttagatcgatcgtatgca"/>
+                        <sequence id="seq_3981_29.751154" spec="Sequence" taxon="3981_29.751154" totalcount="4" value="agtacatacctgcaacccctatagctcaacgcagaaattcccggtgcgatcagggtgccttctgggcgccccactgtttgcgttagatcgatcgtataca"/>
+                        <sequence id="seq_3983_22.430997" spec="Sequence" taxon="3983_22.430997" totalcount="4" value="agtacatacctgaaacccctataactcaacccagaaattcccggggcgatcaggatgccttctgggctccccactgtttgcgttagaccgatcgtaagca"/>
+                        <sequence id="seq_3993_32.290268" spec="Sequence" taxon="3993_32.290268" totalcount="4" value="agtataaacttgaaaccactattactcaacccaataattcccgtgccgaacaggaagccttgtggcctccccactgcttgcgttagaccgagggtaagca"/>
+                        <sequence id="seq_4025_28.384445" spec="Sequence" taxon="4025_28.384445" totalcount="4" value="agtccatacctgaaacccctagaacatcaccgagtaattaccgggacgatcaggacgacttccggcctccccattgtttgcgctagacagattgtaagca"/>
+                        <sequence id="seq_4027_28.333293" spec="Sequence" taxon="4027_28.333293" totalcount="4" value="agtgcatacctgaaacccctagaacaccaccgagtaattcccgggacgatcaggacgacttccggcctccccattgtttgcgctagacggatcgcaagca"/>
+                        <sequence id="seq_4047_32.187580" spec="Sequence" taxon="4047_32.187580" totalcount="4" value="agtagatacatacaacctctataacacatcccagtgattcacggggcgataaggatgccttgcggcttctccgttgtttgcgtgagacataaccctacca"/>
+                        <sequence id="seq_4048_39.071457" spec="Sequence" taxon="4048_39.071457" totalcount="4" value="agtagatacatacaacctttataacacataccaatgatgcacggggcgataaggatggcctccggctcatccggtgtttgggttagacccaatcctacta"/>
+                        <sequence id="seq_4069_33.061106" spec="Sequence" taxon="4069_33.061106" totalcount="4" value="actaccttctggaaacccctatgcagcaagccagtagccccctggacgctcaggatgaaaaccggccacgcatttgcatgcgtccgagatggcgtggtcc"/>
+                        <sequence id="seq_4073_24.350221" spec="Sequence" taxon="4073_24.350221" totalcount="4" value="actaccttccggaaacccctaggcagcaacccagtattcccctggacgatcaggattcaagccggccacgcatttgcttgcgtccgagagaacgtgcaca"/>
+                        <sequence id="seq_408_29.501580" spec="Sequence" taxon="408_29.501580" totalcount="4" value="agtgcattccttaagccggaataaaacatcccagtcgtctggtgggcgatcaccatgatttccggcaaccccagggcattccagagagagatcgtgagca"/>
+                        <sequence id="seq_4092_31.176054" spec="Sequence" taxon="4092_31.176054" totalcount="4" value="aggacactccggaaacccctatgccgccacccagtatacccgtgggcgatcagaatgcacgccgggcacgcatttgctggcgccagagagagcatgagca"/>
+                        <sequence id="seq_4113_27.162763" spec="Sequence" taxon="4113_27.162763" totalcount="4" value="agtacattccggaaacccctatgtcccaacccgatcttcccctgagccatcagaatgcagaccgcccaagcattagcttgcgtcagagagatcgaggcca"/>
+                        <sequence id="seq_411_38.596427" spec="Sequence" taxon="411_38.596427" totalcount="4" value="aggacattgcttaagccataataaatcaacccagtcgtatcctgggcgatcccgattccttccggctaccccagtagatgccttcgcgatgttgacggca"/>
+                        <sequence id="seq_4128_30.402600" spec="Sequence" taxon="4128_30.402600" totalcount="4" value="ggtacattacggaaacccgtacgcagcatcccactatccccctgagcgaccaggatgaaagccggccaagctcttgcttgcgtcatatcgacaatgagca"/>
+                        <sequence id="seq_4134_20.386375" spec="Sequence" taxon="4134_20.386375" totalcount="4" value="agtagattccggaaacccctaggcagcaaaccaatatccccctgagcgatcaggatgaaggccggccaagcttttgcttgcgtcagagagaccgtgagca"/>
+                        <sequence id="seq_4139_29.251567" spec="Sequence" taxon="4139_29.251567" totalcount="4" value="agtacattccggaaacccctatgcagcagcccagtagtccactgggcgataaagatgcaggccggccacggattggttagcgcgaaagagagcgtgagta"/>
+                        <sequence id="seq_4143_27.499256" spec="Sequence" taxon="4143_27.499256" totalcount="4" value="agtaggatccggaaccgcctatccggcaacccagtatgcatctggtcgatcataacgcaagccggccactcatctgcttaggtaagagagatggtgacca"/>
+                        <sequence id="seq_4146_22.391940" spec="Sequence" taxon="4146_22.391940" totalcount="4" value="agtaggttccggaaccccctatgcagcaacccagtattcctctggaccatcataacgcaaggcggccacacatctgcttgcgtcagagtgagggtgagca"/>
+                        <sequence id="seq_4148_36.337601" spec="Sequence" taxon="4148_36.337601" totalcount="4" value="aataggatcatgaacccagtattcagcgacccagtcttccccaggacgaatatcacgcaagtcgtccactcatgtgcttgcgtaagagagagggtcagca"/>
+                        <sequence id="seq_4156_38.589504" spec="Sequence" taxon="4156_38.589504" totalcount="4" value="accaggttccggaaccccctactcagcgacccagtattcccctggacggtcataacggacgccgaccgcacatctccttgcgtcagagagagggtcagca"/>
+                        <sequence id="seq_416_25.529509" spec="Sequence" taxon="416_25.529509" totalcount="4" value="aggacgttccttaagccagaataaatcatcccagtcgtatcctgggcgatcacgattccttccggcaaccccagtacatgccttagagaaattggcagca"/>
+                        <sequence id="seq_4174_20.179948" spec="Sequence" taxon="4174_20.179948" totalcount="4" value="agtacattccggaaacccctatgccgcaacccagttttcccctgggcggtcaggacgcaagccggccactcatttgcttgagtcagagagagcgtgagca"/>
+                        <sequence id="seq_418_29.529917" spec="Sequence" taxon="418_29.529917" totalcount="4" value="aggacatgaccgaagccagaataacgcatcccagtcgtatcctggactatcacgaggccttccgccaacccgagtgcatgccatagcgagatccttagca"/>
+                        <sequence id="seq_4204_23.722357" spec="Sequence" taxon="4204_23.722357" totalcount="4" value="agtacattccgataacccctatgcatcaccccagtatttccctgggcgatcaggacgcaagccagcgacccatttgcttgcctcagagagagcgtgagca"/>
+                        <sequence id="seq_4205_22.213608" spec="Sequence" taxon="4205_22.213608" totalcount="4" value="agtacattccgggaacccctatgcagcaccccagtatttccctgggcgattaggacgcaagccagcgacccatttccttgcctcagagagagcgtgagca"/>
+                        <sequence id="seq_421_37.213276" spec="Sequence" taxon="421_37.213276" totalcount="4" value="aggacatccccaaagccagaaaaacccagcccagtcgaattctggactctcacgaggccttccggcaaccctagtgcatgccgtataaagatccttagca"/>
+                        <sequence id="seq_4263_23.063813" spec="Sequence" taxon="4263_23.063813" totalcount="4" value="actaccctccggaaacgcctacgcagcaacctagtagtaccctgggagctcaggctgtaatacggccacgcctttgcttgcgtcagagagagcgtgagca"/>
+                        <sequence id="seq_4268_27.811703" spec="Sequence" taxon="4268_27.811703" totalcount="4" value="agcagcttccctaaacccctatgaatcaacccagtagtaccctgggcgatcgtgctgcatgtcggcgacgtctttgctttcttccgagagagcgtgagca"/>
+                        <sequence id="seq_444_20.269262" spec="Sequence" taxon="444_20.269262" totalcount="4" value="cggacactacttaagccagaataaaccatcccagtcgtatcctgggcgataacgatgccttccggcaacccctgtgcatgccttagagagatcgttagca"/>
+                        <sequence id="seq_452_32.947705" spec="Sequence" taxon="452_32.947705" totalcount="4" value="aggacattagttaagccaggatcaaccctcccagtcgtatacggggcgataacgatgccttccggcaaccccagtgcatgcgttagagatatcgttagta"/>
+                        <sequence id="seq_45_24.758714" spec="Sequence" taxon="45_24.758714" totalcount="4" value="attacttgccttaagcacgtataaaccatcccagtagtcccctcggcgatcaggatgcctccaggttcacccattgcttgcgttagagagatcgttagga"/>
+                        <sequence id="seq_469_35.279682" spec="Sequence" taxon="469_35.279682" totalcount="4" value="agtgcattatttaaggccgtgtaaaccctccaggaatccgcgtgtgcgatctggatgtctaccggcaactccagtgcttgcgttagttaaaccgtcgaga"/>
+                        <sequence id="seq_518_25.696918" spec="Sequence" taxon="518_25.696918" totalcount="4" value="aatgcattccttaagcccgtacaaaccatcccagtagtctccggggcgatgaggatgccttccggcatctcgagtgcttgcgttagatagatcgtcaaga"/>
+                        <sequence id="seq_542_20.751268" spec="Sequence" taxon="542_20.751268" totalcount="4" value="agtacattccttaagcccgtataaatcatcccagtaggctcctgggcgatcaggatgcctgccagcagccccagtgcttgcgttagagagatcgttagca"/>
+                        <sequence id="seq_547_28.094395" spec="Sequence" taxon="547_28.094395" totalcount="4" value="agtaccttccttaagcccgtataactcatcccagtaggctccggggtgatcaggatgcctgccagcagcgcccgtgcttgcgttagagagatcattagca"/>
+                        <sequence id="seq_562_28.352294" spec="Sequence" taxon="562_28.352294" totalcount="4" value="attacattcctcaggcccctctaaatcatcccagtaggctcctgggtgataaagaagcctgccagcagccccagtgctagcgtaagagagttcggtagca"/>
+                        <sequence id="seq_565_29.353422" spec="Sequence" taxon="565_29.353422" totalcount="4" value="attatattccttaattccatataaatcatcccagtaggctcctgggagatcaagaagcctgccagcagcccccgtgctagcgttagagagttcctttgcg"/>
+                        <sequence id="seq_573_26.107018" spec="Sequence" taxon="573_26.107018" totalcount="4" value="agtacattccttaagcccgtataaatcagctcaatactctcctcggcgatcaggatgcctcccggcaaccgcagtgcttgcgttagattgatcgttagca"/>
+                        <sequence id="seq_602_28.611435" spec="Sequence" taxon="602_28.611435" totalcount="4" value="aatccattcctgaagcacgtataaatcatcccagtagtctcctggggggtcaggataccttccggcatccccagtgcttgcgttagatagatcgttagca"/>
+                        <sequence id="seq_621_30.785626" spec="Sequence" taxon="621_30.785626" totalcount="4" value="aagtcattccataagcccgtttaaatcatcccagtagtctcctgacgggtcaggaatccctccggcatccctagtgcttgcgttagatacatcattagca"/>
+                        <sequence id="seq_629_26.833763" spec="Sequence" taxon="629_26.833763" totalcount="4" value="agtacattccttaagccggtaacaatcatcccagtagccttctcagcgatcaggatgccttccggctatctcagagcgtgcctcagatagatcgttacca"/>
+                        <sequence id="seq_62_26.725857" spec="Sequence" taxon="62_26.725857" totalcount="4" value="attacattcctcaagcctgcataaaacatccgagtaatcccctgggcgctcaggatgccttgcggcaaacccagtgcttgcgttagagagatcgctaacc"/>
+                        <sequence id="seq_632_27.590172" spec="Sequence" taxon="632_27.590172" totalcount="4" value="cgaccattgcttaagccctcatccaccatcccagtagtcccctgggcaatcagggtgccttcgggccacccctgtgcatgcgttagagacatcgttagga"/>
+                        <sequence id="seq_674_27.445760" spec="Sequence" taxon="674_27.445760" totalcount="4" value="agtacatcccgttcgcccccatgaaccatcccagtagtaccctgggcgatcaggatgccttccgcccaccactgcgattgcgggagagagatcgttagca"/>
+                        <sequence id="seq_678_24.376453" spec="Sequence" taxon="678_24.376453" totalcount="4" value="agtacatccctttagtgcctttgaaccatcccagtagtcccctgtgtgatcaggaagcctaccgcccaccccagtgattgcgtgtgagagatcgttagca"/>
+                        <sequence id="seq_689_30.426186" spec="Sequence" taxon="689_30.426186" totalcount="4" value="agtacatccctttagctcctatgaagcatcgcagtaggcccccaggcgatcagaatgtcttcggcgcaccccagtgattgcgtgtgagagatcgttagca"/>
+                        <sequence id="seq_691_30.326894" spec="Sequence" taxon="691_30.326894" totalcount="4" value="agtgcatccctttagctcctatgaagcgtcgcagtaggcccccaggcgatcacaatgtcttcggcgcacctcagtgattgcgtgtgagagatcgttagca"/>
+                        <sequence id="seq_693_25.598307" spec="Sequence" taxon="693_25.598307" totalcount="4" value="agtacatccctttagctcctatgaagcatcgcagtaggcccccaggcgatcagaatgtcttcggcgcaccccagtgattgcgtgtgagagatcgttagca"/>
+                        <sequence id="seq_731_32.233168" spec="Sequence" taxon="731_32.233168" totalcount="4" value="tatacattccttaagcccctaaaaagcaaccctcaagtcccctgagcggtcacgatgtcttccggtcacccccgtgcttgtgttaaagagatcgttagta"/>
+                        <sequence id="seq_774_34.737491" spec="Sequence" taxon="774_34.737491" totalcount="4" value="agcacgtgaattaagcccatgcaaagcatccagctagtcccgggggcgaccgggatgcctaccgaccacgccagtgattctgttaaaggcttcactaata"/>
+                        <sequence id="seq_788_29.099925" spec="Sequence" taxon="788_29.099925" totalcount="4" value="attacatacattaagccccaataaagctaccctctagtccccagggagcgcacgatgccttccgcccaccccagtgcttgcatgcgagagatcattagta"/>
+                        <sequence id="seq_789_34.327220" spec="Sequence" taxon="789_34.327220" totalcount="4" value="attacatacattaagccccaataaagctagcttctagtcccgtggtagcgcagtatcccttccgcccaccccagtgcctgtatgcgagagatcgttagta"/>
+                        <sequence id="seq_790_32.121664" spec="Sequence" taxon="790_32.121664" totalcount="4" value="attacatacattaagccccaataaagctaccttctagtcccctggtagcgcagtattccttccgcccaccccagtgcctgtatgcgagagatcgttagta"/>
+                        <sequence id="seq_801_29.550888" spec="Sequence" taxon="801_29.550888" totalcount="4" value="cttacatacattaagcccgtacaaagaaaccctcttgtcacttgggcaatcaggatgccatccggccaccccagtgcttgtgttagagagatcggtagta"/>
+                        <sequence id="seq_813_38.835858" spec="Sequence" taxon="813_38.835858" totalcount="4" value="agctcaatccttaagcatctactaagcaatcctctagtcatttgggtgatccgtaaggcttccggccaccccagtgcttgtcttagagagatcgtcagtc"/>
+                        <sequence id="seq_825_20.036282" spec="Sequence" taxon="825_20.036282" totalcount="4" value="agtacattcattaagctcctacgaagtatccctctagtcccctgggcgatcaggatgccttccggccaccccagtgcttgtgttagagagatcgtcagta"/>
+                        <sequence id="seq_829_20.948024" spec="Sequence" taxon="829_20.948024" totalcount="4" value="agtacattcattaagctcctacaaagtatccctcttgtcctctgggcgatcaggatgccttccgggcaccccagtgcttgtgttagcgagatcgttagta"/>
+                        <sequence id="seq_851_37.620349" spec="Sequence" taxon="851_37.620349" totalcount="4" value="aggcccttcagtagaccgccatatcgcaacccagtggtcccccaggcgcgaaggatccctggcggacaccccaacggggtagagagctaaaccgtcaccg"/>
+                        <sequence id="seq_852_36.767009" spec="Sequence" taxon="852_36.767009" totalcount="4" value="aggcccttctgtagaccgccatagcgcaacccagtggtcccctaggcgcgaaggatccctggcggacaccccaatagtgtagagagctaaaccgtaaccg"/>
+                        <sequence id="seq_853_30.048451" spec="Sequence" taxon="853_30.048451" totalcount="4" value="aggaccttccgtagaccgcgataacgcgacccagtggtcccctaggcgcgaaggatccctggctgacaccccaatggtgtagcgagctagatcgtcaccg"/>
+                        <sequence id="seq_858_30.559211" spec="Sequence" taxon="858_30.559211" totalcount="4" value="agtactttccgtagaccgcgataaagcgacccagtggtcctcttggcgcgcaggagacctcgcgtacaccccaatgctgtagcaagctcaatcgctagcg"/>
+                        <sequence id="seq_86_20.961112" spec="Sequence" taxon="86_20.961112" totalcount="4" value="attgcattccttaatcccgtataaaccaacccagtagtcccctgggtgatcaggacaccttccggcaaccccagtgcttgcgttagatggatcgttcgca"/>
+                        <sequence id="seq_871_34.123348" spec="Sequence" taxon="871_34.123348" totalcount="4" value="agtaccttccgtagaccacgataaagctacccagtggtcccctaggcccgcaggacacctggcgcacaccccaatgctgtaacgagatacatcgccagca"/>
+                        <sequence id="seq_872_36.541058" spec="Sequence" taxon="872_36.541058" totalcount="4" value="agtaccttccgtagaccacgaaaaagctacccagtggtcccctaggcccccaggacacctggcgcacacaccaatgctgtaacgagatacatcgccagca"/>
+                        <sequence id="seq_883_35.365115" spec="Sequence" taxon="883_35.365115" totalcount="4" value="agtaccttccgtcgaccgcgataaaccaacccagtggtcccccaggcccgcaggatacctggccgactccccaatgctgtagctagatagatggccagca"/>
+                        <sequence id="seq_920_28.550870" spec="Sequence" taxon="920_28.550870" totalcount="4" value="agtacattctgtaaacccctataaagcaacccagtacttctctgggggcggaggatgccttccggccgctccagtgctgtcgcgttatgaatcatccgta"/>
+                        <sequence id="seq_926_26.674802" spec="Sequence" taxon="926_26.674802" totalcount="4" value="agaacattccgcaaactcctataaagcaacccagtagtcccctggccgcgccggatgccttccggacaccccagtgctgtcgcgatatgaatcgtaagca"/>
+                        <sequence id="seq_929_24.523375" spec="Sequence" taxon="929_24.523375" totalcount="4" value="agaacattccggaaactcctataaagcaacccagtagtcccctggtcgcgcaggatgccttccggccaccccagtgctgtcgcgatatgaatcgtcagca"/>
+                        <sequence id="seq_948_28.601022" spec="Sequence" taxon="948_28.601022" totalcount="4" value="ggatcactccgtaaatcccttgaaaccaacccagtagtccactgggtgcgcaggattccgtccggccaccccagcgctatcgcgacataaatcgtcagaa"/>
+                        <sequence id="seq_950_22.535711" spec="Sequence" taxon="950_22.535711" totalcount="4" value="agtactttccgtaaacccctataaatccacccagttggcccctcggcgcgcgggatgccttccggccaccccagtgctgtcgcgacatgaatcgtcagca"/>
+                        <sequence id="seq_979_33.741143" spec="Sequence" taxon="979_33.741143" totalcount="4" value="aggccattccgtaaagtcctataaaagaccccagtggccccctgggcgctcgggctgccttccggctaccccagtgctgtagcgagagaatccgtctgca"/>
+                        <sequence id="seq_97_33.212177" spec="Sequence" taxon="97_33.212177" totalcount="4" value="attacattgctaaatcccgtctcaaccaacccagtgggcccatgggcgatcaagatgccttccggccacccaagcgcacgcgttagatgcatcgttcgct"/>
+                        <sequence id="seq_992_24.821956" spec="Sequence" taxon="992_24.821956" totalcount="4" value="agtcctttccgtaaacccctataaaaaaacccagtggccgcctgggcccgcgggcttccttccgcccaccccagtcctgtcgcgagttaaatcgtcagca"/>
+                        <sequence id="seq_996_23.370004" spec="Sequence" taxon="996_23.370004" totalcount="4" value="agttcattggggagacacctatacagcaacccggtagacgcatgcgagcgcaggatccctccatgccacagcagtgctgtcgtgagagacatagttagca"/>
+                        <sequence id="seq_99_30.395405" spec="Sequence" taxon="99_30.395405" totalcount="4" value="aaaacagtccttaatcccttataaaccaacccagtagtcccctaggcgatcaggatgctttccgggaaccccagtacttccgttagatagatcgttcgca"/>
+                    </data>
+
+
+
+
+<map name="Uniform" >beast.math.distributions.Uniform</map>
+<map name="Exponential" >beast.math.distributions.Exponential</map>
+<map name="LogNormal" >beast.math.distributions.LogNormalDistributionModel</map>
+<map name="Normal" >beast.math.distributions.Normal</map>
+<map name="Beta" >beast.math.distributions.Beta</map>
+<map name="Gamma" >beast.math.distributions.Gamma</map>
+<map name="LaplaceDistribution" >beast.math.distributions.LaplaceDistribution</map>
+<map name="prior" >beast.math.distributions.Prior</map>
+<map name="InverseGamma" >beast.math.distributions.InverseGamma</map>
+<map name="OneOnX" >beast.math.distributions.OneOnX</map>
+
+<run id="mcmc" spec="MCMC" chainLength="500000">
+    <state id="state" spec="State" storeEvery="10000">
+        <tree id="Tree.t:sample-sequences" spec="beast.evolution.tree.Tree" name="stateNode">
+            <trait id="dateTrait.t:sample-sequences" spec="beast.evolution.tree.TraitSet" traitname="date" value="19_23.629600=23.629600,34_24.729741=24.729741,45_24.758714=24.758714,62_26.725857=26.725857,86_20.961112=20.961112,97_33.212177=33.212177,99_30.395405=30.395405,100_35.547160=35.547160,104_28.822553=28.822553,112_25.332605=25.332605,125_35.474511=35.474511,131_26.229432=26.229432,139_26.274783=26.274783,152_27.317206=27.317206,175_23.157408=23.157408,192_29.545973=29.545973,211_34.037515=34.037515,242_24.283937=24.283937,270_35.992132=35.992132,271_37.722988=37.722988,273_32.746708=32.746708,309_29.277576=29.277576,311_26.226118=26.226118,313_22.612706=22.612706,316_20.335560=20.335560,319_34.795611=34.795611,350_30.311893=30.311893,352_31.186442=31.186442,408_29.501580=29.501580,411_38.596427=38.596427,416_25.529509=25.529509,418_29.529917=29.529917,421_37.213276=37.213276,444_20.269262=20.269262,452_32.947705=32.947705,469_35.279682=35.279682,518_25.696918=25.696918,542_20.751268=20.751268,547_28.094395=28.094395,562_28.352294=28.352294,565_29.353422=29.353422,573_26.107018=26.107018,602_28.611435=28.611435,621_30.785626=30.785626,629_26.833763=26.833763,632_27.590172=27.590172,674_27.445760=27.445760,678_24.376453=24.376453,689_30.426186=30.426186,691_30.326894=30.326894,693_25.598307=25.598307,731_32.233168=32.233168,774_34.737491=34.737491,788_29.099925=29.099925,789_34.327220=34.327220,790_32.121664=32.121664,801_29.550888=29.550888,813_38.835858=38.835858,825_20.036282=20.036282,829_20.948024=20.948024,851_37.620349=37.620349,852_36.767009=36.767009,853_30.048451=30.048451,858_30.559211=30.559211,871_34.123348=34.123348,872_36.541058=36.541058,883_35.365115=35.365115,920_28.550870=28.550870,926_26.674802=26.674802,929_24.523375=24.523375,948_28.601022=28.601022,950_22.535711=22.535711,979_33.741143=33.741143,992_24.821956=24.821956,996_23.370004=23.370004,1010_28.619922=28.619922,1015_21.074732=21.074732,1019_21.053510=21.053510,1025_36.320701=36.320701,1031_25.715729=25.715729,1043_31.373270=31.373270,1047_38.268270=38.268270,1061_25.316807=25.316807,1062_25.851462=25.851462,1100_20.272336=20.272336,1111_20.053518=20.053518,1144_29.446121=29.446121,1146_28.988912=28.988912,1158_26.545804=26.545804,1174_29.552898=29.552898,1189_29.449192=29.449192,1217_25.032435=25.032435,1222_22.466692=22.466692,1245_32.504375=32.504375,1253_25.827895=25.827895,1302_24.633759=24.633759,1322_32.475866=32.475866,1338_28.104319=28.104319,1357_38.528785=38.528785,1360_29.472292=29.472292,1384_39.626422=39.626422,1398_24.766962=24.766962,1410_21.602004=21.602004,1411_26.922143=26.922143,1421_24.877420=24.877420,1422_27.147518=27.147518,1423_28.569216=28.569216,1424_24.201486=24.201486,1435_27.150363=27.150363,1446_21.752578=21.752578,1458_30.068010=30.068010,1468_30.444329=30.444329,1478_37.142038=37.142038,1488_23.445004=23.445004,1492_24.603319=24.603319,1509_33.263351=33.263351,1533_26.151672=26.151672,1558_36.685405=36.685405,1577_27.034465=27.034465,1598_30.752252=30.752252,1605_39.436765=39.436765,1627_22.435414=22.435414,1678_32.098206=32.098206,1681_27.957799=27.957799,1684_33.298930=33.298930,1702_39.439600=39.439600,1730_28.633020=28.633020,1751_26.980805=26.980805,1771_23.388539=23.388539,1772_24.329700=24.329700,1775_26.733070=26.733070,1786_20.205656=20.205656,1793_21.500864=21.500864,1802_24.955919=24.955919,1822_20.026401=20.026401,1859_27.073245=27.073245,1883_29.696712=29.696712,1928_20.625819=20.625819,1971_26.783054=26.783054,1976_39.791171=39.791171,1982_36.201554=36.201554,1993_34.092395=34.092395,2005_37.346800=37.346800,2024_25.414551=25.414551,2026_22.214155=22.214155,2045_20.290489=20.290489,2051_22.536453=22.536453,2076_21.455301=21.455301,2078_29.083577=29.083577,2102_25.181087=25.181087,2125_20.721468=20.721468,2157_22.795581=22.795581,2166_25.561317=25.561317,2202_24.934445=24.934445,2225_26.081608=26.081608,2244_28.072357=28.072357,2264_31.779076=31.779076,2282_27.947933=27.947933,2284_29.729785=29.729785,2301_20.738317=20.738317,2322_21.158605=21.158605,2336_26.375830=26.375830,2339_30.312465=30.312465,2347_32.256361=32.256361,2358_25.216387=25.216387,2419_31.036120=31.036120,2427_20.053674=20.053674,2451_39.447859=39.447859,2467_27.147449=27.147449,2472_35.795127=35.795127,2486_28.025944=28.025944,2495_24.747526=24.747526,2497_29.932501=29.932501,2504_28.625820=28.625820,2505_30.300946=30.300946,2538_32.373066=32.373066,2541_25.895613=25.895613,2544_20.759045=20.759045,2599_25.945499=25.945499,2603_24.055918=24.055918,2616_25.688708=25.688708,2618_24.395558=24.395558,2621_38.013723=38.013723,2637_33.358584=33.358584,2672_33.221556=33.221556,2685_25.389154=25.389154,2688_25.547015=25.547015,2730_29.047927=29.047927,2733_29.773555=29.773555,2751_21.417039=21.417039,2767_30.000425=30.000425,2778_23.126137=23.126137,2788_33.667636=33.667636,2789_35.726315=35.726315,2807_23.215810=23.215810,2817_23.427272=23.427272,2852_23.575565=23.575565,2865_20.848861=20.848861,2866_21.188650=21.188650,2880_25.290246=25.290246,2881_22.094066=22.094066,2901_25.910013=25.910013,2912_32.875432=32.875432,2920_22.839676=22.839676,2923_29.088347=29.088347,2926_32.208886=32.208886,2934_27.070751=27.070751,2936_36.598695=36.598695,2995_26.031272=26.031272,2999_24.990814=24.990814,3003_23.124766=23.124766,3012_31.040837=31.040837,3020_33.027935=33.027935,3036_20.753099=20.753099,3048_37.835801=37.835801,3067_27.004185=27.004185,3078_39.593288=39.593288,3080_28.005606=28.005606,3093_21.749048=21.749048,3100_29.814776=29.814776,3104_30.814475=30.814475,3110_24.219721=24.219721,3113_22.989267=22.989267,3122_23.478285=23.478285,3132_25.116677=25.116677,3135_27.594815=27.594815,3147_21.388038=21.388038,3155_28.788611=28.788611,3185_28.869561=28.869561,3190_23.843068=23.843068,3201_23.654231=23.654231,3207_32.498710=32.498710,3220_38.006579=38.006579,3229_26.229906=26.229906,3252_20.355745=20.355745,3269_31.663134=31.663134,3285_30.065252=30.065252,3292_29.835109=29.835109,3306_31.119737=31.119737,3312_33.710148=33.710148,3313_27.884216=27.884216,3327_26.519840=26.519840,3329_26.214830=26.214830,3332_35.963829=35.963829,3364_26.671341=26.671341,3433_27.050320=27.050320,3455_22.521679=22.521679,3471_28.464333=28.464333,3501_22.173603=22.173603,3504_20.286655=20.286655,3567_22.196892=22.196892,3571_21.380926=21.380926,3588_27.674166=27.674166,3591_28.096815=28.096815,3724_21.367155=21.367155,3729_32.405128=32.405128,3744_24.734489=24.734489,3768_22.093300=22.093300,3775_27.617097=27.617097,3783_28.749008=28.749008,3790_27.232993=27.232993,3817_21.453028=21.453028,3842_23.025728=23.025728,3850_38.266939=38.266939,3918_26.435371=26.435371,3919_21.220173=21.220173,3958_29.581329=29.581329,3973_30.152402=30.152402,3978_32.136838=32.136838,3981_29.751154=29.751154,3983_22.430997=22.430997,3993_32.290268=32.290268,4025_28.384445=28.384445,4027_28.333293=28.333293,4047_32.187580=32.187580,4048_39.071457=39.071457,4069_33.061106=33.061106,4073_24.350221=24.350221,4092_31.176054=31.176054,4113_27.162763=27.162763,4128_30.402600=30.402600,4134_20.386375=20.386375,4139_29.251567=29.251567,4143_27.499256=27.499256,4146_22.391940=22.391940,4148_36.337601=36.337601,4156_38.589504=38.589504,4174_20.179948=20.179948,4204_23.722357=23.722357,4205_22.213608=22.213608,4263_23.063813=23.063813,4268_27.811703=27.811703">
+                <taxa id="TaxonSet.sample-sequences" spec="TaxonSet">
+                    <alignment idref="sample-sequences"/>
+                </taxa>
+            </trait>
+            <taxonset idref="TaxonSet.sample-sequences"/>
+        </tree>
+        <parameter id="clockRate.c:sample-sequences" spec="parameter.RealParameter" name="stateNode">0.01</parameter>
+        <parameter id="samplingRate.t:sample-sequences" spec="parameter.RealParameter" name="stateNode" dimension="2">0.005</parameter>
+        <parameter id="nuProb.t:sample-sequences" spec="parameter.RealParameter" name="stateNode">0.08</parameter>
+        <parameter id="birthRate.t:sample-sequences" spec="parameter.RealParameter" name="stateNode" dimension="2">0.3</parameter>
+    </state>
+    <init id="RandomTree.t:sample-sequences" spec="beast.evolution.tree.RandomTree" estimate="false" initial="@Tree.t:sample-sequences" taxa="@sample-sequences">
+        <populationModel id="ConstantPopulation0.t:sample-sequences" spec="ConstantPopulation">
+            <parameter id="randomPopSize.t:sample-sequences" spec="parameter.RealParameter" name="popSize">1.0</parameter>
+        </populationModel>
+    </init>
+    <distribution id="posterior" spec="util.CompoundDistribution">
+        <distribution id="prior" spec="util.CompoundDistribution">
+            <distribution id="TimTam.t:sample-sequences" spec="timtam.TimTam" lambda="@birthRate.t:sample-sequences" nu="@nuProb.t:sample-sequences" psi="@samplingRate.t:sample-sequences" tree="@Tree.t:sample-sequences" conditionOnObservation="false">
+                <parameter spec="parameter.RealParameter" estimate="false" name="lambdaChangeTimes">10.0</parameter>
+                <parameter spec="parameter.RealParameter" estimate="false" name="psiChangeTimes">20.0</parameter>
+                <parameter id="RealParameter.1" spec="parameter.RealParameter" lower="0.0" name="mu" upper="0.0">0.10</parameter>
+                <parameter id="RealParameter.2" spec="parameter.RealParameter" lower="0.0" name="originTime" upper="0.0">40.0</parameter>
+                <parameter id="RealParameter.3" spec="parameter.RealParameter" lower="0.0" name="disasterTimes" upper="0.0">38.791171 37.791171 36.791171 35.791171 34.791171 33.791171 32.791171 31.791171 30.791171 29.791171 28.791171 27.791171 26.791171 25.791171 24.791171 23.791171 22.791171 21.791171 20.791171 19.791171 18.791171 17.791171 16.791171 15.791171 14.791171 13.791171 12.791171 11.791171 10.791171 9.791171 8.791171 7.791171 6.791171 5.791171 4.791171 3.791171 2.791171 1.791171 0.791170999999999 -0.208829000000001</parameter>
+                <disasterSizes id="IntegerParameter.0" spec="parameter.IntegerParameter" lower="0" upper="0">0 0 1 0 3 4 2 4 4 4 8 10 15 25 25 33 44 40 63 86 70 86 94 89 87 109 90 80 83 77 77 64 49 44 34 35 32 28 25 35</disasterSizes>
+            </distribution>
+            <prior id="birthRatePrior.t:sample-sequences" name="distribution" x="@birthRate.t:sample-sequences">
+                <LogNormal id="LogNormalDistributionModel.0" name="distr">
+                    <parameter id="RealParameter.4" spec="parameter.RealParameter" estimate="false" name="M">-2.0</parameter>
+                    <parameter id="RealParameter.5" spec="parameter.RealParameter" estimate="false" name="S">1.0</parameter>
+                </LogNormal>
+            </prior>
+            <prior id="nuProbPrior.t:sample-sequences" name="distribution" x="@nuProb.t:sample-sequences">
+                <Beta id="Beta.0" name="distr">
+                    <parameter id="RealParameter.8" spec="parameter.RealParameter" estimate="false" name="alpha">2.0</parameter>
+                    <parameter id="RealParameter.9" spec="parameter.RealParameter" estimate="false" name="beta">2.0</parameter>
+                </Beta>
+            </prior>
+            <prior id="samplingRatePrior.t:sample-sequences" name="distribution" x="@samplingRate.t:sample-sequences">
+                <LogNormal id="LogNormalDistributionModel.1" name="distr">
+                    <parameter id="RealParameter.6" spec="parameter.RealParameter" estimate="false" name="M">-2.0</parameter>
+                    <parameter id="RealParameter.7" spec="parameter.RealParameter" estimate="false" name="S">1.0</parameter>
+                </LogNormal>
+            </prior>
+        </distribution>
+        <distribution id="likelihood" spec="util.CompoundDistribution" useThreads="true">
+            <distribution id="treeLikelihood.sample-sequences" spec="ThreadedTreeLikelihood" data="@sample-sequences" tree="@Tree.t:sample-sequences">
+                <siteModel id="SiteModel.s:sample-sequences" spec="SiteModel">
+                    <parameter id="mutationRate.s:sample-sequences" spec="parameter.RealParameter" estimate="false" name="mutationRate">1.0</parameter>
+                    <parameter id="gammaShape.s:sample-sequences" spec="parameter.RealParameter" estimate="false" name="shape">1.0</parameter>
+                    <parameter id="proportionInvariant.s:sample-sequences" spec="parameter.RealParameter" estimate="false" lower="0.0" name="proportionInvariant" upper="1.0">0.0</parameter>
+                    <substModel id="JC69.s:sample-sequences" spec="JukesCantor"/>
+                </siteModel>
+                <branchRateModel id="StrictClock.c:sample-sequences" spec="beast.evolution.branchratemodel.StrictClockModel" clock.rate="@clockRate.c:sample-sequences"/>
+            </distribution>
+        </distribution>
+    </distribution>
+    <operator id="birthRateScaler.t:sample-sequences" spec="ScaleOperator" parameter="@birthRate.t:sample-sequences" scaleFactor="0.9" weight="1.0"/>
+    <operator id="birthRateWalk.t:sample-sequences" spec="RealRandomWalkOperator" parameter="@birthRate.t:sample-sequences" weight="1.0" windowSize="0.01"/>
+    <operator id="samplingRateScaler.t:sample-sequences" spec="ScaleOperator" parameter="@samplingRate.t:sample-sequences" scaleFactor="0.9" weight="1.0"/>
+    <operator id="samplingRateWalk.t:sample-sequences" spec="RealRandomWalkOperator" parameter="@samplingRate.t:sample-sequences" weight="1.0" windowSize="0.01"/>
+    <operator id="updownBS.t:sample-sequences" spec="UpDownOperator" scaleFactor="0.9" weight="2.0">
+        <up idref="birthRate.t:sample-sequences"/>
+        <down idref="samplingRate.t:sample-sequences"/>
+    </operator>
+    <operator id="nuProbScaler.t:sample-sequences" spec="ScaleOperator" parameter="@nuProb.t:sample-sequences" scaleFactor="0.9" weight="1.0"/>
+    <operator id="nuProbWalk.t:sample-sequences" spec="RealRandomWalkOperator" parameter="@nuProb.t:sample-sequences" weight="1.0" windowSize="0.01"/>
+    <operator id="TimTamTreeScaler.t:sample-sequences" spec="ScaleOperator" scaleFactor="0.95" tree="@Tree.t:sample-sequences" weight="6.0"/>
+    <operator id="TimTamTreeRootScaler.t:sample-sequences" spec="ScaleOperator" rootOnly="true" scaleFactor="0.5" tree="@Tree.t:sample-sequences" weight="3.0"/>
+    <operator id="TimTamUniformOperator.t:sample-sequences" spec="Uniform" tree="@Tree.t:sample-sequences" weight="30.0"/>
+    <operator id="TimTamSubtreeSlide.t:sample-sequences" spec="SubtreeSlide" tree="@Tree.t:sample-sequences" weight="15.0"/>
+    <operator id="TimTamNarrow.t:sample-sequences" spec="Exchange" tree="@Tree.t:sample-sequences" weight="15.0"/>
+    <operator id="TimTamWide.t:sample-sequences" spec="Exchange" isNarrow="false" tree="@Tree.t:sample-sequences" weight="3.0"/>
+    <operator id="TimTamWilsonBalding.t:sample-sequences" spec="WilsonBalding" tree="@Tree.t:sample-sequences" weight="3.0"/>
+    <logger id="tracelog" spec="Logger" fileName="sample-sequences.log" logEvery="10" model="@posterior" sanitiseHeaders="true" sort="smart">
+        <log idref="posterior"/>
+        <log idref="likelihood"/>
+        <log idref="prior"/>
+        <log idref="treeLikelihood.sample-sequences"/>
+        <log id="TreeHeight.t:sample-sequences" spec="beast.evolution.tree.TreeHeightLogger" tree="@Tree.t:sample-sequences"/>
+        <log idref="clockRate.c:sample-sequences"/>
+        <log id="TimTamLogger.t:sample-sequences" spec="timtam.TimTamLogger" timtam="@TimTam.t:sample-sequences"/>
+        <log idref="samplingRate.t:sample-sequences"/>
+        <log idref="nuProb.t:sample-sequences"/>
+        <log idref="birthRate.t:sample-sequences"/>
+    </logger>
+    <logger id="screenlog" spec="Logger" logEvery="1000">
+        <log idref="posterior"/>
+        <log idref="likelihood"/>
+        <log idref="prior"/>
+    </logger>
+    <logger id="treelog.t:sample-sequences" spec="Logger" fileName="$(tree).trees" logEvery="1000" mode="tree">
+        <log id="TreeWithMetaDataLogger.t:sample-sequences" spec="beast.evolution.tree.TreeWithMetaDataLogger" tree="@Tree.t:sample-sequences"/>
+    </logger>
+    <operatorschedule id="OperatorSchedule" spec="OperatorSchedule"/>
+</run>
+</beast>

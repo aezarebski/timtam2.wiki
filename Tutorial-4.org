@@ -1,0 +1,105 @@
+#+title: Tutorial 4
+
+This tutorial demonstrates how to use TimTam to estimate the reproduction number
+and prevalence of infection using a sequence alignment and a time series of
+confirmed cases generated during an SIR type epidemic when no sequences had been
+collected during the first half of the epidemic.
+
+* Data and model
+
+The data we will analyse in this tutorial consists of a sequence alignment,
+[[https://github.com/aezarebski/timtam2/wiki/tutorial-4/sample-sequences.fasta][sample-sequences.fasta]], and a time series of daily case counts,
+[[https://github.com/aezarebski/timtam2/wiki/tutorial-4/aggregated-occurrences.csv][aggregated-occurrences.csv]]. These data come from a simulation of an SIR model
+with [[http://tgvaughan.github.io/MASTER/][MASTER]]. The figure below shows the number of people in the population who
+are susceptible, infectious or removed through time.
+
+[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-4-simulation-trajectory.png]]
+
+In the SIR model the force of infection decreases as the number of susceptible
+individuals declines. To account for this in our analysis of these data we will
+use a time varying birth rate, i.e. we will include a change point in the birth
+rate at \(10\) days prior to the present.
+
+We assume that there was surveillance for disease throughout the epidemic but
+that none of the cases from the first \(20\) days were sequenced. The figures
+below show the daily number of cases that were observed and the daily number of
+sequences generated.
+
+[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-4-occurrence-counts.png]]
+
+[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-4-sequence-counts.png]]
+
+To account for the lack of sequencing data from the start of the epidemic, we
+will set a change point in the sampling rate at time \(20\). To simplify this
+tutorial we will assume that the death rate (\(0.1\)) is known along with the
+clock rate (\(10^{-3}\)) and the origin time (\(40\)).
+
+* Analysis
+
+1. Create a new folder to work in and put copies of the data there:
+   [[https://github.com/aezarebski/timtam2/wiki/tutorial-4/sample-sequences.fasta][sample-sequences.fasta]], and [[https://github.com/aezarebski/timtam2/wiki/tutorial-4/aggregated-occurrences.csv][aggregated-occurrences.csv]]
+2. Create an XML file using BEAUti.
+   1. Load the sequence data into BEAUti
+   2. Include the tip-dates, the default auto-configured values should work.
+   3. Leave the site model on the default values.
+   4. Set the clock rate to =0.001= in the clock model.
+   5. Select the tree prior to /Tim Tam Model/.
+   6. (Optional) set the chain length to a smaller value if you are in a hurry.
+   7. Save the resulting file as an XML.
+3. Download and run [[https://github.com/aezarebski/timtam2/wiki/tutorial-3/print-disaster-data.R][print-disaster-data.R]] and keep a copy of the data that gets
+   printed out, this is the representation of the time series data that TimTam
+   expects. Because we are working with times relative to date of the last
+   sequence we have to shift the times to agree with that.
+4. Tweak the XML:
+   - Remove operators relating to the clock rate (there should be two of them.)
+   - Set the removal rate, =mu= to \(0.1\) and the origin time to \(40\).
+   - Set the initial values of the parameters to values close to those from the
+     simulation --- yes, this is cheating --- \(\psi=0.02\), \(\nu=0.08\), and
+     \(\lambda=0.4\)
+   - Include the output from the R script as the values of =disasterTimes= and
+     =disasterSizes= in the TimTam distribution node, if you have followed the
+     steps above, this should have the ID =TimTam.t:sample-sequences=.
+   - Set up the change points for the birth rate and the sampling rate:
+     + change the dimension of the =birthRate= and to \(2\),
+     + add the XML snippet below to the =TimTam.t:sample-sequences= node to
+       indicate that we want a change point \(10\) days prior to the present,
+     + repeat this with the sampling rate, note that the name of the change
+       point should be =psiChangeTimes= instead of =lambdaChangeTimes= for this
+       parameter,
+     + add ~conditionOnObservation="false"~ to the =TimTam.t:sample-sequences=
+       node (this has not been implemented for time varying rates as of
+       =v0.2.1=.)
+   - The final XML should look like [[https://github.com/aezarebski/timtam2/wiki/tutorial-3/timtam.xml][timtam.xml]].
+5. Run MCMC (you may want to grab a coffee while this is running.)
+6. Plot results using [[https://github.com/aezarebski/timtam2/wiki/tutorial-3/post-processing.R][post-processing.R]], this should produce the two figures
+   shown below in Results.
+
+#+begin_src xml
+  <parameter spec="parameter.RealParameter" estimate="false" name="lambdaChangeTimes">10.0</parameter>
+
+  <parameter spec="parameter.RealParameter" estimate="false" name="psiChangeTimes">20.0</parameter>
+#+end_src
+
+* Results
+
+The first figure below shows the posterior distribution of the effective
+reproduction number through time along with the value of this parameter in the
+full simulation.
+
+[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-4-marginals.png]]
+
+The next figure shows the posterior distribution of the prevalence at the time
+of the last observation. The red vertical line indicates the true final
+prevalence of infection in the simulation and the blue dashed lines indicate the
+\(95\%\) CrI on the estimate.
+
+[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-4-prevalence.png]]
+
+* Appendix
+
+** Simulation
+
+The data used in this tutorial was simulated with [[http://tgvaughan.github.io/MASTER/][MASTER]]. The simulation follows
+an SIR type epidemic in a closed population of 4000 people. The XML that
+specified this simulation is [[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/tutorial-4/epidemic-simulation.xml][epidemic-simulation.xml]] and the R script to extract
+sequences and the time series of cases is [[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/tutorial-4/pre-processing.R][pre-processing.R]].

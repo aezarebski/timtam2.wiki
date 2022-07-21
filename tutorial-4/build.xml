@@ -1,0 +1,56 @@
+<project name="timtam-tutorial-3"
+         default="setup"
+         basedir=".">
+
+    <path id="classpath">
+        <fileset dir="lib"
+                 includes="**/*.jar" />
+    </path>
+
+    <target name="simulate">
+        <echo>Running the MASTER simulation...</echo>
+        <java fork="true"
+              classname="beast.app.beastapp.BeastMain">
+            <classpath>
+                <path refid="classpath" />
+            </classpath>
+            <arg path="epidemic-simulation.xml" />
+        </java>
+    </target>
+
+    <target name="pre-process-simulated-data">
+        <echo>Plotting the simulation data...</echo>
+        <exec executable="Rscript">
+            <arg path="pre-processing.R" />
+        </exec>
+        <exec executable="Rscript">
+            <arg path="print-disaster-data.R" />
+        </exec>
+    </target>
+
+    <target name="setup" depends="simulate,pre-process-simulated-data" />
+
+    <target name="mcmc">
+        <echo>Running the MCMC sampler...</echo>
+        <java fork="true"
+              classname="beast.app.beastapp.BeastMain">
+            <classpath>
+                <path refid="classpath" />
+            </classpath>
+            <arg path="fleeeeeeeb.xml" />
+        </java>
+    </target>
+
+    <target name="clean">
+        <delete file="aggregated-occurrences.csv" />
+        <delete file="sample-sequences.fasta" />
+        <delete file="tutorial-4-simulation-output.nexus" />
+        <delete file="tutorial-4-simulation-output.json" />
+        <delete file="tutorial-4-simulation-trajectory.png" />
+        <delete file="tutorial-4-marginals.png" />
+        <delete file="tutorial-4-occurrence-counts.png" />
+        <delete file="tutorial-4-prevalence.png" />
+        <delete file="tutorial-4-sequence-counts.png" />
+        <delete file="tutorial-4-simulation-trajectory.png" />
+    </target>
+</project>
