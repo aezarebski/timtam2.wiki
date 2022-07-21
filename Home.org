@@ -18,6 +18,7 @@ There are instructions for the installation of TimTam [[https://github.com/aezar
   reproduction number through time based off of both genetic and case data.
 - [[https://github.com/aezarebski/timtam2/wiki/Tutorial-4][Tutorial 4]] is the same as Tutorial 3, but assumes that there was no sequenced sampling done during the first half of the epidemic.
 
+While working through the tutorials, it might be helpful to have the [[https://www.beast2.org/xml/index.html][BEAST2 XML documentation]] handy.
 ** Glossary
 
 Where possible this Wiki should use the terminology outlined in this [[https://github.com/aezarebski/timtam2/wiki/Glossary][glossary]].
