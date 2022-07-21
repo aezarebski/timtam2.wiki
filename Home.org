@@ -16,6 +16,7 @@ There are instructions for the installation of TimTam [[https://github.com/aezar
   rates that change through time.
 - [[https://github.com/aezarebski/timtam2/wiki/Tutorial-3][Tutorial 3]] simulates an SIR type epidemic and then estimates the effective
   reproduction number through time based off of both genetic and case data.
+- [[https://github.com/aezarebski/timtam2/wiki/Tutorial-4][Tutorial 4]] is the same as Tutorial 3, but assumes that there was no sequenced sampling done during the first half of the epidemic.
 
 ** Glossary
 
