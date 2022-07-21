@@ -46,7 +46,7 @@ clock rate (\(10^{-3}\)) and the origin time (\(40\)).
    5. Select the tree prior to /Tim Tam Model/.
    6. (Optional) set the chain length to a smaller value if you are in a hurry.
    7. Save the resulting file as an XML.
-3. Download and run [[https://github.com/aezarebski/timtam2/wiki/tutorial-3/print-disaster-data.R][print-disaster-data.R]] and keep a copy of the data that gets
+3. Download and run [[https://github.com/aezarebski/timtam2/wiki/tutorial-4/print-disaster-data.R][print-disaster-data.R]] and keep a copy of the data that gets
    printed out, this is the representation of the time series data that TimTam
    expects. Because we are working with times relative to date of the last
    sequence we have to shift the times to agree with that.
@@ -69,9 +69,9 @@ clock rate (\(10^{-3}\)) and the origin time (\(40\)).
      + add ~conditionOnObservation="false"~ to the =TimTam.t:sample-sequences=
        node (this has not been implemented for time varying rates as of
        =v0.2.1=.)
-   - The final XML should look like [[https://github.com/aezarebski/timtam2/wiki/tutorial-3/timtam.xml][timtam.xml]].
+   - The final XML should look like [[https://github.com/aezarebski/timtam2/wiki/tutorial-4/timtam.xml][timtam.xml]].
 5. Run MCMC (you may want to grab a coffee while this is running.)
-6. Plot results using [[https://github.com/aezarebski/timtam2/wiki/tutorial-3/post-processing.R][post-processing.R]], this should produce the two figures
+6. Plot results using [[https://github.com/aezarebski/timtam2/wiki/tutorial-4/post-processing.R][post-processing.R]], this should produce the two figures
    shown below in Results.
 
 #+begin_src xml
