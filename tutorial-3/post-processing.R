@@ -1,4 +1,5 @@
 suppressPackageStartupMessages(library(dplyr))
+suppressPackageStartupMessages(library(purrr))
 library(reshape2)
 library(ggplot2)
 library(jsonlite)
@@ -9,6 +10,13 @@ read_beast2_log <- function(filename, burn=0) {
   return(tail(y, nrow(y) - burn))
 }
 
+## Define some hex codes to use as a colour scheme. These are from
+## \code{https://colorbrewer2.org/?type=diverging&scheme=RdYlBu&n=7}
+my_colours <- list(
+  truth = list(dark = "#d73027", light = "#fee090"),
+  estimate = list(dark = "#4575b4", light = "#e0f3f8")
+)
+
 timtam_log <- "sample-sequences.log"
 simulation_data_json <- "tutorial-3-simulation-output.json"
 params_png <- "tutorial-3-marginals.png"
@@ -18,6 +26,12 @@ true_inf_rate <- 0.0001
 true_death_rate <- 0.1
 true_occ_rate <- 0.08
 true_sampling_rate <- 0.02
+true_final_prev <-
+  simulation_data_json %>%
+  read_json() %>%
+  pluck("I") %>%
+  unlist() %>%
+  tail(1)
 net_removal_rate <- true_death_rate + true_occ_rate + true_sampling_rate
 lambda_change_times <- 10.0
 sim_duration <- 40.0
@@ -93,18 +107,24 @@ gg_r_eff <-
   geom_ribbon(
     data = estimate_cri,
     mapping = aes(x = t, ymin = lower_bound, ymax = upper_bound),
-    alpha = 0.5
+    fill = my_colours$estimate$light
   ) +
   geom_line(
     data = estimate_cri,
-    mapping = aes(x = t, y = median)
+    mapping = aes(x = t, y = median),
+    colour = my_colours$estimate$dark
   ) +
   geom_line(
     data = sim_r_eff,
-    mapping = aes(x = time, y = r_eff)
+    mapping = aes(x = time, y = r_eff),
+    colour = my_colours$truth$dark
   ) +
-  labs(x = "Days since outbreak began",
-       y = "Effective reproduction number") +
+  labs(
+    x = "Days since outbreak began",
+    y = "Effective reproduction number",
+    title = "Estimated effective reproduction number",
+    subtitle = "The values from the SIR model and piece-wise constant estimate"
+  ) +
   theme_classic()
 
 ggsave(filename = params_png,
@@ -134,9 +154,22 @@ prev_fig <- ggplot() +
   geom_histogram(
     data = prev_df,
     mapping = aes(x = prevalence, y = ..density..),
-    bins = 20
+    bins = 20,
+    colour = my_colours$estimate$dark,
+    fill = my_colours$estimate$light
   ) +
-  labs(x = "Final prevalence of infection", y = "Posterior density") +
+  geom_vline(
+    xintercept = true_final_prev,
+    linetype = "solid",
+    colour = my_colours$truth$dark,
+    size = 1.5
+  ) +
+  labs(
+    x = "Prevalence",
+    y = "Posterior density",
+    title = "Prevalence estimate",
+    subtitle = "Prevalence of infection estimate and true value"
+  ) +
   theme_classic()
 
 ggsave(filename = prev_png,

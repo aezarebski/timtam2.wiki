@@ -26,6 +26,17 @@
         <echo>Finished pre-processing</echo>
     </target>
 
+    <target name="mcmc">
+        <echo>Running the MCMC sampler...</echo>
+        <java fork="true"
+              classname="beast.app.beastapp.BeastMain">
+            <classpath>
+                <path refid="classpath" />
+            </classpath>
+            <arg path="timtam.xml" />
+        </java>
+    </target>
+
     <target name="clean">
         <delete file="aggregated-occurrences.csv" />
         <delete file="sample-sequences.fasta" />

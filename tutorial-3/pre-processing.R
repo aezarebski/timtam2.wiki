@@ -10,11 +10,19 @@ library(xml2)
 library(magrittr)
 set.seed(1)
 
+## Define some hex codes to use as a colour scheme. These are from
+## \code{https://colorbrewer2.org/?type=diverging&scheme=RdYlBu&n=7}
+my_colours <- list(
+  truth = list(dark = "#d73027", light = "#fee090"),
+  estimate = list(dark = "#4575b4", light = "#e0f3f8")
+)
+
 sim_json <- "tutorial-3-simulation-output.json"
 sim_nexus <- "tutorial-3-simulation-output.nexus"
 agg_occ_csv <- "aggregated-occurrences.csv"
 samples_fasta <- "sample-sequences.fasta"
 trajectory_png <- "tutorial-3-simulation-trajectory.png"
+occurrences_png <- "tutorial-3-occurrence-time-series.png"
 seq_length <- 1000
 seq_rate <- 1e-3
 
@@ -22,13 +30,13 @@ seq_rate <- 1e-3
 
 sim_data <- read_json(sim_json, simplifyVector = TRUE)
 
+final_prev <- tail(sim_data$I, 1)
+
 plot_traj_df <- data.frame(
   time = sim_data$t,
   susceptible = sim_data$S,
   infectious = sim_data$I,
-  removed = sim_data$R[1,],
-  sampled = sim_data$R[2,],
-  occurrence = sim_data$R[3,]
+  noLongerInfectious = sim_data$R[1, ] + sim_data$R[2, ] + sim_data$R[3, ]
 ) %>% melt(id.vars = "time")
 
 gg_traj <- ggplot() +
@@ -36,8 +44,22 @@ gg_traj <- ggplot() +
     data = plot_traj_df,
     mapping = aes(x = time, y = value, colour = variable)
   ) +
-  labs(x = NULL, y = NULL, colour = NULL) +
-  theme_classic()
+  annotate(
+    "text",
+    x = tail(sim_data$t, 1) - 5, y = final_prev - 100,
+    label = sprintf("%d infectious", final_prev)
+  ) +
+  labs(
+    x = "Day",
+    y = "Number of people",
+    colour = NULL,
+    title = "Epidemic simulation",
+    subtitle = "SIR model in a homogeneously mixing population"
+  ) +
+  theme_classic() +
+  theme(
+    legend.position = c(0.2, 0.5)
+  )
 
 ggsave(filename = trajectory_png,
        plot = gg_traj,
@@ -89,3 +111,23 @@ write.table(x = filled_agg_df,
             file = agg_occ_csv,
             sep = ",",
             row.names = FALSE)
+
+gg_ts <- ggplot() +
+  geom_point(
+    data = filled_agg_df,
+    mapping = aes(x = time, y = size)
+  ) +
+  labs(
+    x = "Day",
+    y = "Number of cases",
+    title = "Epidemic time series",
+    subtitle = "The number of unsequenced cases observed each day"
+  ) +
+  theme_classic()
+
+ggsave(
+  filename = occurrences_png,
+  plot = gg_ts,
+  height = 10.5, width = 14.8,
+  units = "cm"
+)
