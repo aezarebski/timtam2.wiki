@@ -5,9 +5,15 @@ library(ggplot2)
 library(jsonlite)
 library(magrittr)
 
-read_beast2_log <- function(filename, burn=0) {
+read_beast2_log <- function(filename, burn = 0, take_last = NA) {
   y <- read.csv(filename, sep = "\t", comment.char = "#")
-  return(tail(y, nrow(y) - burn))
+  if (is.na(take_last) & burn >= 0) {
+    return(tail(y, nrow(y) - burn))
+  } else if (!is.na(take_last) & burn == 0) {
+    return(tail(y, take_last))
+  } else {
+    stop("Unsupported arguments given to read_beast2_log.")
+  }
 }
 
 ## Define some hex codes to use as a colour scheme. These are from
@@ -21,7 +27,7 @@ timtam_log <- "sample-sequences.log"
 simulation_data_json <- "tutorial-3-simulation-output.json"
 params_png <- "tutorial-3-marginals.png"
 prev_png <- "tutorial-3-prevalence.png"
-num_to_burn <- 100
+num_to_burn <- 200
 true_inf_rate <- 0.0001
 true_death_rate <- 0.1
 true_occ_rate <- 0.08
@@ -33,16 +39,17 @@ true_final_prev <-
   unlist() %>%
   tail(1)
 net_removal_rate <- true_death_rate + true_occ_rate + true_sampling_rate
-lambda_change_times <- 10.0
+lambda_change_times <- c(18.0, 13.5, 9.0, 4.5)
+num_lambda_changes <- length(lambda_change_times)
 sim_duration <- 40.0
 
 timtam_post <- timtam_log %>%
-  read_beast2_log(burn = num_to_burn) %>%
-  mutate(
-    r0_1 = birthRate.1 / (samplingRate + true_death_rate + nuProb),
-    r0_2 = birthRate.2 / (samplingRate + true_death_rate + nuProb)
-  )
+  read_beast2_log(burn = num_to_burn)
 
+for (ix in 1:(num_lambda_changes + 1)) {
+  expr_str <- sprintf("timtam_post$r0_%d <- timtam_post$birthRate.%d / (timtam_post$samplingRate + true_death_rate + timtam_post$nuProb)", ix, ix)
+  eval(parse(text = expr_str))
+}
 
 #'==============================================================================
 #' START R_EFF SUMMARY
@@ -93,10 +100,12 @@ step_function_cri <- function(ts, vss) {
 }
 
 sf_times <- sim_duration - c(sim_duration, lambda_change_times, 0.0)
-sf_samples <- list(
-  timtam_post$r0_1,
-  timtam_post$r0_2
-)
+eval(parse(text = paste0(c("sf_samples <- list(", paste0(sprintf("timtam_post$r0_%d", 1:(num_lambda_changes + 1)), collapse = ","), ")"), collapse = "")))
+## sf_samples <- list(
+##   timtam_post$r0_1,
+##   timtam_post$r0_2,
+##   timtam_post$r0_3
+## )
 estimate_cri <- step_function_cri(sf_times, sf_samples)
 
 #' END STEP FUNCTION SUMMARY

@@ -33,6 +33,7 @@
             <classpath>
                 <path refid="classpath" />
             </classpath>
+            <arg line="-seed 1"/>
             <arg path="timtam.xml" />
         </java>
     </target>
@@ -43,5 +44,8 @@
         <delete file="tutorial-3-simulation-output.nexus" />
         <delete file="tutorial-3-simulation-output.json" />
         <delete file="tutorial-3-simulation-trajectory.png" />
+        <delete file="tutorial-3-marginals.png" />
+        <delete file="tutorial-3-occurrence-time-series.png" />
+        <delete file="tutorial-3-prevalence.png" />
     </target>
 </project>

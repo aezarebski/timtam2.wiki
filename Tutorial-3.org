@@ -1,7 +1,7 @@
 #+title: Tutorial 3
 
 This tutorial demonstrates how to use TimTam to estimate the reproduction number
-and prevalence of infection using a sequence alignment and a time series of
+and prevalence of infection from a sequence alignment and a time series of
 confirmed cases generated during an SIR type epidemic.
 
 * Data and model
@@ -9,30 +9,31 @@ confirmed cases generated during an SIR type epidemic.
 The data we will analyse in this tutorial consists of a sequence alignment,
 [[https://github.com/aezarebski/timtam2/wiki/tutorial-3/sample-sequences.fasta][sample-sequences.fasta]], and a time series of daily case counts,
 [[https://github.com/aezarebski/timtam2/wiki/tutorial-3/aggregated-occurrences.csv][aggregated-occurrences.csv]]. These data come from a simulation of an SIR model
-with [[http://tgvaughan.github.io/MASTER/][MASTER]]. The figure below shows the number of people in the population who
-are susceptible, infectious or removed through time.
+with [[http://tgvaughan.github.io/MASTER/][MASTER]] and a sequence simulation using =seqgen= (using the interface in the
+R package =phangorn=). The figure below shows the number of people in the
+population who are susceptible, infectious or removed through time.
 
 [[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-3-simulation-trajectory.png]]
 
-We can plot the time series of observed cases (that were not sequenced) as shown
-in the following figure.
+We can plot the time series of the daily number of observed cases (that were not
+sequenced) as shown in the following figure.
 
 [[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-3-occurrence-time-series.png]]
 
 In the SIR model the force of infection decreases as the number of susceptible
 individuals declines. To account for this in our analysis of these data we will
-use a time varying birth rate.
-
-Note that at the end of the simulation there are approximately \(400\)
-infectious individuals. To simplify this tutorial we will assume that the death
-rate (\(0.1\)) is known along with the clock rate (\(10^{-3}\)) and the origin
-time (\(40\)).
+use a time varying birth rate. I.e. we will allow the birth rate the change
+through time to match the dynamics of the epidemic. We will allow it to change
+four uniformly spaced times across the last 18 days prior to the present. To
+simplify this tutorial we will assume that the death rate (of \(0.1\)) is known
+along with the clock rate (of \(10^{-3}\)) and the origin time (\(40\)).
 
 * Analysis
 
 To simplify this tutorial we will assume that the death rate of \(0.1\) is known
-along with the clock rate (\(0.0001\)) and the origin time (\(40\)). We will
-consider a birth rate that has a single change at \(10\) days before the present
+along with the clock rate (\(0.001\)) and the origin time (\(40\)). We will
+consider a birth rate that changes four times at \(18.0\), \(13.5\), \(9.0\) and
+\(4.5\) days before the present.
 
 1. Create a new folder to work in and put copies of the data there:
    [[https://github.com/aezarebski/timtam2/wiki/tutorial-3/sample-sequences.fasta][sample-sequences.fasta]], [[https://github.com/aezarebski/timtam2/wiki/tutorial-3/aggregated-occurrences.csv][aggregated-occurrences.csv]].
@@ -56,9 +57,11 @@ consider a birth rate that has a single change at \(10\) days before the present
      + =samplingRate= should be close to \(0.02\),
      + =nuProb= (the scheduled unsequenced sampling probability) should be close
        to \(0.08\), and
-     + =birthRate= should be close to \(0.4\).
-   - Since we want the birth rate to vary through time, set the =birthRate=
-     parameter to have a ~dimension="2"~.
+     + =birthRate= should be close to \(0.4\) and put an upper bound on the
+       birth rate parameter at something about \(1.0\). We will explain this
+       later.
+   - Since we want the birth rate to change four times we need to set the =birthRate=
+     parameter to have a ~dimension="5"~.
    - To specify /when/ the birth rate changes, set the change point for the
      birth rate by adding the XML snippet below to the
      =TimTam.t:sample-sequences= node and add ~conditionOnObservation="false"~
@@ -80,13 +83,13 @@ consider a birth rate that has a single change at \(10\) days before the present
    [[https://github.com/aezarebski/timtam2/wiki/tutorial-3/post-processing.R][post-processing.R]], this should produce the two figures shown below.
 
 #+begin_src xml
-  <parameter spec="parameter.RealParameter" estimate="false" name="lambdaChangeTimes">10.0</parameter>
+  <parameter spec="parameter.RealParameter" estimate="false" name="lambdaChangeTimes">18.0 13.5 9.0 4.5</parameter>
 #+end_src
 
 
 * Results
 
-To re-cap, we have used an multiple sequence alignment /and/ a time series of
+To re-cap, we have used a multiple sequence alignment /and/ a time series of
 observed (but not sequenced) case data to estimate the prevalence of infection
 and the effective reproduction number through time. The figures below show the
 true values of these quantities in red, and our estimates of them in blue.
@@ -94,8 +97,8 @@ true values of these quantities in red, and our estimates of them in blue.
 The first figure below shows the posterior distribution of the effective
 reproduction number through time along with its \(95\%\) credible interval and
 the value of this parameter in the full simulation. Our estimate of the
-effective reproduction number changes at the 30 day mark because we specified a
-change point, \(10\) days prior to the present in the XML.
+effective reproduction number changes through time because we allowed it to
+change at four times before the present in the XML.
 
 [[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-3-marginals.png]]
 
@@ -110,6 +113,23 @@ obvious issues in the MCMC mixing and convergence, but doing so is beyond the
 scope of this tutorial.
 
 * Appendix
+
+** Putting bounds on the birth rate
+
+While the chain is converging, it sometimes visits regions of parameter space
+where numerical issues start to arise. Typically this will be when the birth
+rate gets unreasonably large. Setting an upper bound on the birth rate
+constrains the MCMC to explore only plausible regions of parameter space. Since
+the peak of the posterior is well within the bound we used, this should not
+influence the final results in a meaningful way, and it substantially speeds up
+the convergence.
+
+** Chain length
+
+The figures above used two million samples which takes less than an hour, but is
+still substantially longer than people want to wait for a tutorial result.
+Ensure you carry out a range of posterior checks to ensure you have a sufficient
+number of posterior samples if you want to use this method on "real" data.
 
 ** Simulation
 

@@ -280,7 +280,7 @@ name="alignment">
         <parameter id="clockRate.c:sample-sequences" spec="parameter.RealParameter" name="stateNode">0.001</parameter>
         <parameter id="samplingRate.t:sample-sequences" spec="parameter.RealParameter" name="stateNode">0.02</parameter>
         <parameter id="nuProb.t:sample-sequences" spec="parameter.RealParameter" name="stateNode">0.08</parameter>
-        <parameter id="birthRate.t:sample-sequences" spec="parameter.RealParameter" name="stateNode" dimension="2">0.4</parameter>
+        <parameter id="birthRate.t:sample-sequences" spec="parameter.RealParameter" name="stateNode" dimension="5" upper="0.6">0.4</parameter>
     </state>
 
     <init id="RandomTree.t:sample-sequences" spec="beast.evolution.tree.RandomTree" estimate="false" initial="@Tree.t:sample-sequences" taxa="@sample-sequences">
@@ -293,7 +293,7 @@ name="alignment">
         <distribution id="prior" spec="util.CompoundDistribution">
             <distribution id="TimTam.t:sample-sequences" spec="timtam.TimTam" conditionOnObservation="false" lambda="@birthRate.t:sample-sequences" nu="@nuProb.t:sample-sequences" psi="@samplingRate.t:sample-sequences" tree="@Tree.t:sample-sequences">
                 <parameter id="RealParameter.1" spec="parameter.RealParameter" lower="0.0" name="mu" upper="0.0">0.1</parameter>
-                <parameter spec="parameter.RealParameter" estimate="false" name="lambdaChangeTimes">10.0</parameter>
+                <parameter spec="parameter.RealParameter" estimate="false" name="lambdaChangeTimes">18.0 13.5 9.0 4.5</parameter>
                 <parameter id="RealParameter.2" spec="parameter.RealParameter" lower="0.0" name="originTime" upper="0.0">40.0</parameter>
                 <parameter id="RealParameter.3" spec="parameter.RealParameter" lower="0.0" name="disasterTimes" upper="0.0">38.969827 37.969827 36.969827 35.969827 34.969827 33.969827 32.969827 31.969827 30.969827 29.969827 28.969827 27.969827 26.969827 25.969827 24.969827 23.969827 22.969827 21.969827 20.969827 19.969827 18.969827 17.969827 16.969827 15.969827 14.969827 13.969827 12.969827 11.969827 10.969827 9.969827 8.969827 7.969827 6.969827 5.969827 4.969827 3.969827 2.969827 1.969827 0.969827000000002 -0.0301729999999978</parameter>
                 <disasterSizes id="IntegerParameter.0" spec="parameter.IntegerParameter" lower="0" upper="0">0 0 1 0 0 5 2 2 2 6 2 3 6 7 8 11 21 17 26 18 37 27 30 30 37 49 49 44 53 42 44 56 40 52 35 58 57 37 27 43</disasterSizes>
