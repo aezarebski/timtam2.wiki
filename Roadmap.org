@@ -9,6 +9,7 @@ this list, please open an issue describing your suggestion.
 2. Get TimTam onto [[https://github.com/CompEvol/CBAN][CBAN]]!
 3. Provide a better way to parameterise the start of the process, for example,
    use the TMRCA instead of the origin.
+   - Related issues: [[https://github.com/aezarebski/timtam2/issues/44][#44]], and [[https://github.com/aezarebski/timtam2/issues/43][#43]].
 4. Include the capability to estimate the prevalence at times prior to the
    present
    - Related issue: [[https://github.com/aezarebski/timtam2/issues/42][#42]].
