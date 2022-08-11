@@ -20,8 +20,4 @@ this list, please open an issue describing your suggestion.
 
 ** =dev= branch
 
-#+caption: Class diagram for the TimTam package.
-#+name: fig:dev-class-diagram
-#+attr_org: :width 500px
-#+attr_html: :width 700px
-[[./images/class-diagram.png]]
+[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/class-diagram.png]]
