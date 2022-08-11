@@ -1,0 +1,84 @@
+@startuml
+
+note as NOTE #lightblue
+
+This diagram shows a partial representation of the classes in TimTamv0.3.0 with
+BEASTv2.6.7.
+
+end note
+
+package timtam #DDDDDD {
+
+class TimTam {
+        - HiddenLineageDist nb
+        - IntervalTerminator[] intervalTerminators
+        + void initAndValidate()
+        + double calculateLogP()
+        - void updateIntervalTerminators()
+        - void updateRateAndProbParams()
+}
+
+class TimTamLogger {
+        - TimTam timTam
+        + void log()
+}
+
+class Numerics {
+        + double lnPochhammer()
+        + double lnChoose()
+        + double arraySum()
+        + int arraySum()
+        + double logSumExp()
+}
+
+class IntervalTerminator {
+        - String type
+        - int count
+        - boolean shouldHaveCount
+        - Double bwdTime
+        - Set<String> validTerminatorNames
+        + String getType()
+        + Double getBwdTime()
+        + void setTypeTimeAndCount()
+}
+
+class HiddenLineageDist {
+        - double lnMean
+        - double lnVariance
+        - boolean isDegenerate
+        - boolean isZero
+        + double lnPGF()
+        + double lnPGFDash()
+        + double lnPMF()
+        + void setLnMeanAndLnVariance()
+        + void setIsDegenerate()
+}
+
+}
+
+/' BEAST2 classes '/
+
+package beast #DDDDDD {
+
+interface Loggable
+
+class TreeDistribution
+
+abstract class Distribution
+
+}
+
+/' Java classes '/
+
+interface Comparable
+
+/' Class relationships '/
+TimTam --|> TreeDistribution
+TimTam ..> HiddenLineageDist
+TimTam ..> IntervalTerminator
+TreeDistribution --|> Distribution
+TimTamLogger ..|> Loggable
+Distribution ..|> Loggable
+TimTamLogger ..> TimTam
+IntervalTerminator ..|> Comparable
+@enduml

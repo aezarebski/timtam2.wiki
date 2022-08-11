@@ -1,4 +1,6 @@
-#+title: Roadmap
+#+title: Development
+
+* Roadmap
 
 This page describes (a roughly ordered list of) features that will (hopefully)
 appear in future versions of the TimTam package. If you would like to add to
@@ -13,3 +15,13 @@ this list, please open an issue describing your suggestion.
 4. Include the capability to estimate the prevalence at times prior to the
    present
    - Related issue: [[https://github.com/aezarebski/timtam2/issues/42][#42]].
+
+* Class diagram
+
+** =dev= branch
+
+#+caption: Class diagram for the TimTam package.
+#+name: fig:dev-class-diagram
+#+attr_org: :width 500px
+#+attr_html: :width 700px
+[[./images/class-diagram.png]]

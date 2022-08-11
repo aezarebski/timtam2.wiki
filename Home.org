@@ -24,10 +24,6 @@ While working through the tutorials, it might be helpful to have the [[https://w
 
 Where possible this Wiki should use the terminology outlined in this [[https://github.com/aezarebski/timtam2/wiki/Glossary][glossary]].
 
-** Roadmap for future work
-
-There is a [[https://github.com/aezarebski/timtam2/wiki/Roadmap][roadmap]] of suggested priorities for future development.
-
 ** Related work
 
 - [[https://doi.org/10.1016/j.jtbi.2020.110400][Manceau /et al/ (2021)]] The probability distribution of the ancestral population
