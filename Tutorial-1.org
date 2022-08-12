@@ -1,7 +1,6 @@
 #+title: Tutorial 1
 
-Created by Alex Zarebski
-Edited by Bernardo Gutierrez on 2022-08-12
+Created by Alex Zarebski, edited by Bernardo Gutierrez on 2022-08-12
 
 This tutorial demonstrates how to use TimTam to estimate the reproduction number
 and prevalence of infection using a sequence alignment and a time series of
