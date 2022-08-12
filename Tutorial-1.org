@@ -1,6 +1,8 @@
 #+title: Tutorial 1
 
-Created by Alex Zarebski, edited by Bernardo Gutierrez on 2022-08-12
+Created by Alexander Zarebski
+
+Edited by [[https://github.com/BernardoGG][Bernardo Gutierrez]] on 12/08/2022
 
 This tutorial demonstrates how to use TimTam to estimate the reproduction number
 and prevalence of infection using a sequence alignment and a time series of
@@ -36,7 +38,7 @@ Note that at the end of the simulatied epidemic there are approximately 2250 inf
 individuals. The parameters used to simulate this epidemic are set to represent a pathogen
 with a basic reproduction number of \(1.85\). To simplify this tutorial we will assume a
 known death rate of (\(0.046\)), and that the pathogen evolves with a molecular clock rate
-of (\(10^{-3} / 365\)) substitutions/site/year. Both values fall within the ballpark of what
+of (\(10^{-3} / 365\)) substitutions/site/day. Both values fall within the ballpark of what
 might be expected for an RNA virus. The the origin time for our simulated epidemic took
 place (\(70\)) days before the end of the simulation.
 
