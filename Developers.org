@@ -1,20 +1,32 @@
 #+title: Development
 
+This page contains some notes that might be helpful if you want to extend
+TimTam, if you just want to use the package, the tutorials or [[https://github.com/aezarebski/timtam2/wiki/Installation][installation
+instructions]] are probably more helpful.
+
 * Roadmap
 
 This page describes (a roughly ordered list of) features that will (hopefully)
 appear in future versions of the TimTam package. If you would like to add to
 this list, please open an issue describing your suggestion.
 
-1. Finish the four tutorials outlining the key functionality
-   - Related issue: [[https://github.com/aezarebski/timtam2/issues/38][#38]].
-2. Get TimTam onto [[https://github.com/CompEvol/CBAN][CBAN]]!
-3. Provide a better way to parameterise the start of the process, for example,
+1. Get TimTam onto [[https://github.com/CompEvol/CBAN][CBAN]]!
+2. Provide a better way to parameterise the start of the process, for example,
    use the TMRCA instead of the origin.
-   - Related issues: [[https://github.com/aezarebski/timtam2/issues/44][#44]], and [[https://github.com/aezarebski/timtam2/issues/43][#43]].
-4. Include the capability to estimate the prevalence at times prior to the
+   - BDSKY offers parameterisation in terms of either rates or R0, this would be
+     nicer.
+   - See *INSERT LINK* for additional discussion.
+   - Related issues:
+     + [[https://github.com/aezarebski/timtam2/issues/44][#44]]
+     + [[https://github.com/aezarebski/timtam2/issues/43][#43]]
+3. Include the capability to estimate the prevalence at times prior to the
    present
-   - Related issue: [[https://github.com/aezarebski/timtam2/issues/42][#42]].
+   - _THIS IS IMPLEMENTED ON THE =dev= BRANCH_.
+   - Related issue:
+     + [[https://github.com/aezarebski/timtam2/issues/42][#42]]
+4. Finish the four tutorials outlining the key functionality
+   - Related issue:
+     + [[https://github.com/aezarebski/timtam2/issues/38][#38]]
 
 * Class diagram
 
