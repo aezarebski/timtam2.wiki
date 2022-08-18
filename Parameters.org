@@ -7,4 +7,53 @@ consider an infection that takes, on average, 7 days to resolve. This
 corresponds to an average of \(7/365 \approx 0.01917\) years. When expressed as
 the rate of an exponential random variable, this is \(365/7 \approx 52.14\).
 
+* Rates and Probabilities
+
+A main use-case for TimTam is when you have sequence data and a time series of
+confirmed cases. In this situation, the counts in the time series are modelled
+as scheduled data[fn:1]. In this case, the tree prior has a birth rate,
+\(\lambda\), a death rate, \(\mu\), a sampling rate, \(\psi\), and a sampling
+probability, \(\nu\). You can compute the effective reproduction number for this
+model. However, due to the scheduled observations, the calculation is painful.
+Luckily, there is a simple approximation that works well provided the time
+between each count is small.
+
+As in the example above, consider an exponential wait time, \(X\), with rate
+\(\alpha = 365/7\) (i.e. the amount of time in years when the average time is
+seven days). Let's approximate \(X\) with a discrete random variable \(Y\) where
+\(Y = \delta \times (N + 1/2)\) and \(N\) is a geometric random variable with
+probability parameter \(p\). Let \(\delta\) be some small amount of time, for
+example, one day, in which case \(\delta = 1/365\). So now we have a discrete
+random variable \(Y\) which is time in years, at a resolution of days, and a
+continuous random variable \(X\) which is time in years.
+
+How should we choose the parameter \(p\) so that the distributions of \(X\) and
+\(Y\) are similar? Suppose we want both distributions to have the same mean
+value. The mean of \(X\) is \(1/\alpha\) and the mean of \(Y\) is \(\delta
+\times ((1-p)/p + 1/2)\). Solving for \(p\) in terms of \(\alpha\) we get
+\(2\delta\alpha / (\delta\alpha + 2)\). If we use this with the values of
+\(\alpha\) and \(\delta\) above, the distributions are very close, as shown in
+the figure below.
+
+*FIGURE 1 LINK*
+
+If we consider different resolutions of time, for example letting \(\delta\) be
+one, two, three, etc days, then we get the distributions below.
+
+*FIGURE 2 LINK*
+
+This shows us that the distributions of an exponential delay and a geometric
+delay are similar, provided \(\delta\) is small-ish relative to \(1/\alpha\).
+In light of this we suggest the following approximation:
+
+Approximate the effective reproduction number with \(\lambda / (\mu + \psi +
+\hat{\omega})\) where \(\hat{\omega} = 2p / \delta(2-p)\) and \(p\) is the
+estimated value of \(\nu\).
+
+If the daily sampling probability is small, then this is similar to
+\(p/\delta\), which is the approximation used in the tutorials where it seems to
+work reasonably.
+
+[fn:1] Scheduled data is when every infected individual is sampled with some probability. See the *GLOSSARY LINK* for further details.
+
 #  LocalWords:  TimTam
