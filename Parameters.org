@@ -1,0 +1,10 @@
+#+title: Rate (and Probability) Parameters
+
+It is non-trivial to get rates and probability parameters correct in TimTam.
+This difficulty is partly due to most of BEAST2 operating in units of years,
+were we often think of epidemiological parameters in terms of days. For example,
+consider an infection that takes, on average, 7 days to resolve. This
+corresponds to an average of \(7/365 \approx 0.01917\) years. When expressed as
+the rate of an exponential random variable, this is \(365/7 \approx 52.14\).
+
+#  LocalWords:  TimTam
