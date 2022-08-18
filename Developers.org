@@ -15,7 +15,7 @@ this list, please open an issue describing your suggestion.
    use the TMRCA instead of the origin.
    - BDSKY offers parameterisation in terms of either rates or R0, this would be
      nicer.
-   - See *INSERT LINK* for additional discussion.
+   - See [[https://github.com/aezarebski/timtam2/wiki/Parameters][here]] for additional discussion.
    - Related issues:
      + [[https://github.com/aezarebski/timtam2/issues/44][#44]]
      + [[https://github.com/aezarebski/timtam2/issues/43][#43]]
