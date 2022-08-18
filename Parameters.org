@@ -35,12 +35,15 @@ value. The mean of \(X\) is \(1/\alpha\) and the mean of \(Y\) is \(\delta
 \(\alpha\) and \(\delta\) above, the distributions are very close, as shown in
 the figure below.
 
-*FIGURE 1 LINK*
+[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/parameters-exp-geom-01.png]]
 
-If we consider different resolutions of time, for example letting \(\delta\) be
-one, two, three, etc days, then we get the distributions below.
+In this figure, the line indicates the PDF of the exponential distribution (on a
+logarithmic scale) and the points are the PMF of the geometric approximation to
+this distribution. If we consider different resolutions of time, for example
+letting \(\delta\) be one, two, three, etc days, then we get the distributions
+below.
 
-*FIGURE 2 LINK*
+[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/parameters-exp-geom-02.png]]
 
 This shows us that the distributions of an exponential delay and a geometric
 delay are similar, provided \(\delta\) is small-ish relative to \(1/\alpha\).
@@ -54,6 +57,7 @@ If the daily sampling probability is small, then this is similar to
 \(p/\delta\), which is the approximation used in the tutorials where it seems to
 work reasonably.
 
-[fn:1] Scheduled data is when every infected individual is sampled with some probability. See the *GLOSSARY LINK* for further details.
+[fn:1] Scheduled data is when every infected individual is sampled with some
+probability. See the [[https://github.com/aezarebski/timtam2/wiki/Glossary][glossary]] for further details.
 
 #  LocalWords:  TimTam
