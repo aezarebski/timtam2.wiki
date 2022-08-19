@@ -92,6 +92,8 @@ write.phyDat(seqs, samples_fasta, format = "fasta")
 
 occ_df <- data.frame(t = sim_data$t, cum_occ = sim_data$Z)
 occ_df$inst_occ <- c(0, diff(occ_df$cum_occ))
+## The following line computes the daily number of cases, this relies on a
+## resolution of one unit of time!
 agg_occs <- table(ceiling(occ_df[occ_df$inst_occ == 1, ]$t))
 agg_df <- data.frame(
   time = as.integer(names(agg_occs)),

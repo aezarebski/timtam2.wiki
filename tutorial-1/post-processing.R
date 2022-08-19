@@ -42,12 +42,15 @@ true_final_prev <-
   tail(1)
 
 ## Make a figure showing what the posterior distribution of the reproduction
-## number looks like.
+## number looks like. We use the version of the R0 described on the Parameters
+## wiki page.
 
 timtam_post <- timtam_log %>%
   read_beast2_log(burn = num_to_burn) %>%
   mutate(
-    r0 = birthRate / (samplingRate + true_death_rate + nuProb)
+    omega_hat = 2 * nuProb /(1.0 * (2 - nuProb)),
+    ## r0 = birthRate / (samplingRate + true_death_rate + nuProb),
+    r0 = birthRate / (samplingRate + true_death_rate + omega_hat),
   ) %>%
   select(r0) %>%
   melt(id.vars = c())
