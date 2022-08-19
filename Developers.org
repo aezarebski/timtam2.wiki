@@ -33,3 +33,10 @@ this list, please open an issue describing your suggestion.
 ** =dev= branch
 
 [[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/class-diagram.png]]
+
+* Wiki
+
+Only the =master= branch of the wiki is available via github, but there is a
+=dev= branch which contains the documentation as it pertains to the version of
+TimTam on the =dev= branch. This allows us to keep the documentation in sync
+with the versions of the package.
