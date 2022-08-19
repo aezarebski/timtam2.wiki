@@ -60,11 +60,24 @@ class HiddenLineageDist {
 
 package beast #DDDDDD {
 
+interface BEASTInterface
+
 interface Loggable
 
-class TreeDistribution
+class TreeDistribution {
+        + Input<TreeInterface> treeInput
+        + Input<TreeIntervals> treeIntervalsInput
+}
 
-abstract class Distribution
+abstract class Distribution {
+        # double logP
+        + void initAndValidate()
+        + double calculateLogP()
+}
+
+abstract class CalculationNode
+
+abstract class BEASTObject
 
 }
 
@@ -79,6 +92,9 @@ TimTam ..> IntervalTerminator
 TreeDistribution --|> Distribution
 TimTamLogger ..|> Loggable
 Distribution ..|> Loggable
+Distribution --|> CalculationNode
 TimTamLogger ..> TimTam
 IntervalTerminator ..|> Comparable
+BEASTObject ..|> BEASTInterface
+CalculationNode --|> BEASTObject
 @enduml
