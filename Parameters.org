@@ -69,6 +69,22 @@ parameterisation we use \(R_0\), the net removal rate, \(\sigma = \mu + \psi +
 not sequenced), \(p_{\psi} = \psi / \sigma\) and \(p_{\omega} = \omega /
 \sigma\) respectively.
 
+Converting from the R-nought parameterisation to the canonical one is simple:
+
+- \(\lambda = R_0 \sigma\),
+- \(\mu = \sigma (1 - p_{\psi} - p_{\omega})\),
+- \(\psi = \sigma p_{\psi}\),
+- and \(\omega = \sigma p_{\omega}\).
+
+Internally, TimTam needs to map the R-nought parameters to the canonical
+parameters. The equations above provide the mapping for the parameter /values/,
+but working out parameter /change times/ is not as easy:
+
+- when \(R_0\) changes, we get a change in \(\lambda\),
+- when \(\sigma\) changes, all the canonical parameters change,
+- when \(p_{\psi}\) changes, \(\mu\) and \(\psi\) change,
+- and when \(p_{\omega}\) changes, \(\mu\) and \(\omega\) change.
+
 * Footnotes
 
 [fn:1] Scheduled data is when every infected individual is sampled with some
