@@ -1,8 +1,6 @@
-#+title: Tutorial 1
+#+title: Example: Constant Parameters in terms of R0
 
 Created by Alexander Zarebski
-
-Edited by [[https://github.com/BernardoGG][Bernardo Gutierrez]] on 12/08/2022
 
 Last edited using version =v0.3.0=.
 
@@ -40,18 +38,18 @@ subtitle that there are 2222 infectious individuals at the present. The number
 of infectious individuals is growing exponentially, as indicated by the linear
 growth on a logarithmic /y/-scale.
 
-[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-1-simulated-trajectories.png]]
+[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-6-simulated-trajectories.png]]
 
 The following figure shows the daily number of confirmed cases: infectious that
 have been observed but for which a sequence was not collected. These data form
 the time series that we will use.
 
-[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-1-occurrence-time-series.png]]
+[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-6-occurrence-time-series.png]]
 
-Note that at the end of the simulated epidemic there are approximately 2250
-infectious individuals. The parameters used to simulate this epidemic are set to
-represent a pathogen with a basic reproduction number of \(1.85\). To simplify
-this tutorial we will assume a known death rate of (\(0.046\)), and that the
+Note that at the end of the simulated epidemic there are 2222 infectious
+individuals. The parameters used to simulate this epidemic are set to represent
+a pathogen with a basic reproduction number of \(1.85\). To simplify this
+tutorial we will assume a known sigma of (\(0.046 + 0.008\)), and that the
 pathogen evolves with a molecular clock rate of (\(10^{-3}\))
 substitutions/site/day. Both values fall within the ballpark of what might be
 expected for an RNA virus. The origin time for our simulated epidemic took place
@@ -59,8 +57,10 @@ expected for an RNA virus. The origin time for our simulated epidemic took place
 
 * Analysis
 
-1. Create a work folder in your computer and download the [[https://github.com/aezarebski/timtam2/wiki/tutorial-0/sample-sequences.fasta][sample-sequences.fasta]] and
-   [[https://github.com/aezarebski/timtam2/wiki/tutorial-0/aggregated-occurrences.csv][aggregated-occurrences.csv]] files there.
+** Setting up a scaffold with BEAUti
+
+1. Create a work folder in your computer and download the [[https://github.com/aezarebski/timtam2/wiki/tutorial-6/sample-sequences.fasta][sample-sequences.fasta]]
+   and [[https://github.com/aezarebski/timtam2/wiki/tutorial-6/aggregated-occurrences.csv][aggregated-occurrences.csv]] files there.
 2. Create an XML file using BEAUti.
    1. Load the sequence data into BEAUti
    2. Parse the tip-dates using the default auto-configured values function.
@@ -70,14 +70,17 @@ expected for an RNA virus. The origin time for our simulated epidemic took place
    6. (Optional) set the chain length to a smaller value if you are in a hurry;
       1,000,000 MCMC steps should do.
    7. Save the resulting file as an XML.
-3. We now need to estimate some parameter values to add to the XML. to do this,
-   download and run the R script [[https://github.com/aezarebski/timtam2/wiki/tutorial-1/print-disaster-data.R][print-disaster-data.R]] and keep a copy of the
+
+** Adjusting the XML for our model
+
+1. We now need to estimate some parameter values to add to the XML. to do this,
+   download and run the R script [[https://github.com/aezarebski/timtam2/wiki/tutorial-6/print-disaster-data.R][print-disaster-data.R]] and keep a copy of the
    data that gets printed out on the Console or Terminal. There should be two
    sets of values, these are the representation of the time series data that
    TimTam expects. We do this because the times in the simulation are relative
    to date of the last sequence we have; we therefore need to shift the times in
    the XML so they agree with the ones we just computed.
-4. Now it's time to tweak the XML by opening it in a text editor and making the
+2. Now it's time to tweak the XML by opening it in a text editor and making the
    following edits:
    - Remove operators relating to the clock rate, as we are working with a known
      (from the simulation parameters) evolutionary rate. There should be two of
@@ -90,10 +93,21 @@ expected for an RNA virus. The origin time for our simulated epidemic took place
      distribution node. You should recognise it by the =id=
      =TimTam.t:sample-sequences=. This will format the time series of the
      sampling times and sizes so that they are included properly.
-   - The final XML should look like [[https://github.com/aezarebski/timtam2/wiki/tutorial-1/timtam.xml][timtam.xml]].
-5. Run MCMC by executing the XML file on BEAST (you may want to grab a coffee
+   - Remove the ="mu"= parameter from =TimTam.d:sample-sequences= and replace it
+     with ="sigma"= which should be set to \(0.054\) as described above.
+   - Replace the =birthRate.t= and its associated operators and loggers with
+     =r0.t= (although this will not be the final \(R_0\) due to the way we are
+     handling scheduled samples).
+   - Replace the =samplingRate.t= and its associated operators and loggers with
+     =propPsi.t= (note that this is only the proportion among unscheduled
+     samples).
+   - The final XML should look like [[https://github.com/aezarebski/timtam2/wiki/tutorial-6/timtam.xml][timtam.xml]].
+
+** Running the analysis and post-processing
+
+1. Run MCMC by executing the XML file on BEAST (you may want to grab a coffee
    while this is running.)
-6. Plot the results using [[https://github.com/aezarebski/timtam2/wiki/tutorial-1/post-processing.R][post-processing.R]]. This will produce two figures
+2. Plot the results using [[https://github.com/aezarebski/timtam2/wiki/tutorial-6/post-processing.R][post-processing.R]]. This will produce two figures
    similar to the ones shown below, summarising some of the epidemiological
    estimates from your analysis.
 
@@ -108,7 +122,7 @@ The first figure shows the posterior distribution of the (basic) reproduction
 number as inferred during your BEAST run. The true value for the reproduction
 number (defined as a known value in the simulation) is shown as a vertical line.
 
-[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-1-marginals.png]]
+[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-6-marginals.png]]
 
 Note how in the plot, the 95% HPD includes the real value of the basic reproduction
 number. We would expect to recover the true value of an estimated parameter credible
@@ -117,11 +131,11 @@ interval when working with real-world data.
 The second figure shows the posterior distribution of the prevalence at the time
 of the last observation, i.e. the number of infectious people at the present time.
 Recall from the observation we made above that this number should be approximately
-2250 infectious cases at that time. How does the estimate from the figure below and
+2222 infectious cases at that time. How does the estimate from the figure below and
 the estimate from your own analysis compare to the true number of infectious cases
 at this last time point?
 
-[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-1-prevalence.png]]
+[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-6-prevalence.png]]
 
 The plots produced by the provided R script from your analysis should look very
 similar to the ones shown above but not identical. Remember that the MCMC
