@@ -13,19 +13,10 @@ this list, please open an issue describing your suggestion.
 1. Get TimTam onto [[https://github.com/CompEvol/CBAN][CBAN]]!
 2. Provide a better way to parameterise the start of the process, for example,
    use the TMRCA instead of the origin.
-   - BDSKY offers parameterisation in terms of either rates or R0, this would be
-     nicer.
-   - _THIS IS IMPLEMENTED ON THE =dev= BRANCH_.
-   - See [[https://github.com/aezarebski/timtam2/wiki/Parameters][here]] for additional discussion.
    - Related issues:
      + [[https://github.com/aezarebski/timtam2/issues/44][#44]]
      + [[https://github.com/aezarebski/timtam2/issues/43][#43]]
-3. Include the capability to estimate the prevalence at times prior to the
-   present
-   - _THIS IS IMPLEMENTED ON THE =dev= BRANCH_.
-   - Related issue:
-     + [[https://github.com/aezarebski/timtam2/issues/42][#42]]
-4. Finish the four tutorials outlining the key functionality
+3. Finish the four tutorials outlining the key functionality
    - Related issue:
      + [[https://github.com/aezarebski/timtam2/issues/38][#38]]
 
