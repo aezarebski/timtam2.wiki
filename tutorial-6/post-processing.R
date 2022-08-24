@@ -49,11 +49,6 @@ known_sigma <- true_death_rate + true_sampling_rate
 
 timtam_post <- timtam_log %>%
   read_beast2_log(burn = num_to_burn) %>%
-  mutate(
-    birth_rate = r0 * known_sigma,
-    omega_tilde = 2 * nuProb / (1.0 * (2 - nuProb)),
-    r0 = birth_rate / (known_sigma + omega_tilde)
-  ) %>%
   select(r0) %>%
   melt(id.vars = c())
 
@@ -88,9 +83,9 @@ ggsave(filename = params_png,
 prev_helper <- timtam_log %>%
   read_beast2_log(burn = num_to_burn) %>%
   mutate(
-    prev_nb_mean = TimTam.prevalence.mean,
-    prev_nb_size = ((TimTam.prevalence.mean ^ 2) /
-                    (TimTam.prevalence.variance - TimTam.prevalence.mean))
+    prev_nb_mean = TimTamTimeSeries.prevalence.mean,
+    prev_nb_size = ((TimTamTimeSeries.prevalence.mean ^ 2) /
+                    (TimTamTimeSeries.prevalence.variance - TimTamTimeSeries.prevalence.mean))
   )
 
 prev_df <- data.frame(

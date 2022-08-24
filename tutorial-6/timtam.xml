@@ -242,9 +242,9 @@ name="alignment">
             <taxonset idref="TaxonSet.sample-sequences"/>
         </tree>
         <parameter id="clockRate.c:sample-sequences" spec="parameter.RealParameter" name="stateNode">0.001</parameter>
-        <parameter id="propPsi.t:sample-sequences" spec="parameter.RealParameter" name="stateNode">0.10</parameter>
-        <parameter id="nuProb.t:sample-sequences" spec="parameter.RealParameter" name="stateNode">0.075</parameter>
-        <parameter id="r0.t:sample-sequences" spec="parameter.RealParameter" name="stateNode">2.0</parameter>
+        <parameter id="r0.t:sample-sequences" spec="parameter.RealParameter" lower="0.0" name="stateNode">1.85</parameter>
+        <parameter id="propPsi.t:sample-sequences" spec="parameter.RealParameter" lower="0.0" name="stateNode" upper="1.0">0.1</parameter>
+        <parameter id="propTS.t:sample-sequences" spec="parameter.RealParameter" lower="0.0" name="stateNode" upper="1.0">0.4</parameter>
     </state>
     <init id="RandomTree.t:sample-sequences" spec="beast.evolution.tree.RandomTree" estimate="false" initial="@Tree.t:sample-sequences" taxa="@sample-sequences">
         <populationModel id="ConstantPopulation0.t:sample-sequences" spec="ConstantPopulation">
@@ -253,29 +253,29 @@ name="alignment">
     </init>
     <distribution id="posterior" spec="util.CompoundDistribution">
         <distribution id="prior" spec="util.CompoundDistribution">
-            <distribution id="TimTam.t:sample-sequences" spec="timtam.TimTam" r0="@r0.t:sample-sequences" nu="@nuProb.t:sample-sequences" propPsi="@propPsi.t:sample-sequences" tree="@Tree.t:sample-sequences" parameterisation="r0" >
-                <parameter id="sigma.t:sample-sequences" spec="parameter.RealParameter" estimate="false" name="sigma">0.054</parameter>
+            <distribution id="TimTamTimeSeries.t:sample-sequences" spec="timtam.TimTam" parameterisation="timeSeriesR0" propPsi="@propPsi.t:sample-sequences" propTimeSeries="@propTS.t:sample-sequences" r0="@r0.t:sample-sequences" tree="@Tree.t:sample-sequences">
+                <parameter id="netRemovalRate.t:sample-sequences" spec="parameter.RealParameter" estimate="false" lower="0.0" name="sigma">0.1</parameter>
                 <parameter id="originTime.t:sample-sequences" spec="parameter.RealParameter" estimate="false" name="originTime">70.0</parameter>
                 <parameter id="disasterTimes.t:sample-sequences" spec="parameter.RealParameter" estimate="false" name="disasterTimes">68.960427 67.960427 66.960427 65.960427 64.960427 63.960427 62.960427 61.960427 60.960427 59.960427 58.960427 57.960427 56.960427 55.960427 54.960427 53.960427 52.960427 51.960427 50.960427 49.960427 48.960427 47.960427 46.960427 45.960427 44.960427 43.960427 42.960427 41.960427 40.960427 39.960427 38.960427 37.960427 36.960427 35.960427 34.960427 33.960427 32.960427 31.960427 30.960427 29.960427 28.960427 27.960427 26.960427 25.960427 24.960427 23.960427 22.960427 21.960427 20.960427 19.960427 18.960427 17.960427 16.960427 15.960427 14.960427 13.960427 12.960427 11.960427 10.960427 9.960427 8.960427 7.960427 6.960427 5.960427 4.960427 3.960427 2.960427 1.960427 0.960426999999996 -0.0395730000000043</parameter>
                 <disasterSizes id="disasterSizes.t:sample-sequences" spec="parameter.IntegerParameter" estimate="false">0 0 0 0 1 0 0 0 0 0 3 0 2 1 2 0 1 1 0 3 3 3 1 2 1 2 2 2 4 3 5 1 5 7 6 11 12 7 14 13 15 11 11 19 23 13 21 16 21 14 22 28 33 37 34 40 39 39 42 53 59 51 72 66 69 84 67 82 90 121</disasterSizes>
             </distribution>
-            <prior id="r0Prior.t:sample-sequences" name="distribution" x="@r0.t:sample-sequences">
-                <Normal id="NormalDistributionModel.0" name="distr">
-                    <parameter spec="parameter.RealParameter" estimate="false" name="mean">2.0</parameter>
-                    <parameter spec="parameter.RealParameter" estimate="false" name="sigma">1.0</parameter>
-                </Normal>
-            </prior>
-            <prior id="nuProbPrior.t:sample-sequences" name="distribution" x="@nuProb.t:sample-sequences">
+            <prior id="propPsiPrior.t:sample-sequences" name="distribution" x="@propPsi.t:sample-sequences">
                 <Beta id="Beta.0" name="distr">
                     <parameter id="RealParameter.5" spec="parameter.RealParameter" estimate="false" name="alpha">2.0</parameter>
-                    <parameter id="RealParameter.6" spec="parameter.RealParameter" estimate="false" name="beta">10.0</parameter>
+                    <parameter id="RealParameter.6" spec="parameter.RealParameter" estimate="false" name="beta">2.0</parameter>
                 </Beta>
             </prior>
-            <prior id="propPsiPrior.t:sample-sequences" name="distribution" x="@propPsi.t:sample-sequences">
-                <Beta id="Beta.1110" name="distr">
-                    <parameter id="RealParameter.500" spec="parameter.RealParameter" estimate="false" name="alpha">1.0</parameter>
-                    <parameter id="RealParameter.600" spec="parameter.RealParameter" estimate="false" name="beta">1.0</parameter>
+            <prior id="propTimeSeriesPrior.t:sample-sequences" name="distribution" x="@propTS.t:sample-sequences">
+                <Beta id="Beta.1" name="distr">
+                    <parameter id="RealParameter.7" spec="parameter.RealParameter" estimate="false" name="alpha">2.0</parameter>
+                    <parameter id="RealParameter.8" spec="parameter.RealParameter" estimate="false" name="beta">2.0</parameter>
                 </Beta>
+            </prior>
+            <prior id="r0Prior.t:sample-sequences" name="distribution" x="@r0.t:sample-sequences">
+                <Normal id="Normal.0" name="distr">
+                    <parameter id="RealParameter.1" spec="parameter.RealParameter" estimate="false" name="mean">2.0</parameter>
+                    <parameter id="RealParameter.2" spec="parameter.RealParameter" estimate="false" name="sigma">2.0</parameter>
+                </Normal>
             </prior>
         </distribution>
         <distribution id="likelihood" spec="util.CompoundDistribution" useThreads="true">
@@ -294,19 +294,15 @@ name="alignment">
     <operator id="r0Walk.t:sample-sequences" spec="RealRandomWalkOperator" parameter="@r0.t:sample-sequences" weight="1.0" windowSize="0.01"/>
     <operator id="propPsiScaler.t:sample-sequences" spec="ScaleOperator" parameter="@propPsi.t:sample-sequences" scaleFactor="0.9" weight="1.0"/>
     <operator id="propPsiWalk.t:sample-sequences" spec="RealRandomWalkOperator" parameter="@propPsi.t:sample-sequences" weight="1.0" windowSize="0.01"/>
-    <operator id="updownBS.t:sample-sequences" spec="UpDownOperator" scaleFactor="0.9" weight="2.0">
-        <up idref="r0.t:sample-sequences"/>
-        <down idref="propPsi.t:sample-sequences"/>
-    </operator>
-    <operator id="nuProbScaler.t:sample-sequences" spec="ScaleOperator" parameter="@nuProb.t:sample-sequences" scaleFactor="0.9" weight="1.0"/>
-    <operator id="nuProbWalk.t:sample-sequences" spec="RealRandomWalkOperator" parameter="@nuProb.t:sample-sequences" weight="1.0" windowSize="0.01"/>
-    <operator id="TimTamTreeScaler.t:sample-sequences" spec="ScaleOperator" scaleFactor="0.5" tree="@Tree.t:sample-sequences" weight="3.0"/>
-    <operator id="TimTamTreeRootScaler.t:sample-sequences" spec="ScaleOperator" rootOnly="true" scaleFactor="0.5" tree="@Tree.t:sample-sequences" weight="3.0"/>
-    <operator id="TimTamUniformOperator.t:sample-sequences" spec="Uniform" tree="@Tree.t:sample-sequences" weight="30.0"/>
-    <operator id="TimTamSubtreeSlide.t:sample-sequences" spec="SubtreeSlide" tree="@Tree.t:sample-sequences" weight="15.0"/>
-    <operator id="TimTamNarrow.t:sample-sequences" spec="Exchange" tree="@Tree.t:sample-sequences" weight="15.0"/>
-    <operator id="TimTamWide.t:sample-sequences" spec="Exchange" isNarrow="false" tree="@Tree.t:sample-sequences" weight="3.0"/>
-    <operator id="TimTamWilsonBalding.t:sample-sequences" spec="WilsonBalding" tree="@Tree.t:sample-sequences" weight="3.0"/>
+    <operator id="propTimeSeriesScaler.t:sample-sequences" spec="ScaleOperator" parameter="@propTS.t:sample-sequences" scaleFactor="0.9" weight="1.0"/>
+    <operator id="propTimeSeriesWalk.t:sample-sequences" spec="RealRandomWalkOperator" parameter="@propTS.t:sample-sequences" weight="1.0" windowSize="0.01"/>
+    <operator id="TimTamTimeSeriesTreeScaler.t:sample-sequences" spec="ScaleOperator" scaleFactor="0.5" tree="@Tree.t:sample-sequences" weight="3.0"/>
+    <operator id="TimTamTimeSeriesTreeRootScaler.t:sample-sequences" spec="ScaleOperator" rootOnly="true" scaleFactor="0.5" tree="@Tree.t:sample-sequences" weight="3.0"/>
+    <operator id="TimTamTimeSeriesUniformOperator.t:sample-sequences" spec="Uniform" tree="@Tree.t:sample-sequences" weight="30.0"/>
+    <operator id="TimTamTimeSeriesSubtreeSlide.t:sample-sequences" spec="SubtreeSlide" tree="@Tree.t:sample-sequences" weight="15.0"/>
+    <operator id="TimTamTimeSeriesNarrow.t:sample-sequences" spec="Exchange" tree="@Tree.t:sample-sequences" weight="15.0"/>
+    <operator id="TimTamTimeSeriesWide.t:sample-sequences" spec="Exchange" isNarrow="false" tree="@Tree.t:sample-sequences" weight="3.0"/>
+    <operator id="TimTamTimeSeriesWilsonBalding.t:sample-sequences" spec="WilsonBalding" tree="@Tree.t:sample-sequences" weight="3.0"/>
     <logger id="tracelog" spec="Logger" fileName="sample-sequences.log" logEvery="1000" model="@posterior" sanitiseHeaders="true" sort="smart">
         <log idref="posterior"/>
         <log idref="likelihood"/>
@@ -314,10 +310,10 @@ name="alignment">
         <log idref="treeLikelihood.sample-sequences"/>
         <log id="TreeHeight.t:sample-sequences" spec="beast.evolution.tree.TreeHeightLogger" tree="@Tree.t:sample-sequences"/>
         <log idref="clockRate.c:sample-sequences"/>
-        <log id="TimTamLogger.t:sample-sequences" spec="timtam.TimTamLogger" timtam="@TimTam.t:sample-sequences"/>
-        <log idref="propPsi.t:sample-sequences"/>
-        <log idref="nuProb.t:sample-sequences"/>
+        <log id="TimTamLogger.t:sample-sequences" spec="timtam.TimTamLogger" timtam="@TimTamTimeSeries.t:sample-sequences"/>
         <log idref="r0.t:sample-sequences"/>
+        <log idref="propPsi.t:sample-sequences"/>
+        <log idref="propTS.t:sample-sequences"/>
     </logger>
     <logger id="screenlog" spec="Logger" logEvery="1000">
         <log idref="posterior"/>
