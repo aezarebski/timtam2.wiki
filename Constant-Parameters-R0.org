@@ -15,8 +15,8 @@ epidemiological parameters from outbreaks.
 * Data and model
 
 In this tutorial, we will work with data obtained from a simulated epidemic. The
-data consists of a sequence alignment, [[https://github.com/aezarebski/timtam2/wiki/tutorial-1/sample-sequences.fasta][sample-sequences.fasta]] and a time series
-of daily case counts, [[https://github.com/aezarebski/timtam2/wiki/tutorial-1/aggregated-occurrences.csv][aggregated-occurrences.csv]]. These data were simulated from
+data consists of a sequence alignment, [[https://github.com/aezarebski/timtam2/wiki/tutorial-6/sample-sequences.fasta][sample-sequences.fasta]] and a time series
+of daily case counts, [[https://github.com/aezarebski/timtam2/wiki/tutorial-6/aggregated-occurrences.csv][aggregated-occurrences.csv]]. These data were simulated from
 a birth-death process in which individuals infect (therefore 'give birth to')
 new individuals and cease to be infectious (therefore 'die') after a given time.
 From the epidemic process, individuals that cease to be infectious as they
