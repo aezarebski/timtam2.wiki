@@ -57,6 +57,36 @@ If the daily sampling probability is small, then this is similar to
 \(p/\delta\), which is the approximation used in the tutorials where it seems to
 work reasonably.
 
+* Parameterisations
+
+For a birth-death-sampling process in which there is only unscheduled data, the
+canonical parameterisation is in terms of the birth rate, \(\lambda\), the death
+rate, \(\mu\), the sampling rate, \(\psi\), and the occurrence rate, \(\omega\).
+However, an alternative parameterisation that is particularly useful in
+epidemiology is the parameterisation in terms of R-nought. In the R-nought
+parameterisation we use \(R_0\), the net removal rate, \(\sigma = \mu + \psi +
+\omega\), and the proportions of infections that are sequenced or observed (but
+not sequenced), \(p_{\psi} = \psi / \sigma\) and \(p_{\omega} = \omega /
+\sigma\) respectively.
+
+Converting from the R-nought parameterisation to the canonical one is simple:
+
+- \(\lambda = R_0 \sigma\),
+- \(\mu = \sigma (1 - p_{\psi} - p_{\omega})\),
+- \(\psi = \sigma p_{\psi}\),
+- and \(\omega = \sigma p_{\omega}\).
+
+Internally, TimTam needs to map the R-nought parameters to the canonical
+parameters. The equations above provide the mapping for the parameter /values/,
+but working out parameter /change times/ is not as easy:
+
+- when \(R_0\) changes, we get a change in \(\lambda\),
+- when \(\sigma\) changes, all the canonical parameters change,
+- when \(p_{\psi}\) changes, \(\mu\) and \(\psi\) change,
+- and when \(p_{\omega}\) changes, \(\mu\) and \(\omega\) change.
+
+* Footnotes
+
 [fn:1] Scheduled data is when every infected individual is sampled with some
 probability. See the [[https://github.com/aezarebski/timtam2/wiki/Glossary][glossary]] for further details.
 
