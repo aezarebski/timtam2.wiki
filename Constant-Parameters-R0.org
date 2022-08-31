@@ -49,11 +49,11 @@ the time series that we will use.
 Note that at the end of the simulated epidemic there are 2222 infectious
 individuals. The parameters used to simulate this epidemic are set to represent
 a pathogen with a basic reproduction number of \(1.85\). To simplify this
-tutorial we will assume a known sigma of (\(0.046 + 0.008\)), and that the
-pathogen evolves with a molecular clock rate of (\(10^{-3}\))
-substitutions/site/day. Both values fall within the ballpark of what might be
-expected for an RNA virus. The origin time for our simulated epidemic took place
-(\(70\)) days before the end of the simulation.
+tutorial we will assume a known net removal rate, denoted by [[https://github.com/aezarebski/timtam2/wiki/Glossary#sigma][sigma]], of
+(\(0.046 + 0.008\)), and that the pathogen evolves with a molecular clock rate
+of (\(10^{-3}\)) substitutions/site/day. Both values fall within the ballpark of
+what might be expected for an RNA virus. The origin time for our simulated
+epidemic took place (\(70\)) days before the end of the simulation.
 
 * Analysis
 
@@ -73,14 +73,19 @@ expected for an RNA virus. The origin time for our simulated epidemic took place
 
 ** Adjusting the XML for our model
 
-1. We now need to estimate some parameter values to add to the XML. to do this,
+1. We now need to estimate some parameter values to add to the XML. To do this,
    download and run the R script [[https://github.com/aezarebski/timtam2/wiki/tutorial-6/print-disaster-data.R][print-disaster-data.R]] and keep a copy of the
    data that gets printed out on the Console or Terminal. There should be two
    sets of values, these are the representation of the time series data that
    TimTam expects. We do this because the times in the simulation are relative
    to date of the last sequence we have; we therefore need to shift the times in
    the XML so they agree with the ones we just computed.
-2. Now it's time to tweak the XML by opening it in a text editor and making the
+
+#+begin_src sh
+  Rscript print-disaster-data.R
+#+end_src
+
+1. Now it's time to tweak the XML by opening it in a text editor and making the
    following edits:
    - Remove operators relating to the clock rate, as we are working with a known
      (from the simulation parameters) evolutionary rate. There should be two of
@@ -88,12 +93,19 @@ expected for an RNA virus. The origin time for our simulated epidemic took place
      ~<operator id="clock.rate"~
    - Remove all references to =historySizes= and =historyChecks=, these are used
      to estimate historical prevalence and are not needed for this example.
+     There are several things that will need to be removed:
+     + the =stateNode=,
+     + the prior distribution on the history sizes,
+     + the =operator= on the history sizes,
+     + the =log= for the history sizes,
+     + the =historySizes= attribute of the TimTam =distribution=,
+     + and the =historyTimes= parameter of the TimTam =distribution=.
    - Copy and paste the two number series from the R script output as the values
      of =disasterTimes= and =disasterSizes= respectively, in the TimTam
      distribution node. You should recognise it by the =id= value of
      =TimTam.t:sample-sequences=. This will format the time series of the
      sampling times and sizes so that they are included properly. Note that
-     BEAUti may have added ~dimenion='3'~ to these nodes, in which case delete
+     BEAUti may have added ~dimension='3'~ to these nodes, in which case delete
      these attributes.
    - Double check that =sigma= is set to the known value of \(0.1\) in
      =TimTam.d:sample-sequences=.
@@ -104,7 +116,9 @@ expected for an RNA virus. The origin time for our simulated epidemic took place
 
 1. Run MCMC by executing the XML file on BEAST (you may want to grab a coffee
    while this is running.)
-2. Plot the results using [[https://github.com/aezarebski/timtam2/wiki/tutorial-6/post-processing.R][post-processing.R]]. This will produce two figures
+2. Download the simulation data (which is needed for subsequent visualisations)
+   in [[https://github.com/aezarebski/timtam2/wiki/tutorial-6/tutorial-6-simulation-output.json][tutorial-6-simulation-output.json]].
+3. Plot the results using [[https://github.com/aezarebski/timtam2/wiki/tutorial-6/post-processing.R][post-processing.R]]. This will produce two figures
    similar to the ones shown below, summarising some of the epidemiological
    estimates from your analysis.
 
