@@ -43,7 +43,6 @@ gg_traj <- ggplot() +
     data = plot_traj_df,
     mapping = aes(x = time, y = value, colour = variable)
   ) +
-  scale_y_log10() +
   labs(
     x = "Day",
     y = "Number of people",
