@@ -40,7 +40,7 @@ subtitle that there are 2222 infectious individuals at the present. The number
 of infectious individuals is growing exponentially, as indicated by the linear
 growth on a logarithmic /y/-scale.
 
-[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-1-simulated-trajectories.png]]
+[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-1-simulation-trajectory.png]]
 
 The following figure shows the daily number of confirmed cases: infectious that
 have been observed but for which a sequence was not collected. These data form
