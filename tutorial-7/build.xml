@@ -1,0 +1,64 @@
+<project name="timtam-tutorial-7"
+         basedir=".">
+
+    <path id="classpath">
+        <fileset dir="lib"
+                 includes="**/*.jar" />
+    </path>
+
+    <target name="simulateEpidemic">
+        <echo>Running the MASTER simulation...</echo>
+        <java fork="true"
+              classname="beast.app.beastapp.BeastMain">
+            <classpath>
+                <path refid="classpath" />
+            </classpath>
+            <arg path="epidemic-simulation.xml" />
+        </java>
+        <echo>Finished the MASTER simulation</echo>
+    </target>
+
+    <target name="preProcess">
+        <echo>Pre-processing simulation data...</echo>
+        <exec executable="Rscript">
+            <arg path="pre-processing.R" />
+        </exec>
+        <echo>Finished pre-processing</echo>
+    </target>
+
+    <target name="beauti">
+        <java fork="true" classname="beast.app.beauti.Beauti">
+            <classpath>
+                <path refid="classpath" />
+            </classpath>
+        </java>
+    </target>
+
+    <target name="mcmc">
+        <echo>Running the MCMC sampler...</echo>
+        <java fork="true"
+              classname="beast.app.beastapp.BeastMain">
+            <classpath>
+                <path refid="classpath" />
+            </classpath>
+            <arg line="-seed 1"/>
+            <arg path="timtam.xml" />
+        </java>
+    </target>
+
+    <target name="tracer">
+	    <java fork="true" jar="lib/tracer.jar">
+	    </java>
+    </target>
+
+    <target name="clean">
+        <delete file="aggregated-occurrences.csv" />
+        <delete file="sample-sequences.fasta" />
+        <delete file="tutorial-7-simulation-output.nexus" />
+        <delete file="tutorial-7-simulation-output.json" />
+        <delete file="tutorial-7-simulation-trajectory.png" />
+        <delete file="tutorial-7-marginals.png" />
+        <delete file="tutorial-7-occurrence-time-series.png" />
+        <delete file="tutorial-7-prevalence.png" />
+    </target>
+</project>

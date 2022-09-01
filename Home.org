@@ -9,6 +9,8 @@ There are instructions for the installation of TimTam [[https://github.com/aezar
 - [[https://github.com/aezarebski/timtam2/wiki/Constant-Parameters-Canonical][Constant Parameters]] considers a constant parameter birth-death-sampling model.
 - [[https://github.com/aezarebski/timtam2/wiki/Constant-Parameters-R0][Constant Parameters and R0]] is similar to the tutorial above, but considers an
   alternative parameterisation.
+- [[https://github.com/aezarebski/timtam2/wiki/Constant-Parameters-History][Constant Parameters and historical prevalence]] extends the R0 example above to
+  include estimation of historical prevalence.
 
 *** Less polished tutorials
 
