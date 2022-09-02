@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beast version="2.0" namespace="master:master.model:master.steppers:master.conditions:master.postprocessors:master.outputs">
+    <run spec="InheritanceTrajectory" samplePopulationSizes="true" simulationTime="40.0" seed="2">
+        <model spec="Model" id="model">
+            <population spec="Population" id="S" populationName="S" />
+            <population spec="Population" id="I" populationName="I" />
+            <populationType spec="PopulationType" typeName="R" dim="3" id="R" />
+            <reaction spec="Reaction" reactionName="Infection" rate="0.0001">
+                S + I -&gt; 2I
+            </reaction>
+            <reaction spec="Reaction" reactionName="Recovery" rate="0.1">
+                I -&gt; R[0]
+            </reaction>
+            <reaction spec="Reaction" reactionName="Sampling" rate="0.02">
+                I -&gt; R[1]
+            </reaction>
+            <reaction spec="Reaction" reactionName="Occurrence" rate="0.08">
+                I -&gt; R[2]
+            </reaction>
+        </model>
+        <initialState spec="InitState">
+            <populationSize spec="PopulationSize" population="@S" size="3999" />
+            <lineageSeed spec="Individual" population="@I" />
+        </initialState>
+        <lineageEndCondition spec="LineageEndCondition" nLineages="0" />
+        <output spec="NexusOutput" fileName="tutorial-8-simulation-output.nexus" />
+        <output spec="JsonOutput" fileName="tutorial-8-simulation-output.json" />
+    </run>
+</beast>
