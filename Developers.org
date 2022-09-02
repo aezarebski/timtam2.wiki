@@ -15,9 +15,6 @@ this list, please open an issue describing your suggestion.
    use the TMRCA instead of the origin.
    - Related issues:
      + [[https://github.com/aezarebski/timtam2/issues/44][#44]]
-3. Finish the four tutorials outlining the key functionality
-   - Related issue:
-     + [[https://github.com/aezarebski/timtam2/issues/38][#38]]
 
 * Class diagram
 
