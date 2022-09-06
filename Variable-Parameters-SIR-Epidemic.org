@@ -35,7 +35,7 @@ The following figure shows the number of infectious individuals ("infectious")
 through time along with the cumulative number of people who were previously
 infectious, for example, who have recovered or been sampled. The number of
 infectious individuals is growing exponentially initially, but then slows down
-as the number of susceptiple individuals diminishes.
+as the number of susceptible individuals diminishes.
 
 [[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-8-simulation-trajectory.png]]
 
@@ -49,9 +49,10 @@ In the SIR model the force of infection decreases as the number of susceptible
 individuals declines. To account for this in our analysis of these data we will
 use a time varying birth rate. I.e. we will allow the birth rate the change
 through time to match the dynamics of the epidemic. We will allow it to change
-one point in time at 10 days prior to the present. To simplify this tutorial we
-will assume that net removal rate, denoted by [[https://github.com/aezarebski/timtam2/wiki/Glossary#sigma][sigma]], of \(0.2\) is known along
-with the clock rate (of \(10^{-3}\)) and the origin time (\(40\)).
+at two points in time at 14 and 7 days prior to the present. To simplify this
+tutorial we will assume that net removal rate, denoted by [[https://github.com/aezarebski/timtam2/wiki/Glossary#sigma][sigma]], of \(0.2\) is
+known along with the clock rate (of \(10^{-3}\)) and the origin time (\(40\)).
+There are \(240\) sequences that were sampled.
 
 * Analysis
 
@@ -111,15 +112,14 @@ with the clock rate (of \(10^{-3}\)) and the origin time (\(40\)).
      =TimTam.d:sample-sequences=.
    - Double check that the value of =originTime= is set to \(40\).
    - Since we want the R0 to change we need to set the =birthRate=
-     parameter to have a ~dimension="2"~.
-   - To specify /when/ the birth rate changes, set the change point for the
-     birth rate by adding the XML snippet below to the
-     =TimTam.t:sample-sequences= node and add ~conditionOnObservation="false"~
-     to this node as well.
+     parameter to have a ~dimension="3"~.
+   - To specify /when/ the birth rate changes, set the change point for R0 by
+     adding the XML snippet below to the =TimTam.t:sample-sequences= node and
+     add ~conditionOnObservation="false"~ to this node as well.
    - Save the resulting XML which should look like [[https://github.com/aezarebski/timtam2/wiki/tutorial-7/timtam.xml][timtam.xml]].
 
 #+begin_src xml
-  <parameter spec="parameter.RealParameter" estimate="false" name="lambdaChangeTimes">18.0 13.5 9.0 4.5</parameter>
+  <parameter spec="parameter.RealParameter" estimate="false" name="r0ChangeTimes">14.0 7.0</parameter>
 #+end_src
 
 ** Running the analysis and post-processing
@@ -143,7 +143,7 @@ The first figure below shows the posterior distribution of the effective
 reproduction number through time along with its \(95\%\) credible interval and
 the value of this parameter in the full simulation. Our estimate of the
 effective reproduction number changes through time because we allowed it to
-change at 10 days before the present in the XML.
+change at 14 and 7 days before the present in the XML.
 
 [[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-8-marginals.png]]
 

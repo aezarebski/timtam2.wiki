@@ -32,20 +32,14 @@ true_inf_rate <- 0.0001
 true_death_rate <- 0.1
 true_occ_rate <- 0.08
 true_sampling_rate <- 0.02
-## true_final_prev <-
-##   simulation_data_json %>%
-##   read_json() %>%
-##   pluck("I") %>%
-##   unlist() %>%
-##   tail(1)
 net_removal_rate <- true_death_rate + true_occ_rate + true_sampling_rate
-lambda_change_times <- c(10.0)
-num_lambda_changes <- length(lambda_change_times)
+r0_change_times <- c(14.0, 7.0)
+num_r0_changes <- length(r0_change_times)
 sim_duration <- 40.0
 
 timtam_post <- timtam_log %>%
   read_beast2_log(burn = num_to_burn) %>%
-  mutate(r0_1 = r0.1, r0_2 = r0.2)
+  mutate(r0_1 = r0.1, r0_2 = r0.2, r0_3 = r0.3)
 
 #'==============================================================================
 #' START R_EFF SUMMARY
@@ -95,13 +89,8 @@ step_function_cri <- function(ts, vss) {
   return(result)
 }
 
-sf_times <- sim_duration - c(sim_duration, lambda_change_times, 0.0)
-eval(parse(text = paste0(c("sf_samples <- list(", paste0(sprintf("timtam_post$r0_%d", 1:(num_lambda_changes + 1)), collapse = ","), ")"), collapse = "")))
-## sf_samples <- list(
-##   timtam_post$r0_1,
-##   timtam_post$r0_2,
-##   timtam_post$r0_3
-## )
+sf_times <- sim_duration - c(sim_duration, r0_change_times, 0.0)
+eval(parse(text = paste0(c("sf_samples <- list(", paste0(sprintf("timtam_post$r0_%d", 1:(num_r0_changes + 1)), collapse = ","), ")"), collapse = "")))
 estimate_cri <- step_function_cri(sf_times, sf_samples)
 
 #' END STEP FUNCTION SUMMARY
@@ -144,6 +133,9 @@ prev_helper <- timtam_log %>%
   read_beast2_log(burn = num_to_burn) %>%
   select(starts_with("history"))
 
+## TODO This makes a hard-coded assumption about the number of times the
+## prevalence is estimated. It would be better to have some way to do this in
+## response to the data that was read in.
 size_summary_1 <- prev_helper$historySizes.1 %>%
   quantile(probs = c(0.025, 0.5, 0.975)) %>%
   as.numeric()

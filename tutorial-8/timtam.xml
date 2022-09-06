@@ -272,7 +272,7 @@ name="alignment">
         </tree>
         <parameter id="clockRate.c:sample-sequences" spec="parameter.RealParameter" name="stateNode">0.001</parameter>
         <stateNode id="historySizes.t:sample-sequences" spec="parameter.IntegerParameter">500 400</stateNode>
-        <parameter id="r0.t:sample-sequences" spec="parameter.RealParameter" lower="0.0" name="stateNode">1.85 1.85</parameter>
+        <parameter id="r0.t:sample-sequences" spec="parameter.RealParameter" lower="0.0" name="stateNode">1.85 1.85 1.85</parameter>
         <parameter id="propPsi.t:sample-sequences" spec="parameter.RealParameter" lower="0.0" name="stateNode" upper="1.0">0.1</parameter>
         <parameter id="propTS.t:sample-sequences" spec="parameter.RealParameter" lower="0.0" name="stateNode" upper="1.0">0.4</parameter>
     </state>
@@ -286,10 +286,10 @@ name="alignment">
             <distribution id="TimTamTimeSeries.t:sample-sequences" spec="timtam.TimTam" historySizes="@historySizes.t:sample-sequences" parameterisation="timeSeriesR0" propPsi="@propPsi.t:sample-sequences" propTimeSeries="@propTS.t:sample-sequences" r0="@r0.t:sample-sequences" tree="@Tree.t:sample-sequences" conditionOnObservation="false">
                 <parameter id="netRemovalRate.t:sample-sequences" spec="parameter.RealParameter" estimate="false" lower="0.0" name="sigma">0.2</parameter>
                 <parameter id="originTime.t:sample-sequences" spec="parameter.RealParameter" estimate="false" name="originTime">40.0</parameter>
-                <parameter id="disasterTimes.t:sample-sequences" spec="parameter.RealParameter" dimension="3" estimate="false" name="disasterTimes">38.969827 37.969827 36.969827 35.969827 34.969827 33.969827 32.969827 31.969827 30.969827 29.969827 28.969827 27.969827 26.969827 25.969827 24.969827 23.969827 22.969827 21.969827 20.969827 19.969827 18.969827 17.969827 16.969827 15.969827 14.969827 13.969827 12.969827 11.969827 10.969827 9.969827 8.969827 7.969827 6.969827 5.969827 4.969827 3.969827 2.969827 1.969827 0.969827000000002 -0.0301729999999978</parameter>
-                <disasterSizes id="disasterSizes.t:sample-sequences" spec="parameter.IntegerParameter" dimension="3" estimate="false">0 0 1 0 0 5 2 2 2 6 2 3 6 7 8 11 21 17 26 18 37 27 30 30 37 49 49 44 53 42 44 56 40 52 35 58 57 37 27 43</disasterSizes>
+                <parameter id="disasterTimes.t:sample-sequences" spec="parameter.RealParameter" estimate="false" name="disasterTimes">38.969827 37.969827 36.969827 35.969827 34.969827 33.969827 32.969827 31.969827 30.969827 29.969827 28.969827 27.969827 26.969827 25.969827 24.969827 23.969827 22.969827 21.969827 20.969827 19.969827 18.969827 17.969827 16.969827 15.969827 14.969827 13.969827 12.969827 11.969827 10.969827 9.969827 8.969827 7.969827 6.969827 5.969827 4.969827 3.969827 2.969827 1.969827 0.969827000000002 -0.0301729999999978</parameter>
+                <disasterSizes id="disasterSizes.t:sample-sequences" spec="parameter.IntegerParameter" estimate="false">0 0 1 0 0 5 2 2 2 6 2 3 6 7 8 11 21 17 26 18 37 27 30 30 37 49 49 44 53 42 44 56 40 52 35 58 57 37 27 43</disasterSizes>
                 <parameter id="historyTimes.t:sample-sequences" spec="parameter.RealParameter" estimate="false" name="historyTimes">10.0 0.0</parameter>
-                <parameter spec="parameter.RealParameter" estimate="false" name="r0ChangeTimes">10.0</parameter>
+                <parameter spec="parameter.RealParameter" estimate="false" name="r0ChangeTimes">14.0 7.0</parameter>
             </distribution>
             <prior id="historySizesPrior.t:sample-sequences" name="distribution" x="@historySizes.t:sample-sequences">
                 <Uniform id="Uniform.3" name="distr" upper="4000.0"/>
