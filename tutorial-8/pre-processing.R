@@ -8,6 +8,9 @@ library(reshape2)
 library(stringr)
 library(xml2)
 library(magrittr)
+suppressPackageStartupMessages(library(ggtree))
+suppressPackageStartupMessages(library(tibble))
+suppressPackageStartupMessages(library(treeio))
 set.seed(1)
 
 ## Define some hex codes to use as a colour scheme. These are from
@@ -17,12 +20,14 @@ my_colours <- list(
   estimate = list(dark = "#4575b4", light = "#e0f3f8")
 )
 
+sim_duration <- 40.0
 sim_json <- "tutorial-8-simulation-output.json"
 sim_nexus <- "tutorial-8-simulation-output.nexus"
 agg_occ_csv <- "aggregated-occurrences.csv"
 samples_fasta <- "sample-sequences.fasta"
 trajectory_png <- "tutorial-8-simulation-trajectory.png"
 occurrences_png <- "tutorial-8-occurrence-time-series.png"
+tree_png <- "tutorial-8-reconstructed-tree.png"
 seq_length <- 1000
 seq_rate <- 1e-3
 
@@ -86,6 +91,44 @@ seqs <- simSeq(
   rate = seq_rate,
   rootseq = seq_rootseq)
 write.phyDat(seqs, samples_fasta, format = "fasta")
+
+phylo_tbl <- as_tibble(recon_tree)
+tmrca_offset <-
+  position_nudge(x = sim_duration - max(node.depth.edgelength(recon_tree)))
+point_size <- 0.9
+
+gg_tree <- ggplot(as.treedata(phylo_tbl), mapping = aes(x, y)) +
+  geom_tree(position = tmrca_offset, size = 0.2) +
+  geom_tippoint(
+    size = point_size,
+    shape = 16,
+    position = tmrca_offset
+  ) +
+  ## geom_nodepoint(
+  ##   size = point_size,
+  ##   shape = 1,
+  ##   position = tmrca_offset
+  ## ) +
+  theme_classic() +
+  theme(
+    axis.line.y = element_blank(),
+    axis.title.y = element_blank(),
+    axis.ticks.y = element_blank(),
+    axis.text.y = element_blank()
+  ) +
+  labs(
+    x = "Days since outbreak began",
+    title = "Reconstructed tree",
+    subtitle = sprintf(
+      "Exactly reconstructed tree from %d sequences",
+      length(recon_tree$tip.label)
+    )
+  )
+
+ggsave(filename = tree_png,
+       plot = gg_tree,
+       height = 10.5, width = 14.8,
+       units = "cm")
 
 ## _____________________________________________________________________________
 
