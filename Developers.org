@@ -6,25 +6,33 @@ instructions]] are probably more helpful.
 
 * Roadmap
 
-This page describes (a roughly ordered list of) features that will (hopefully)
-appear in future versions of the TimTam package. If you would like to add to
-this list, please open an issue describing your suggestion.
+This page describes (a roughly ordered list of) big picture goals. More detailed
+material may be found in the [[https://github.com/aezarebski/timtam2/issues][issue tracker]].
 
 1. Get TimTam onto [[https://github.com/CompEvol/CBAN][CBAN]]!
-2. Provide a better way to parameterise the start of the process, for example,
-   use the TMRCA instead of the origin.
-   - Related issues:
-     + [[https://github.com/aezarebski/timtam2/issues/44][#44]]
+2. [[https://github.com/aezarebski/timtam2/issues/36][Upgrade to BEAST2.7]]
+3. Extend TimTam to model multiple roots
 
 * Class diagram
 
-** =dev= branch
-
 [[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/class-diagram.png]]
 
-* Wiki
+* Releases
 
-Only the =master= branch of the wiki is available via github, but there is a
-=dev= branch which contains the documentation as it pertains to the version of
-TimTam on the =dev= branch. This allows us to keep the documentation in sync
-with the versions of the package.
+** Package
+
+Please try to follow the steps listed below:
+
+1. Implement the new feature on =dev=.
+2. Create a =candidate= branch off of =main=.
+3. Merge =dev= into =candidate= and check that the result is satisfactory:
+   - All tests are passing and any new features have a test.
+   - The version number uses [[https://semver.org/][semantic versioning]].
+   - If there have been big changes, check the tutorials work
+4. Merge =candidate= into =main= and delete =candidate=.
+5. Create and add a new release to GitHub.
+6. Update the [[https://aezarebski.github.io/timtam/package.xml][package XML file]]
+
+** Documentation
+
+Always remember to spell check!
