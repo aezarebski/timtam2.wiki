@@ -39,7 +39,7 @@ sim_duration <- 40.0
 
 timtam_post <- timtam_log %>%
   read_beast2_log(burn = num_to_burn) %>%
-  mutate(r0_1 = r0.1, r0_2 = r0.2, r0_3 = r0.3)
+  mutate(r0_1 = TTR0.1, r0_2 = TTR0.2, r0_3 = TTR0.3)
 
 #'==============================================================================
 #' START R_EFF SUMMARY
@@ -131,15 +131,15 @@ ggsave(filename = params_png,
 
 prev_helper <- timtam_log %>%
   read_beast2_log(burn = num_to_burn) %>%
-  select(starts_with("history"))
+  select(starts_with("TTHistory"))
 
 ## TODO This makes a hard-coded assumption about the number of times the
 ## prevalence is estimated. It would be better to have some way to do this in
 ## response to the data that was read in.
-size_summary_1 <- prev_helper$historySizes.1 %>%
+size_summary_1 <- prev_helper$TTHistorySizes.1 %>%
   quantile(probs = c(0.025, 0.5, 0.975)) %>%
   as.numeric()
-size_summary_2 <- prev_helper$historySizes.2 %>%
+size_summary_2 <- prev_helper$TTHistorySizes.2 %>%
   quantile(probs = c(0.025, 0.5, 0.975)) %>%
   as.numeric()
 time_df <- data.frame(point = c("size1", "size2"), time = sim_duration - c(10.0, 0.0))
