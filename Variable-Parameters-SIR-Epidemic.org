@@ -95,7 +95,7 @@ There are \(240\) sequences that were sampled.
      be removed:
      + the =stateNode= for =historySizes=, should have its value set to
        something similar to =600 400= as a starting point,
-     + the prior distribution on the history sizes can be left as it is,
+     + the prior distribution on the history sizes can have its upper bound set to =4000.0=,
      + the =operator= on the history sizes can be left as it is,
      + the =log= for the history sizes can be left as it is,
      + and the =historyTimes= parameter of the TimTam =distribution= needs to be
@@ -108,7 +108,7 @@ There are \(240\) sequences that were sampled.
      sampling times and sizes so that they are included properly. Note that
      BEAUti may have added ~dimension='3'~ to these nodes, in which case delete
      these attributes.
-   - Double check that =sigma= is set to the known value of \(0.1\) in
+   - Double check that =sigma= is set to the known value of \(0.2\) in
      =TimTam.d:sample-sequences=.
    - Double check that the value of =originTime= is set to \(40\).
    - Since we want the R0 to change we need to set the =birthRate=
