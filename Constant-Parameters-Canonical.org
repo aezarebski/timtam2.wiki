@@ -4,7 +4,7 @@ Created by Alexander Zarebski
 
 Edited by [[https://github.com/BernardoGG][Bernardo Gutierrez]] on 12/08/2022
 
-Last edited using version =v0.3.0=.
+Last edited using =BEAST v2.6.7= and =timtam v0.3.1=.
 
 This tutorial demonstrates how to use TimTam to estimate the reproduction number
 and prevalence of infection using a sequence alignment and a time series of
@@ -82,7 +82,8 @@ expected for an RNA virus. The origin time for our simulated epidemic took place
    - Remove operators relating to the clock rate, as we are working with a known
      (from the simulation parameters) evolutionary rate. There should be two of
      these clock operators, you can identify them because they begin with
-     ~<operator id="clock.rate"~
+     ~<operator id="clock.rate"~.
+   - Ensure the =originTime= is set to \(70.0\).
    - Remove all references to =historySizes= and =historyChecks=, these are used
      to estimate historical prevalence and are not needed for this example.
    - Copy and paste the two number series from the R script output as the values
