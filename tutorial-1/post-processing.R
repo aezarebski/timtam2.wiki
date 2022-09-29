@@ -119,7 +119,7 @@ prev_est_bounds <- quantile(prev_df$prevalence, probs = c(0.025, 0.975))
 prev_range <- range(prev_df$prevalence)
 prev_binwidth <- 100
 prev_bin_breaks <-
-  tail(ggplot2:::bin_breaks_width(prev_range, width = prev_binwidth)$breaks, -1)
+  head(ggplot2:::bin_breaks_width(prev_range, width = prev_binwidth)$breaks, -1)
 prev_fill_hex <-
   ifelse(
     prev_est_bounds[1] < prev_bin_breaks & prev_bin_breaks < prev_est_bounds[2],

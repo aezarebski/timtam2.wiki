@@ -1,12 +1,26 @@
 <project name="timtam-tutorial-6"
          basedir=".">
 
+    <description>
+      Usage
+      -----
+
+      Some useful targets include
+
+      - ant simulateepidemic
+      - ant preprocess
+      - ant beauti
+      - ant mcmc
+      - ant tracer
+
+    </description>
+
     <path id="classpath">
         <fileset dir="lib"
                  includes="**/*.jar" />
     </path>
 
-    <target name="simulateEpidemic">
+    <target name="simulateepidemic">
         <echo>Running the MASTER simulation...</echo>
         <java fork="true"
               classname="beast.app.beastapp.BeastMain">
@@ -26,7 +40,7 @@
         </java>
     </target>
 
-    <target name="preProcess">
+    <target name="preprocess">
         <echo>Pre-processing simulation data...</echo>
         <exec executable="Rscript">
             <arg path="pre-processing.R" />
@@ -43,6 +57,11 @@
             </classpath>
             <arg line="-seed 1"/>
             <arg path="timtam.xml" />
+        </java>
+    </target>
+
+    <target name="tracer">
+        <java fork="true" jar="lib/tracer.jar">
         </java>
     </target>
 

@@ -19,6 +19,7 @@ read_beast2_log <- function(filename, burn = 0, take_last = NA) {
 ## Define some hex codes to use as a colour scheme. These are from
 ## \code{https://colorbrewer2.org/?type=diverging&scheme=RdYlBu&n=7}
 my_colours <- list(
+  white = "#ffffff",
   truth = list(dark = "#d73027", light = "#fee090"),
   estimate = list(dark = "#4575b4", light = "#e0f3f8")
 )
@@ -49,16 +50,31 @@ known_sigma <- true_death_rate + true_sampling_rate
 
 timtam_post <- timtam_log %>%
   read_beast2_log(burn = num_to_burn) %>%
-  select(r0) %>%
+  select(TTR0) %>%
   melt(id.vars = c())
+
+## It is a bit messy, but the following fill the histogram bars based on whether
+## the value is in the 95% HPD set.
+r0_hppb <- quantile(timtam_post$value, probs = c(0.025, 0.975))
+r0_value_range <- range(timtam_post$value)
+r0_binwidth <- 0.01
+r0_bin_breaks <-
+  ggplot2:::bin_breaks_width(r0_value_range, width = r0_binwidth)$breaks %>%
+                                                                head(-1)
+r0_fill_hex <- ifelse(
+  r0_hppb[1] < r0_bin_breaks & r0_bin_breaks < r0_hppb[2],
+  my_colours$estimate$light,
+  my_colours$white
+)
 
 params_fig <- ggplot() +
   geom_histogram(
     data = timtam_post,
-    mapping = aes(x = value, y = ..density..),
-    bins = 30,
-    colour = my_colours$estimate$dark,
-    fill = my_colours$estimate$light
+    mapping = aes(
+      x = value,
+      y = ..density..),
+    binwidth = r0_binwidth, fill = r0_fill_hex,
+    colour = my_colours$estimate$dark
   ) +
   geom_vline(
     xintercept = true_r_naught,
@@ -97,13 +113,25 @@ prev_df <- data.frame(
   )
 )
 
+prev_est_bounds <- quantile(prev_df$prevalence, probs = c(0.025, 0.975))
+prev_range <- range(prev_df$prevalence)
+prev_binwidth <- 100
+prev_bin_breaks <-
+  head(ggplot2:::bin_breaks_width(prev_range, width = prev_binwidth)$breaks, -1)
+prev_fill_hex <-
+  ifelse(
+    prev_est_bounds[1] < prev_bin_breaks & prev_bin_breaks < prev_est_bounds[2],
+    my_colours$estimate$light,
+    my_colours$white
+  )
+
 prev_fig <- ggplot() +
   geom_histogram(
     data = prev_df,
     mapping = aes(x = prevalence, y = ..density..),
-    bins = 20,
-    colour = my_colours$estimate$dark,
-    fill = my_colours$estimate$light
+    binwidth = prev_binwidth,
+    fill = prev_fill_hex,
+    colour = my_colours$estimate$dark
   ) +
   geom_vline(
     xintercept = true_final_prev,
