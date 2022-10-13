@@ -2,7 +2,7 @@
 
 Created by Alexander Zarebski
 
-Last edited using version =v0.3.0=.
+Last edited using =BEAST v2.6.7= and =timtam v0.3.1=.
 
 This tutorial demonstrates how to use TimTam to estimate the reproduction number
 and prevalence of infection at two points in time using a sequence alignment and
@@ -14,28 +14,29 @@ genomic data to estimate epidemiological parameters from outbreaks.
 
 * Data and model
 
-In this tutorial, we will work with data obtained from a simulated epidemic. The
-data consists of a sequence alignment, [[https://github.com/aezarebski/timtam2/wiki/tutorial-8/sample-sequences.fasta][sample-sequences.fasta]] and a time series
-of daily case counts, [[https://github.com/aezarebski/timtam2/wiki/tutorial-8/aggregated-occurrences.csv][aggregated-occurrences.csv]]. These data were simulated from
-a birth-death process in which individuals infect (therefore 'give birth to')
-new individuals and cease to be infectious (therefore 'die') after a given time.
-From the epidemic process, individuals that cease to be infectious as they
-recover or are removed from the epidemic due to a fatal outcome of the
-infection. However, from our data collection perspective, these 'removed'
-individuals correspond to one of three possible scenarios: i) they recover from
-the infection without ever being diagnosed (in which case we don't observe their
-infection at all), ii) they can be diagnosed and have a genetic sequence
-generated (in which case we get a time stamped sequence for that case) or they
-can be diagnosed but generate an unsequenced sample (in which case they appear
-in the dataset as a confirmed case but there is no sequence data attached to the
-case). For the unsequenced samples, they are aggregated into daily counts giving
-rise to the time series data.
+In this tutorial, we will estimate the reproduction number and prevalence of
+infection in a simulated epidemic. The data consists of a sequence alignment,
+[[https://github.com/aezarebski/timtam2/wiki/tutorial-8/sample-sequences.fasta][sample-sequences.fasta]] and a time series of daily case counts,
+[[https://github.com/aezarebski/timtam2/wiki/tutorial-8/aggregated-occurrences.csv][aggregated-occurrences.csv]]. These data were simulated from a birth-death process
+in which individuals infect (therefore 'give birth to') new individuals and
+cease to be infectious (therefore 'die') after an exponentially distributed
+amount of time. From the epidemic process, individuals that cease to be
+infectious as they recover or are removed from the epidemic due to a fatal
+outcome of the infection. However, from our data collection perspective, these
+'removed' individuals correspond to one of three possible scenarios: i) they
+recover from the infection without ever being diagnosed (in which case we don't
+observe their infection at all), ii) they can be diagnosed and have a genetic
+sequence generated (in which case we get a time stamped sequence for that case)
+or they can be diagnosed but generate an unsequenced sample (in which case they
+appear in the dataset as a confirmed case but there is no sequence data attached
+to the case). For the unsequenced samples, they are aggregated into daily counts
+giving rise to the time series data.
 
 The following figure shows the number of infectious individuals ("infectious")
 through time along with the cumulative number of people who were previously
-infectious, for example, who have recovered or been sampled. The number of
-infectious individuals is growing exponentially initially, but then slows down
-as the number of susceptible individuals diminishes.
+infectious but no longer are, e.g. because they have recovered or been sampled.
+The number of infectious individuals is growing exponentially initially, but
+then slows down as the number of susceptible individuals diminishes.
 
 [[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-8-simulation-trajectory.png]]
 
@@ -56,29 +57,34 @@ There are \(240\) sequences that were sampled.
 
 * Analysis
 
-** Setting up a scaffold with BEAUti
+We will start by using BEAUti to set up an XML file which handles most of the
+analysis. We will then tweak this so that the historical prevalence is estimated
+and the birth rate changes through time.
+
+** Setting up with BEAUti
 
 1. Create a work folder in your computer and download the [[https://github.com/aezarebski/timtam2/wiki/tutorial-8/sample-sequences.fasta][sample-sequences.fasta]]
    and [[https://github.com/aezarebski/timtam2/wiki/tutorial-8/aggregated-occurrences.csv][aggregated-occurrences.csv]] files there.
 2. Create an XML file using BEAUti.
-   1. Load the sequence data into BEAUti
-   2. Parse the tip-dates using the default auto-configured values function.
+   1. Load the sequence FASTA file into BEAUti
+   2. In the *Tip Dates* tab, parse the tip-dates using the default
+      auto-configured values function.
    3. Leave the site model tab with the default values.
-   4. Set the clock rate to =0.001= in the clock model tab.
-   5. Select the /Tim Tam Time Series Model/ on the tree prior tab.
+   4. In the *Clock Model* tab, set the clock rate to =0.001=.
+   5. In the *Priors* tab, select the /Tim Tam Time Series Model/.
    6. (Optional) set the chain length to a smaller value if you are in a hurry;
       1,000,000 MCMC steps should do.
-   7. Save the resulting file as an XML, eg =timtam.xml=.
+   7. Save the resulting file as an XML, e.g. =timtam.xml=.
 
 ** Adjusting the XML for our model
 
-1. We now need to estimate some parameter values to add to the XML. To do this,
-   download and run the R script [[https://github.com/aezarebski/timtam2/wiki/tutorial-7/print-disaster-data.R][print-disaster-data.R]] and keep a copy of the
-   data that gets printed out on the Console or Terminal. There should be two
-   sets of values, these are the representation of the time series data that
-   TimTam expects. We do this because the times in the simulation are relative
-   to date of the last sequence we have; we therefore need to shift the times in
-   the XML so they agree with the ones we just computed.
+1. We now need to compute some values to add to the XML. To do this, download
+   and run the R script [[https://github.com/aezarebski/timtam2/wiki/tutorial-7/print-disaster-data.R][print-disaster-data.R]] and keep a copy of the data that
+   gets printed out on the Console or Terminal. There should be two sets of
+   values, these are the representation of the time series data that TimTam
+   expects. We do this because the times in the simulation are relative to date
+   of the last sequence we have; we therefore need to shift the times in the XML
+   so they agree with the ones we just computed.
 
 #+begin_src sh
   Rscript print-disaster-data.R
@@ -88,14 +94,17 @@ There are \(240\) sequences that were sampled.
    following edits:
    - Remove operators relating to the clock rate, as we are working with a known
      (from the simulation parameters) evolutionary rate. There should be two of
-     these clock operators, you can identify them because they begin with
-     ~<operator id="clock.rate"~
-   - We need to tweak =historySizes= and =historyChecks=: these are used to
-     estimate historical prevalence. There are several things that will need to
-     be removed:
-     + the =stateNode= for =historySizes=, should have its value set to
-       something similar to =600 400= as a starting point,
-     + the prior distribution on the history sizes can have its upper bound set to =4000.0=,
+     these clock operators, you can identify them because they have the clock
+     rate among the parameters that they act on. Search =clockRate= to find
+     these in the file.
+   - We need to tweak =historySizes= and =historyChecks= which are the
+     parameters used to estimate the historical prevalence. There are several
+     things that will need to be edited:
+     + the =stateNode= for =TTHistorySizes.t=, should have its value set to
+       something similar to =600 400= as a starting point, (*n.b.* you may
+       need to adjust this to different values for your own dataset.)
+     + the prior distribution on the history sizes can have its upper bound set
+       to =4000.0=,
      + the =operator= on the history sizes can be left as it is,
      + the =log= for the history sizes can be left as it is,
      + and the =historyTimes= parameter of the TimTam =distribution= needs to be
@@ -106,16 +115,17 @@ There are \(240\) sequences that were sampled.
      distribution node. You should recognise it by the =id= value of
      =TimTam.t:sample-sequences=. This will format the time series of the
      sampling times and sizes so that they are included properly. Note that
-     BEAUti may have added ~dimension='3'~ to these nodes, in which case delete
+     BEAUti may have added ~dimension='3'~ to these nodes, in which case, delete
      these attributes.
-   - Double check that =sigma= is set to the known value of \(0.2\) in
-     =TimTam.d:sample-sequences=.
+   - Double check that =sigma= (the net removal rate) is set to the known value
+     of \(0.2\) in =TimTam.d:sample-sequences=.
    - Double check that the value of =originTime= is set to \(40\).
-   - Since we want the R0 to change we need to set the =birthRate=
-     parameter to have a ~dimension="3"~.
-   - To specify /when/ the birth rate changes, set the change point for R0 by
-     adding the XML snippet below to the =TimTam.t:sample-sequences= node and
-     add ~conditionOnObservation="false"~ to this node as well.
+   - Since we want the R0 to change we need to set the =TTR0= parameter to have
+     a ~dimension="3"~ (or set three initial values!)
+   - To specify /when/ the effective reproduction number changes, set the change
+     points for it by adding the XML snippet below to the
+     =TimTam.t:sample-sequences= node and adding
+     ~conditionOnObservation="false"~ to this node as well.
    - Save the resulting XML which should look like [[https://github.com/aezarebski/timtam2/wiki/tutorial-7/timtam.xml][timtam.xml]].
 
 #+begin_src xml
@@ -127,7 +137,8 @@ There are \(240\) sequences that were sampled.
 1. Run MCMC by executing the XML file on BEAST (you may want to grab a coffee
    while this is running.)
 2. Download the simulation data (which is needed for subsequent visualisations)
-   in [[https://github.com/aezarebski/timtam2/wiki/tutorial-8/tutorial-8-simulation-output.json][tutorial-8-simulation-output.json]].
+   in [[https://github.com/aezarebski/timtam2/wiki/tutorial-8/tutorial-8-simulation-output.json][tutorial-8-simulation-output.json]] and make sure it is in your working
+   directory.
 3. Plot the results using [[https://github.com/aezarebski/timtam2/wiki/tutorial-8/post-processing.R][post-processing.R]]. This will produce two figures
    similar to the ones shown below, summarising some of the epidemiological
    estimates from your analysis.
@@ -147,9 +158,9 @@ change at 14 and 7 days before the present in the XML.
 
 [[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-8-marginals.png]]
 
-Note how in the plot, the 95% HPD includes the real value of the basic reproduction
-number. We would expect to recover the true value of an estimated parameter credible
-interval when working with real-world data.
+Note how in the plot, the 95% HPD includes the real value of the basic
+reproduction number. We would expect to recover the true value of an estimated
+parameter credible interval when working with real-world data.
 
 The second figure shows the posterior distribution of the prevalence at the two
 points in time we have history checks for, i.e. the number of infectious people.

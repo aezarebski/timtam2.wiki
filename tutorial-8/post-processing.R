@@ -119,7 +119,7 @@ gg_r_eff <-
     title = "Estimated effective reproduction number",
     subtitle = "The values from the SIR model and piece-wise constant estimate"
   ) +
-  theme_classic()
+  theme_bw()
 
 ggsave(filename = params_png,
        plot = gg_r_eff,
@@ -191,7 +191,7 @@ prev_fig <- ggplot() +
     title = "Prevalence of infection",
     subtitle = "Estimates and true values from simulation"
   ) +
-  theme_classic()
+  theme_bw()
 
 ggsave(filename = prev_png,
        plot = prev_fig,
