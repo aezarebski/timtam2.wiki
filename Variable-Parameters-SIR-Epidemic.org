@@ -79,7 +79,7 @@ and the birth rate changes through time.
 ** Adjusting the XML for our model
 
 1. We now need to compute some values to add to the XML. To do this, download
-   and run the R script [[https://github.com/aezarebski/timtam2/wiki/tutorial-7/print-disaster-data.R][print-disaster-data.R]] and keep a copy of the data that
+   and run the R script [[https://github.com/aezarebski/timtam2/wiki/tutorial-8/print-disaster-data.R][print-disaster-data.R]] and keep a copy of the data that
    gets printed out on the Console or Terminal. There should be two sets of
    values, these are the representation of the time series data that TimTam
    expects. We do this because the times in the simulation are relative to date
@@ -126,7 +126,7 @@ and the birth rate changes through time.
      points for it by adding the XML snippet below to the
      =TimTam.t:sample-sequences= node and adding
      ~conditionOnObservation="false"~ to this node as well.
-   - Save the resulting XML which should look like [[https://github.com/aezarebski/timtam2/wiki/tutorial-7/timtam.xml][timtam.xml]].
+   - Save the resulting XML which should look like [[https://github.com/aezarebski/timtam2/wiki/tutorial-8/timtam.xml][timtam.xml]].
 
 #+begin_src xml
   <parameter spec="parameter.RealParameter" estimate="false" name="r0ChangeTimes">14.0 7.0</parameter>
