@@ -54,11 +54,14 @@
     <target name="clean">
         <delete file="aggregated-occurrences.csv" />
         <delete file="sample-sequences.fasta" />
+        <delete file="sample-sequences.log" />
+        <delete file="sample-sequences.trees" />
         <delete file="tutorial-7-simulation-output.nexus" />
         <delete file="tutorial-7-simulation-output.json" />
         <delete file="tutorial-7-simulation-trajectory.png" />
         <delete file="tutorial-7-marginals.png" />
         <delete file="tutorial-7-occurrence-time-series.png" />
         <delete file="tutorial-7-prevalence.png" />
+        <delete file="timtam.xml.state" />
     </target>
 </project>

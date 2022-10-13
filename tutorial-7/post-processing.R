@@ -47,7 +47,7 @@ true_final_prev <-
 
 timtam_post <- timtam_log %>%
   read_beast2_log(burn = num_to_burn) %>%
-  select(r0) %>%
+  select(TTR0) %>%
   melt(id.vars = c())
 
 params_fig <- ggplot() +
@@ -68,7 +68,7 @@ params_fig <- ggplot() +
     y = "Posterior density",
     title = "Estimated effective reproduction number"
   ) +
-  theme_classic()
+  theme_bw()
 
 ggsave(filename = params_png,
        plot = params_fig,
@@ -80,17 +80,17 @@ ggsave(filename = params_png,
 
 prev_helper <- timtam_log %>%
   read_beast2_log(burn = num_to_burn) %>%
-  select(starts_with("history"))
+  select(starts_with("TTHistory"))
 
-size_summary_1 <- prev_helper$historySizes.1 %>%
+size_summary_1 <- prev_helper$TTHistorySizes.1 %>%
   quantile(probs = c(0.025, 0.5, 0.975)) %>%
   as.numeric()
-size_summary_2 <- prev_helper$historySizes.2 %>%
+size_summary_2 <- prev_helper$TTHistorySizes.2 %>%
   quantile(probs = c(0.025, 0.5, 0.975)) %>%
   as.numeric()
 time_df <- data.frame(point = c("size1", "size2"), time = 70.0 - c(10.0, 0.0))
 
-foobar <-
+history_size_summary_df <-
   data.frame(
     size1 = size_summary_1,
     size2 = size_summary_2,
@@ -99,7 +99,7 @@ foobar <-
   melt(id.vars = "type", variable.name = "point", value.name = "size") |>
   mutate(point = as.character(point))
 
-prev_df <- full_join(time_df, foobar, by = "point") |>
+prev_df <- full_join(time_df, history_size_summary_df, by = "point") |>
   select(time, type, size) |>
   dcast(time ~ type)
 
@@ -137,7 +137,7 @@ prev_fig <- ggplot() +
     title = "Prevalence of infection",
     subtitle = "Estimates and true values from simulation"
   ) +
-  theme_classic()
+  theme_bw()
 
 ggsave(filename = prev_png,
        plot = prev_fig,

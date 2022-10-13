@@ -43,6 +43,11 @@ gg_traj <- ggplot() +
     data = plot_traj_df,
     mapping = aes(x = time, y = value, colour = variable)
   ) +
+  scale_color_manual(
+    values = c("#fc8d59", "#91bfdb"),
+    breaks = c("infectious", "noLongerInfectious"),
+    labels = c("Infectious", "No longer infectious")
+  ) +
   labs(
     x = "Day",
     y = "Number of people",
@@ -53,15 +58,25 @@ gg_traj <- ggplot() +
       final_prev
     )
   ) +
-  theme_classic() +
+  theme_bw() +
   theme(
-    legend.position = c(0.2, 0.75)
+    legend.position = c(0.2, 0.75),
+    legend.background = element_rect(fill = "white", colour = "grey20")
   )
 
-ggsave(filename = trajectory_png,
-       plot = gg_traj,
-       height = 10.5, width = 14.8,
-       units = "cm")
+if (interactive()) {
+  warning(
+    "Printing the figure without saving. If you want this saved ",
+    "run this script non-interactively."
+  )
+  print(gg_traj)
+} else {
+  ggsave(filename = trajectory_png,
+         plot = gg_traj,
+         height = 10.5, width = 14.8,
+         units = "cm")
+}
+
 
 ## _____________________________________________________________________________
 
@@ -120,7 +135,7 @@ gg_ts <- ggplot() +
     title = "Epidemic time series",
     subtitle = "The number of unsequenced cases observed each day"
   ) +
-  theme_classic()
+  theme_bw()
 
 ggsave(
   filename = occurrences_png,
