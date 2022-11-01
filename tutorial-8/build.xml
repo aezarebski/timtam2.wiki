@@ -71,4 +71,10 @@
         <delete file="tutorial-8-occurrence-time-series.png" />
         <delete file="tutorial-8-prevalence.png" />
     </target>
+
+    <target name="get-beast2.6.7">
+      <mkdir dir="lib" />
+      <get src="https://github.com/CompEvol/beast2/releases/download/v2.6.7/beast.jar" dest="lib/beast.jar" verbose="on" />
+    </target>
+
 </project>
