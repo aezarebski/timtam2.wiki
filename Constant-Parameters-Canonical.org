@@ -4,7 +4,11 @@ Created by Alexander Zarebski
 
 Edited by [[https://github.com/BernardoGG][Bernardo Gutierrez]] on 12/08/2022
 
-Last edited using =BEAST v2.6.7= and =timtam v0.3.1=.
+Last edited using
+- =BEAST v2.7.1=
+- =remaster v1.0.0=
+- =timtam v0.4.0=
+
 
 This tutorial demonstrates how to use TimTam to estimate the reproduction number
 and prevalence of infection using a sequence alignment and a time series of

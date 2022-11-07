@@ -17,7 +17,7 @@ my_colours <- list(
   estimate = list(dark = "#4575b4", light = "#e0f3f8")
 )
 
-sim_json <- "tutorial-1-simulation-output.json"
+sim_traj <- "tutorial-1-simulation-output.traj"
 sim_nexus <- "tutorial-1-simulation-output.nexus"
 agg_occ_csv <- "aggregated-occurrences.csv"
 samples_fasta <- "sample-sequences.fasta"
@@ -25,10 +25,31 @@ trajectory_png <- "tutorial-1-simulation-trajectory.png"
 occurrences_png <- "tutorial-1-occurrence-time-series.png"
 seq_length <- 1000
 seq_rate <- 1e-3
+sim_duration <- 70.0
 
 ## _____________________________________________________________________________
 
-sim_data <- read_json(sim_json, simplifyVector = TRUE)
+make_record <- function(x) {
+  x |>
+    as.numeric() |>
+    as.list() |>
+    set_names(c("t", "W", "X", "Y", "Z")) |>
+    as.data.frame()
+}
+
+sim_data <- sim_traj |>
+  readLines() |>
+  pluck(2) |>
+  str_split("\t") |>
+  unlist() |>
+  pluck(2) |>
+  str_split(";") |>
+  unlist() |>
+  str_replace_all("[tWXYZ]=", "") |>
+  str_split(":") |>
+  map(make_record) |>
+  bind_rows()
+
 
 final_prev <- tail(sim_data$X, 1)
 
@@ -65,20 +86,24 @@ ggsave(filename = trajectory_png,
 
 ## _____________________________________________________________________________
 
-nexus_lines <- readLines(sim_nexus)
-transmission_tree <- read.nexus(sim_nexus)
+recon_tree <- read.nexus(sim_nexus)
+tmp_tip_labs <- recon_tree$tip.label
+fwd_times_rel <- recon_tree |>
+  node.depth.edgelength() |>
+  head(length(tmp_tip_labs))
 
-## There does not seem to be a nice way to read the meta data out of a Nexus
-## file, so extracting it with a regex seems to be the simplest approach.
-sampling_tip_regex <-
-  "(\\d+)\\[\\&type=\"X\",reaction=\"sampling\",time=([0-9.]+)\\]"
-sample_ixs_and_times <- str_match_all(nexus_lines, sampling_tip_regex)[[4]]
-sample_tips <- as.integer(sample_ixs_and_times[, 2])
-sample_times <- as.numeric(sample_ixs_and_times[, 3])
-num_samples <- length(sample_tips)
+ix <- nrow(sim_data)
+while (ix > 1) {
+  if (sim_data[ix, "Y"] > sim_data[ix - 1, "Y"]) {
+    last_seq_time <- sim_data[ix, "t"]
+    break
+  }
+  ix <- ix - 1
+}
+rm(ix)
 
-recon_tree <- keep.tip(phy = transmission_tree, tip = sample_tips)
-recon_tree$tip.label <- sprintf("%s_%f", recon_tree$tip.label, sample_times)
+fwd_times <- last_seq_time + fwd_times_rel - max(fwd_times_rel)
+recon_tree$tip.label <- sprintf("%s_%f", tmp_tip_labs, fwd_times)
 
 seqs <- simSeq(
   recon_tree,
