@@ -1,5 +1,6 @@
 suppressPackageStartupMessages(library(dplyr))
 suppressPackageStartupMessages(library(purrr))
+suppressPackageStartupMessages(library(stringr))
 library(reshape2)
 library(ggplot2)
 library(jsonlite)
@@ -21,10 +22,11 @@ read_beast2_log <- function(filename, burn = 0, take_last = NA) {
 my_colours <- list(
   truth = list(dark = "#d73027", light = "#fee090"),
   estimate = list(dark = "#4575b4", light = "#e0f3f8")
+
 )
 
-timtam_log <- "sample-sequences.log"
-simulation_data_json <- "tutorial-8-simulation-output.json"
+timtam_log <- "timtam.log"
+sim_traj <- "tutorial-8-simulation-output.traj"
 params_png <- "tutorial-8-marginals.png"
 prev_png <- "tutorial-8-prevalence.png"
 num_to_burn <- 200
@@ -50,7 +52,27 @@ timtam_post <- timtam_log %>%
 #' we are building a dataframe that contains the effective reproduction number
 #' through time based on the simulation.
 
-sim_data <- read_json(simulation_data_json, simplifyVector = TRUE)
+make_record <- function(x) {
+  x |>
+    as.numeric() |>
+    as.list() |>
+    set_names(c("t", "R", "S", "psi", "I", "omega")) |>
+    as.data.frame()
+}
+
+sim_data <- sim_traj |>
+  readLines() |>
+  pluck(2) |>
+  str_split("\t") |>
+  unlist() |>
+  pluck(2) |>
+  str_split(";") |>
+  unlist() |>
+  str_replace_all("(t|R|S|psi|I|omega)=", "") |>
+  str_split(":") |>
+  map(make_record) |>
+  bind_rows()
+
 sim_r_eff <- data.frame(
   time = sim_data$t,
   r_eff = sim_data$S * true_inf_rate / net_removal_rate
@@ -144,26 +166,22 @@ size_summary_2 <- prev_helper$TTHistorySizes.2 %>%
   as.numeric()
 time_df <- data.frame(point = c("size1", "size2"), time = sim_duration - c(10.0, 0.0))
 
-foobar <-
+prev_df <-
   data.frame(
     size1 = size_summary_1,
     size2 = size_summary_2,
     type = c("lower", "mid", "upper")
   ) |>
   melt(id.vars = "type", variable.name = "point", value.name = "size") |>
-  mutate(point = as.character(point))
-
-prev_df <- full_join(time_df, foobar, by = "point") |>
+  mutate(point = as.character(point)) |>
+  full_join(time_df, by = "point") |>
   select(time, type, size) |>
-  dcast(time ~ type)
+  dcast(time ~ type, value.var = c("size"))
 
-sim_prev_helper <-
-  simulation_data_json %>%
-  read_json()
 sim_prev_df <-
   data.frame(
-    time = as.numeric(sim_prev_helper$t),
-    num_infectious = as.numeric(sim_prev_helper$I)
+    time = as.numeric(sim_data$t),
+    num_infectious = as.numeric(sim_data$I)
   )
 
 
