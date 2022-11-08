@@ -116,46 +116,51 @@ ggsave(filename = params_png,
 ## Make a figure showing what the posterior distribution of the prevalence looks
 ## like.
 
-prev_df <- timtam_log |>
-  read_beast2_log(burn = num_to_burn) |>
-  select(Sample, TTHistorySizes) |>
-  rename(sample = Sample, prevalence = TTHistorySizes)
+tmp <- prev_df <- timtam_log |>
+  read_beast2_log(burn = num_to_burn)
 
-prev_est_bounds <- quantile(prev_df$prevalence, probs = c(0.025, 0.975))
-prev_range <- range(prev_df$prevalence)
-prev_binwidth <- 100
-prev_bin_breaks <-
-  head(ggplot2:::bin_breaks_width(prev_range, width = prev_binwidth)$breaks, -1)
-prev_fill_hex <-
-  ifelse(
-    prev_est_bounds[1] < prev_bin_breaks & prev_bin_breaks < prev_est_bounds[2],
-    my_colours$estimate$light,
-    my_colours$white
-  )
+if (is.element("TTHistorySizes", names(tmp))) {
+  prev_df <- timtam_log |>
+    read_beast2_log(burn = num_to_burn) |>
+    select(Sample, TTHistorySizes) |>
+    rename(sample = Sample, prevalence = TTHistorySizes)
 
-prev_fig <- ggplot() +
-  geom_histogram(
-    data = prev_df,
-    mapping = aes(x = prevalence, y = ..density..),
-    binwidth = prev_binwidth,
-    fill = prev_fill_hex,
-    colour = my_colours$estimate$dark
-  ) +
-  geom_vline(
-    xintercept = true_final_prev,
-    linetype = "solid",
-    colour = my_colours$truth$dark,
-    size = 1.5
-  ) +
-  labs(
-    x = "Prevalence",
-    y = "Posterior density",
-    title = "Prevalence estimate",
-    subtitle = "Prevalence of infection estimate and true value"
-  ) +
-  theme_classic()
+  prev_est_bounds <- quantile(prev_df$prevalence, probs = c(0.025, 0.975))
+  prev_range <- range(prev_df$prevalence)
+  prev_binwidth <- 100
+  prev_bin_breaks <-
+    head(ggplot2:::bin_breaks_width(prev_range, width = prev_binwidth)$breaks, -1)
+  prev_fill_hex <-
+    ifelse(
+      prev_est_bounds[1] < prev_bin_breaks & prev_bin_breaks < prev_est_bounds[2],
+      my_colours$estimate$light,
+      my_colours$white
+    )
 
-ggsave(filename = prev_png,
-       plot = prev_fig,
-       height = 10.5, width = 14.8,
-       units = "cm")
+  prev_fig <- ggplot() +
+    geom_histogram(
+      data = prev_df,
+      mapping = aes(x = prevalence, y = ..density..),
+      binwidth = prev_binwidth,
+      fill = prev_fill_hex,
+      colour = my_colours$estimate$dark
+    ) +
+    geom_vline(
+      xintercept = true_final_prev,
+      linetype = "solid",
+      colour = my_colours$truth$dark,
+      size = 1.5
+    ) +
+    labs(
+      x = "Prevalence",
+      y = "Posterior density",
+      title = "Prevalence estimate",
+      subtitle = "Prevalence of infection estimate and true value"
+    ) +
+    theme_classic()
+
+  ggsave(filename = prev_png,
+         plot = prev_fig,
+         height = 10.5, width = 14.8,
+         units = "cm")
+}
