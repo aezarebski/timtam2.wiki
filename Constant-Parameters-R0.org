@@ -49,14 +49,13 @@ the time series that we will use.
 
 [[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-6-occurrence-time-series.png]]
 
-Note that at the end of the simulated epidemic there are 1726 infectious
-individuals. The parameters used to simulate this epidemic are set to represent
-a pathogen with a basic reproduction number of \(1.85\). To simplify this
-tutorial we will assume a known net removal rate, denoted by [[https://github.com/aezarebski/timtam2/wiki/Glossary#sigma][sigma]], of
-(\(0.046 + 0.008\)), and that the pathogen evolves with a molecular clock rate
-of (\(10^{-3}\)) substitutions/site/day. Both values fall within the ballpark of
-what might be expected for an RNA virus. The origin time for our simulated
-epidemic took place (\(70\)) days before the end of the simulation.
+These data were simulated with [[http://tgvaughan.github.io/MASTER][MASTER]], with parameters chosen so the epidemic
+has a basic reproduction number of \(1.85\). To simplify this tutorial we will
+assume a known net removal rate, denoted by [[https://github.com/aezarebski/timtam2/wiki/Glossary#sigma][sigma]], of (\(0.1 = 0.046 + 0.008 +
+0.046\)), and the pathogen evolves with a substitution rate of (\(10^{-3}\))
+substitutions/site/day constantly across the tree. Both values fall within the
+ballpark of what might be expected for an RNA virus. The origin time for our
+simulated epidemic took place (\(70\)) days before the end of the simulation.
 
 * Analysis
 

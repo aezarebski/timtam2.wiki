@@ -1,5 +1,6 @@
 suppressPackageStartupMessages(library(dplyr))
 suppressPackageStartupMessages(library(purrr))
+suppressPackageStartupMessages(library(stringr))
 library(reshape2)
 library(ggplot2)
 library(jsonlite)
@@ -19,14 +20,15 @@ read_beast2_log <- function(filename, burn = 0, take_last = NA) {
 ## Define some hex codes to use as a colour scheme. These are from
 ## \code{https://colorbrewer2.org/?type=diverging&scheme=RdYlBu&n=7}
 my_colours <- list(
+  white = "#ffffff",
   truth = list(dark = "#d73027", light = "#fee090"),
   estimate = list(dark = "#4575b4", light = "#e0f3f8")
 )
 
-timtam_log <- "sample-sequences.log"
+timtam_log <- "timtam.log"
 params_png <- "tutorial-7-marginals.png"
 prev_png <- "tutorial-7-prevalence.png"
-simulation_data_json <- "tutorial-7-simulation-output.json"
+sim_traj <- "tutorial-7-simulation-output.traj"
 num_to_burn <- 100
 true_death_rate <- 0.046
 true_sampling_rate <- 0.008
@@ -34,12 +36,30 @@ true_occ_rate <- 0.046
 true_birth_rate <- 0.185
 true_r_naught <-
   true_birth_rate / (true_death_rate + true_sampling_rate + true_occ_rate)
-true_final_prev <-
-  simulation_data_json %>%
-  read_json() %>%
-  pluck("X") %>%
-  unlist() %>%
-  tail(1)
+
+make_record <- function(x) {
+  x |>
+    as.numeric() |>
+    as.list() |>
+    set_names(c("t", "W", "X", "Y", "Z")) |>
+    as.data.frame()
+}
+
+sim_data <- sim_traj |>
+  readLines() |>
+  pluck(2) |>
+  str_split("\t") |>
+  unlist() |>
+  pluck(2) |>
+  str_split(";") |>
+  unlist() |>
+  str_replace_all("[tWXYZ]=", "") |>
+  str_split(":") |>
+  map(make_record) |>
+  bind_rows()
+
+
+true_final_prev <- tail(sim_data$X, 1)
 
 ## Make a figure showing what the posterior distribution of the reproduction
 ## number looks like. We use the version of the R0 described on the Parameters
@@ -50,13 +70,28 @@ timtam_post <- timtam_log %>%
   select(TTR0) %>%
   melt(id.vars = c())
 
+## It is a bit messy, but the following fill the histogram bars based on whether
+## the value is in the 95% HPD set.
+r0_hppb <- quantile(timtam_post$value, probs = c(0.025, 0.975))
+r0_value_range <- range(timtam_post$value)
+r0_binwidth <- 0.01
+r0_bin_breaks <-
+  ggplot2:::bin_breaks_width(r0_value_range, width = r0_binwidth)$breaks %>%
+                                                                head(-1)
+r0_fill_hex <- ifelse(
+  r0_hppb[1] < r0_bin_breaks & r0_bin_breaks < r0_hppb[2],
+  my_colours$estimate$light,
+  my_colours$white
+)
+
 params_fig <- ggplot() +
   geom_histogram(
     data = timtam_post,
-    mapping = aes(x = value, y = ..density..),
-    bins = 20,
-    colour = my_colours$estimate$dark,
-    fill = my_colours$estimate$light
+    mapping = aes(
+      x = value,
+      y = ..density..),
+    binwidth = r0_binwidth, fill = r0_fill_hex,
+    colour = my_colours$estimate$dark
   ) +
   geom_vline(
     xintercept = true_r_naught,
@@ -103,13 +138,10 @@ prev_df <- full_join(time_df, history_size_summary_df, by = "point") |>
   select(time, type, size) |>
   dcast(time ~ type)
 
-sim_prev_helper <-
-  simulation_data_json %>%
-  read_json()
 sim_prev_df <-
   data.frame(
-    time = as.numeric(sim_prev_helper$t),
-    num_infectious = as.numeric(sim_prev_helper$X)
+    time = as.numeric(sim_data$t),
+    num_infectious = as.numeric(sim_data$X)
   )
 
 
