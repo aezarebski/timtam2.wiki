@@ -2,7 +2,10 @@
 
 Created by Alexander Zarebski
 
-Last edited using =BEAST v2.6.7= and =timtam v0.3.1=.
+Last edited using
+- =BEAST v2.7.1=
+- =remaster v1.0.0=
+- =timtam v0.4.0=
 
 This tutorial demonstrates how to use TimTam to estimate the reproduction number
 and prevalence of infection at two points in time using a sequence alignment and
