@@ -24,10 +24,10 @@ my_colours <- list(
   estimate = list(dark = "#4575b4", light = "#e0f3f8")
 )
 
-timtam_log <- "sample-sequences.log"
+timtam_log <- "timtam.log"
 params_png <- "tutorial-1-marginals.png"
 prev_png <- "tutorial-1-prevalence.png"
-simulation_data_json <- "tutorial-1-simulation-output.json"
+sim_traj <- "tutorial-1-simulation-output.traj"
 num_to_burn <- 100
 true_death_rate <- 0.046
 true_sampling_rate <- 0.008
@@ -35,12 +35,30 @@ true_occ_rate <- 0.046
 true_birth_rate <- 0.185
 true_r_naught <-
   true_birth_rate / (true_death_rate + true_sampling_rate + true_occ_rate)
-true_final_prev <-
-  simulation_data_json %>%
-  read_json() %>%
-  pluck("X") %>%
-  unlist() %>%
-  tail(1)
+
+make_record <- function(x) {
+  x |>
+    as.numeric() |>
+    as.list() |>
+    set_names(c("t", "W", "X", "Y", "Z")) |>
+    as.data.frame()
+}
+
+sim_data <- sim_traj |>
+  readLines() |>
+  pluck(2) |>
+  str_split("\t") |>
+  unlist() |>
+  pluck(2) |>
+  str_split(";") |>
+  unlist() |>
+  str_replace_all("[tWXYZ]=", "") |>
+  str_split(":") |>
+  map(make_record) |>
+  bind_rows()
+
+
+true_final_prev <- tail(sim_data$X, 1)
 
 ## Make a figure showing what the posterior distribution of the reproduction
 ## number looks like. We use the version of the R0 described on the Parameters
@@ -98,22 +116,10 @@ ggsave(filename = params_png,
 ## Make a figure showing what the posterior distribution of the prevalence looks
 ## like.
 
-prev_helper <- timtam_log %>%
-  read_beast2_log(burn = num_to_burn) %>%
-  mutate(
-    prev_nb_mean = TimTam.prevalence.mean,
-    prev_nb_size = ((TimTam.prevalence.mean ^ 2) /
-                    (TimTam.prevalence.variance - TimTam.prevalence.mean))
-  )
-
-prev_df <- data.frame(
-  sample = prev_helper$Sample,
-  prevalence = rnbinom(
-    n = nrow(prev_helper),
-    mu = prev_helper$prev_nb_mean,
-    size = prev_helper$prev_nb_size
-  )
-)
+prev_df <- timtam_log |>
+  read_beast2_log(burn = num_to_burn) |>
+  select(Sample, TTHistorySizes) |>
+  rename(sample = Sample, prevalence = TTHistorySizes)
 
 prev_est_bounds <- quantile(prev_df$prevalence, probs = c(0.025, 0.975))
 prev_range <- range(prev_df$prevalence)
