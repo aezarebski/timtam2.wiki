@@ -158,7 +158,7 @@ gg_ts <- ggplot() +
     title = "Epidemic time series",
     subtitle = "The number of unsequenced cases observed each day"
   ) +
-  theme_classic()
+  theme_bw()
 
 ggsave(
   filename = occurrences_png,

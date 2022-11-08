@@ -103,7 +103,7 @@ params_fig <- ggplot() +
     y = "Posterior density",
     title = "Estimated effective reproduction number"
   ) +
-  theme_classic()
+  theme_bw()
 
 ggsave(filename = params_png,
        plot = params_fig,
@@ -154,7 +154,7 @@ if (is.element("TTHistorySizes", names(tmp))) {
       title = "Prevalence estimate",
       subtitle = "Prevalence of infection estimate and true value"
     ) +
-    theme_classic()
+    theme_bw()
 
   ggsave(filename = prev_png,
          plot = prev_fig,
