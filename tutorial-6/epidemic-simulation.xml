@@ -1,35 +1,27 @@
-<beast version='2.0' namespace='master:master.model:master.steppers:master.conditions:master.postprocessors:master.outputs'>
-    <run spec="InheritanceTrajectory" samplePopulationSizes="true" simulationTime="70.0" seed="2" verbosity="1">
+<beast version='2.0' namespace='beast.base.inference.parameter:beast.base.inference:remaster'>
+    <run spec="Simulator" nSims="1" >
+        <simulate id="tree" spec="SimulatedTree" >
+            <trajectory id="trajectory" spec="StochasticTrajectory" maxTime="70.0" >
 
-        <model spec="Model">
-            <population spec="Population" id="X" populationName="X" />
-            <population spec="Population" id="Y" populationName="Y" />
-            <population spec="Population" id="Z" populationName="Z" />
-            <population spec="Population" id="W" populationName="W" />
-            <reaction spec="Reaction" reactionName="infection" rate="0.185">
-                X -> 2X
-            </reaction>
-            <reaction spec="Reaction" reactionName="death" rate="0.046">
-                X -> W
-            </reaction>
-            <reaction spec="Reaction" reactionName="sampling" rate="0.008">
-                X -> Y
-            </reaction>
-            <reaction spec="Reaction" reactionName="occurrence" rate="0.046">
-                X -> Z
-            </reaction>
-        </model>
+                <population id="X" spec="RealParameter" value="1" />
+                <samplePopulation id="Y" spec="RealParameter" value="0" />
+                <population id="Z" spec="RealParameter" value="0" />
+                <population id="W" spec="RealParameter" value="0" />
 
-        <initialState spec="InitState">
-            <populationSize spec="PopulationSize" population="@Y" size="0" />
-            <populationSize spec="PopulationSize" population="@Z" size="0" />
-            <populationSize spec="PopulationSize" population="@W" size="0" />
-            <lineageSeed spec="Individual" population="@X" />
-        </initialState>
+                <reaction spec="Reaction" rate="0.185" >X -> 2X</reaction>
+                <reaction spec="Reaction" rate="0.046" >X -> W</reaction>
+                <reaction spec="Reaction" rate="0.008" >X -> Y</reaction>
+                <reaction spec="Reaction" rate="0.046" >X -> Z</reaction>
 
-        <lineageEndCondition spec='LineageEndCondition' nLineages="0" />
+            </trajectory>
+        </simulate>
 
-        <output spec="NexusOutput" fileName="tutorial-6-simulation-output.nexus" />
-        <output spec="JsonOutput" fileName="tutorial-6-simulation-output.json" />
+        <logger fileName="tutorial-6-simulation-output.nexus" mode="tree">
+            <log spec="TypedTreeLogger" tree="@tree" />
+        </logger>
+
+        <logger fileName="tutorial-6-simulation-output.traj" >
+            <log idref="trajectory" />
+        </logger>
     </run>
 </beast>

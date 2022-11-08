@@ -1,5 +1,6 @@
 suppressPackageStartupMessages(library(dplyr))
 suppressPackageStartupMessages(library(purrr))
+suppressPackageStartupMessages(library(stringr))
 library(reshape2)
 library(ggplot2)
 library(jsonlite)
@@ -24,10 +25,10 @@ my_colours <- list(
   estimate = list(dark = "#4575b4", light = "#e0f3f8")
 )
 
-timtam_log <- "sample-sequences.log"
+timtam_log <- "timtam.log"
 params_png <- "tutorial-6-marginals.png"
 prev_png <- "tutorial-6-prevalence.png"
-simulation_data_json <- "tutorial-6-simulation-output.json"
+sim_traj <- "tutorial-6-simulation-output.traj"
 num_to_burn <- 100
 true_death_rate <- 0.046
 true_sampling_rate <- 0.008
@@ -35,18 +36,34 @@ true_occ_rate <- 0.046
 true_birth_rate <- 0.185
 true_r_naught <-
   true_birth_rate / (true_death_rate + true_sampling_rate + true_occ_rate)
-true_final_prev <-
-  simulation_data_json %>%
-  read_json() %>%
-  pluck("X") %>%
-  unlist() %>%
-  tail(1)
-known_sigma <- true_death_rate + true_sampling_rate
+
+make_record <- function(x) {
+  x |>
+    as.numeric() |>
+    as.list() |>
+    set_names(c("t", "W", "X", "Y", "Z")) |>
+    as.data.frame()
+}
+
+sim_data <- sim_traj |>
+  readLines() |>
+  pluck(2) |>
+  str_split("\t") |>
+  unlist() |>
+  pluck(2) |>
+  str_split(";") |>
+  unlist() |>
+  str_replace_all("[tWXYZ]=", "") |>
+  str_split(":") |>
+  map(make_record) |>
+  bind_rows()
+
+
+true_final_prev <- tail(sim_data$X, 1)
 
 ## Make a figure showing what the posterior distribution of the reproduction
 ## number looks like. We use the version of the R0 described on the Parameters
-## wiki page which requires an additional step to compute R0 correctly for this
-## context.
+## wiki page.
 
 timtam_post <- timtam_log %>%
   read_beast2_log(burn = num_to_burn) %>%
@@ -96,58 +113,51 @@ ggsave(filename = params_png,
 ## Make a figure showing what the posterior distribution of the prevalence looks
 ## like.
 
-prev_helper <- timtam_log %>%
-  read_beast2_log(burn = num_to_burn) %>%
-  mutate(
-    prev_nb_mean = TimTamTimeSeries.prevalence.mean,
-    prev_nb_size = ((TimTamTimeSeries.prevalence.mean ^ 2) /
-                    (TimTamTimeSeries.prevalence.variance - TimTamTimeSeries.prevalence.mean))
-  )
+tmp <- prev_df <- timtam_log |>
+  read_beast2_log(burn = num_to_burn)
 
-prev_df <- data.frame(
-  sample = prev_helper$Sample,
-  prevalence = rnbinom(
-    n = nrow(prev_helper),
-    mu = prev_helper$prev_nb_mean,
-    size = prev_helper$prev_nb_size
-  )
-)
+if (is.element("TTHistorySizes", names(tmp))) {
+  prev_df <- timtam_log |>
+    read_beast2_log(burn = num_to_burn) |>
+    select(Sample, TTHistorySizes) |>
+    rename(sample = Sample, prevalence = TTHistorySizes)
 
-prev_est_bounds <- quantile(prev_df$prevalence, probs = c(0.025, 0.975))
-prev_range <- range(prev_df$prevalence)
-prev_binwidth <- 100
-prev_bin_breaks <-
-  head(ggplot2:::bin_breaks_width(prev_range, width = prev_binwidth)$breaks, -1)
-prev_fill_hex <-
-  ifelse(
-    prev_est_bounds[1] < prev_bin_breaks & prev_bin_breaks < prev_est_bounds[2],
-    my_colours$estimate$light,
-    my_colours$white
-  )
+  prev_est_bounds <- quantile(prev_df$prevalence, probs = c(0.025, 0.975))
+  prev_range <- range(prev_df$prevalence)
+  prev_binwidth <- 100
+  prev_bin_breaks <-
+    head(ggplot2:::bin_breaks_width(prev_range, width = prev_binwidth)$breaks, -1)
+  prev_fill_hex <-
+    ifelse(
+      prev_est_bounds[1] < prev_bin_breaks & prev_bin_breaks < prev_est_bounds[2],
+      my_colours$estimate$light,
+      my_colours$white
+    )
 
-prev_fig <- ggplot() +
-  geom_histogram(
-    data = prev_df,
-    mapping = aes(x = prevalence, y = ..density..),
-    binwidth = prev_binwidth,
-    fill = prev_fill_hex,
-    colour = my_colours$estimate$dark
-  ) +
-  geom_vline(
-    xintercept = true_final_prev,
-    linetype = "solid",
-    colour = my_colours$truth$dark,
-    size = 1.5
-  ) +
-  labs(
-    x = "Prevalence",
-    y = "Posterior density",
-    title = "Prevalence estimate",
-    subtitle = "Prevalence of infection estimate and true value"
-  ) +
-  theme_classic()
+  prev_fig <- ggplot() +
+    geom_histogram(
+      data = prev_df,
+      mapping = aes(x = prevalence, y = ..density..),
+      binwidth = prev_binwidth,
+      fill = prev_fill_hex,
+      colour = my_colours$estimate$dark
+    ) +
+    geom_vline(
+      xintercept = true_final_prev,
+      linetype = "solid",
+      colour = my_colours$truth$dark,
+      size = 1.5
+    ) +
+    labs(
+      x = "Prevalence",
+      y = "Posterior density",
+      title = "Prevalence estimate",
+      subtitle = "Prevalence of infection estimate and true value"
+    ) +
+    theme_classic()
 
-ggsave(filename = prev_png,
-       plot = prev_fig,
-       height = 10.5, width = 14.8,
-       units = "cm")
+  ggsave(filename = prev_png,
+         plot = prev_fig,
+         height = 10.5, width = 14.8,
+         units = "cm")
+}

@@ -22,22 +22,19 @@
 
     <target name="simulateepidemic">
         <echo>Running the MASTER simulation...</echo>
-        <java fork="true"
-              classname="beast.app.beastapp.BeastMain">
-            <classpath>
-                <path refid="classpath" />
-            </classpath>
+        <exec executable="sh">
+            <arg path="lib/beast/bin/beast" />
+            <arg line="-overwrite" />
+            <arg line="-seed 2" />
             <arg path="epidemic-simulation.xml" />
-        </java>
+        </exec>
         <echo>Finished the MASTER simulation</echo>
     </target>
 
     <target name="beauti">
-        <java fork="true" classname="beast.app.beauti.Beauti">
-            <classpath>
-                <path refid="classpath" />
-            </classpath>
-        </java>
+        <exec executable="sh">
+            <arg path="lib/beast/bin/beauti" />
+        </exec>
     </target>
 
     <target name="preprocess">
@@ -50,19 +47,39 @@
 
     <target name="mcmc">
         <echo>Running the MCMC sampler...</echo>
-        <java fork="true"
-              classname="beast.app.beastapp.BeastMain">
-            <classpath>
-                <path refid="classpath" />
-            </classpath>
-            <arg line="-seed 1"/>
+        <exec executable="sh">
+            <arg path="lib/beast/bin/beast" />
+            <arg line="-seed 1" />
+            <arg line="-overwrite" />
             <arg path="timtam.xml" />
-        </java>
+        </exec>
+    </target>
+
+    <target name="setuplib" depends="get-beast2.7.1,get-tracer1.7.2" />
+
+    <target name="get-beast2.6.7">
+      <mkdir dir="lib" />
+      <get src="https://github.com/CompEvol/beast2/releases/download/v2.6.7/beast.jar" dest="lib/beast.jar" verbose="on" />
+    </target>
+
+    <target name="get-beast2.7.1">
+      <mkdir dir="lib" />
+      <get src="https://github.com/CompEvol/beast2/releases/download/v2.7.1/BEAST.v2.7.1.Linux.x86.tgz" dest="lib/BEAST.v2.7.1.Linux.x86.tgz" verbose="on" />
+      <untar src="lib/BEAST.v2.7.1.Linux.x86.tgz" dest="lib/" compression="gzip" />
+      <chmod file="lib/beast/bin/beast" perm="750"/>
+      <chmod file="lib/beast/bin/beauti" perm="750"/>
+      <chmod file="lib/beast/jre/bin/java" perm="750"/>
     </target>
 
     <target name="tracer">
-        <java fork="true" jar="lib/tracer.jar">
+        <java fork="true" jar="lib/tracer/lib/tracer.jar">
         </java>
+    </target>
+
+    <target name="get-tracer1.7.2">
+        <mkdir dir="lib" />
+        <get src="https://github.com/beast-dev/tracer/releases/download/v1.7.2/Tracer_v1.7.2.tgz" dest="lib/Tracer_v1.7.2.tgz" verbose="on" />
+        <untar src="lib/Tracer_v1.7.2.tgz" dest="lib/tracer" compression="gzip" />
     </target>
 
     <target name="clean">
