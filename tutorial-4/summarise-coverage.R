@@ -17,7 +17,7 @@ read_beast2_log <- function(filename, burn = 0, take_last = NA) {
 }
 
 get_comparison_record <- function(log_fp, summary_fp) {
-  post_samples <- read_beast2_log(log_fp)
+  post_samples <- read_beast2_log(log_fp, burn = 50)
   final_prev_ci <- post_samples |> pluck("TTHistorySizes") |> quantile(probs=c(0.025, 0.975)) |> as.numeric()
   sim_summary <- jsonlite::read_json(summary_fp)
   final_prev_true <- sim_summary |> pluck("final_prevalence") |> unlist()
