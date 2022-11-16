@@ -5,7 +5,11 @@ set.seed(1)
 random_sim_cmd <- function(sim_id, beast_exe, opts, epi_xml) {
   not_valid <- TRUE
   while (not_valid) {
-    mu <- 0.2 # TODO resolve hard coding
+    mu <- "config.xml" |>
+      read_xml() |>
+      xml_find_first("//simulation/mu") |>
+      xml_attr("value") |>
+      as.numeric()
     r_psi <- runif(n=1, min=0.1, max=0.2)
     r_omega <- runif(n=1, min=0.1, max=0.2)
     r_lambda <- runif(n=1, min = 0.1, max = 0.2) + (mu + r_psi + r_omega)
