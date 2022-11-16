@@ -1,0 +1,6 @@
+<configuration>
+  <simulation>
+    <duration value='40.0' />
+    <mu value='0.2' />
+  </simulation>
+</configuration>
