@@ -1,8 +1,9 @@
 #!/usr/bin/env sh
 
-Rscript run-simulations.R 5
+NUM_SIMS=10
+
+Rscript run-simulations.R $NUM_SIMS
 sh foo.txt
-Rscript make-beast-xml.R
-# Rscript run-mcmcs.R 5
-bash bar.txt
-Rscript summarise-coverage.R 5
+Rscript make-beast-xml.R $NUM_SIMS
+bash bar.txt $NUM_SIMS
+Rscript summarise-coverage.R $NUM_SIMS

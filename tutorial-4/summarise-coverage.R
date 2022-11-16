@@ -29,8 +29,8 @@ get_comparison_record <- function(log_fp, summary_fp) {
 }
 
 main <- function(args) {
-  ## num_sims <- as.integer(args[1])
-  num_sims <- 5
+  num_sims <- as.integer(args[1])
+  ## num_sims <- 5
   log_files <- sprintf("out/tutorial-4-id-%d-mcmc.log", seq.int(num_sims))
   summary_jsons <- sprintf("out/tutorial-4-id-%d-summary.json", seq.int(num_sims))
   plot_df <- map2(log_files, summary_jsons, get_comparison_record) |> bind_rows()
@@ -38,6 +38,7 @@ main <- function(args) {
   ## make_prevalence_plot(plot_df, prevalence_png)
 
 
+  print(plot_df)
   prev_gg <- ggplot() +
     geom_abline(intercept = 0, slope = 1) +
     geom_linerange(data  =plot_df, mapping = aes(x = prevalence, ymin = prevalence_lower, ymax = prevalence_upper))

@@ -4,11 +4,12 @@
   <param id="mu" spec="RealParameter" value="$(mu)"/>
   <param id="psi" spec="RealParameter" value="$(psi)"/>
   <param id="omega" spec="RealParameter" value="$(omega)"/>
+  <param id="maxTime" spec="RealParameter" value="$(duration)"/>
 
   <run spec="Simulator" nSims="1" >
 
     <simulate id="tree" spec="SimulatedTree" >
-      <trajectory id="trajectory" spec="StochasticTrajectory" maxTime="40.0" mustHave="Psi>10" >
+      <trajectory id="trajectory" spec="StochasticTrajectory" maxTime="@maxTime" mustHave="Psi&gt;10 &amp;&amp; Psi&lt;500" >
 
         <population id="X" spec="RealParameter" value="1" />
         <samplePopulation id="Psi" spec="RealParameter" value="0" />
