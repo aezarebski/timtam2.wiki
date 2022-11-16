@@ -1,12 +1,13 @@
 * Overview
 
 - [[./config.xml][config.xml]] :: contains global parameters
+- [[./make-beast-xml.R]] :: generates a bunch of XML files for MCMC
 
 * Road map
 
 - [X] Get a complete pipeline working
 - [ ] Move global variables to a configuration file
-  + [ ] Fix hard coded variables in =make-beast-xml.R=
+  + [X] Fix hard coded variables in =make-beast-xml.R=
   + [ ] Fix hard coded variables in =run-simulations.R=
 - [ ] Fix the hard coded value of μ so that it actually pulls in the correct value
 - [ ] Use sensible prior distributions when generating the simulation parameters

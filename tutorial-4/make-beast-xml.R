@@ -211,9 +211,17 @@ make_beast_xml <- function(output_xml, input_fasta, time_series_csv, xml_templat
   xml_set_attr(trait_node, attr = 'value', value = trait_val)
 
   mu_node <- xml_find_first(beast, "//distribution/mu")
-  xml_set_text(mu_node, value = "0.2") # TODO resolve hard coding
+  browser()
+  mu_val <- "config.xml" |>
+    read_xml() |>
+    xml_find_first("//simulation/mu") |>
+    xml_attr("value")
+  xml_set_text(mu_node, value = mu_val)
   origin_time_node <- xml_find_first(beast, "//distribution/originTime")
-  xml_set_text(origin_time_node, value = "40.0") # TODO resolve hard coding
+  sim_duration <- read_xml("config.xml") |>
+    xml_find_first("//simulation/duration") |>
+    xml_attr("value")
+  xml_set_text(origin_time_node, value = sim_duration)
 
   write_xml(beast, output_xml)
   beautify_xml(output_xml)
