@@ -1,0 +1,5 @@
+./lib/beast/bin/beast -seed 1 -overwrite -D 'simId=1,lambda=0.162911404389888,mu=0.0155607643420808,psi=0.0285377117409371,omega=0.0258901077276096' epidemic-simulation.xml
+./lib/beast/bin/beast -seed 1 -overwrite -D 'simId=2,lambda=0.193470523110591,mu=0.0290928269154392,psi=0.068650638947729,omega=0.0212999586365186' epidemic-simulation.xml
+./lib/beast/bin/beast -seed 1 -overwrite -D 'simId=3,lambda=0.126722066872753,mu=0.0447502683289349,psi=0.0112051299843006,omega=0.0444149161363021' epidemic-simulation.xml
+./lib/beast/bin/beast -seed 1 -overwrite -D 'simId=4,lambda=0.186969084572047,mu=0.0406314097018912,psi=0.0533872103923932,omega=0.063960924288258' epidemic-simulation.xml
+./lib/beast/bin/beast -seed 1 -overwrite -D 'simId=5,lambda=0.179423986072652,mu=0.019714926329907,psi=0.0751339851436205,omega=0.0470146986679174' epidemic-simulation.xml

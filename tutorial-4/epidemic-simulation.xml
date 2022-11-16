@@ -1,30 +1,38 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<beast version="2.0" namespace="master:master.model:master.steppers:master.conditions:master.postprocessors:master.outputs">
-    <run spec="InheritanceTrajectory" samplePopulationSizes="true" simulationTime="40.0" seed="2">
-        <model spec="Model" id="model">
-            <population spec="Population" id="S" populationName="S" />
-            <population spec="Population" id="I" populationName="I" />
-            <populationType spec="PopulationType" typeName="R" dim="3" id="R" />
-            <reaction spec="Reaction" reactionName="Infection" rate="0.0001">
-                S + I -&gt; 2I
-            </reaction>
-            <reaction spec="Reaction" reactionName="Recovery" rate="0.1">
-                I -&gt; R[0]
-            </reaction>
-            <reaction spec="Reaction" reactionName="Sampling" rate="0.00:0.0,0.02:20.0">
-                I -&gt; R[1]
-            </reaction>
-            <reaction spec="Reaction" reactionName="Occurrence" rate="0.08">
-                I -&gt; R[2]
-            </reaction>
-        </model>
-        <initialState spec="InitState">
-            <populationSize spec="PopulationSize" population="@S" size="4999" />
-            <lineageSeed spec="Individual" population="@I" />
-        </initialState>
-        <lineageEndCondition spec="LineageEndCondition" nLineages="0" />
+<beast version='2.0' namespace='beast.base.inference.parameter:beast.base.inference:remaster'>
 
-        <output spec="NexusOutput" fileName="tutorial-4-simulation-output.nexus" />
-        <output spec="JsonOutput" fileName="tutorial-4-simulation-output.json" />
-    </run>
+  <param id="lambda" spec="RealParameter" value="$(lambda)"/>
+  <param id="mu" spec="RealParameter" value="$(mu)"/>
+  <param id="psi" spec="RealParameter" value="$(psi)"/>
+  <param id="omega" spec="RealParameter" value="$(omega)"/>
+
+  <run spec="Simulator" nSims="1" >
+
+    <simulate id="tree" spec="SimulatedTree" >
+      <trajectory id="trajectory" spec="StochasticTrajectory" maxTime="40.0" mustHave="Psi>10" >
+
+        <population id="X" spec="RealParameter" value="1" />
+        <samplePopulation id="Psi" spec="RealParameter" value="0" />
+        <population id="Omega" spec="RealParameter" value="0" />
+        <population id="Mu" spec="RealParameter" value="0" />
+
+        <reaction spec="Reaction" rate="@lambda" >X -> 2X</reaction>
+        <reaction spec="Reaction" rate="@mu" >X -> Mu</reaction>
+        <reaction spec="Reaction" rate="@psi" >X -> Psi</reaction>
+        <reaction spec="Reaction" rate="@omega" >X -> Omega</reaction>
+
+      </trajectory>
+    </simulate>
+
+    <logger fileName="out/tutorial-4-simulation-$(simId)-output.tree" mode="tree">
+      <log spec="TypedTreeLogger" tree="@tree" />
+    </logger>
+
+    <logger fileName="out/tutorial-4-simulation-$(simId)-output.log" >
+      <log idref="lambda" />
+      <log idref="mu" />
+      <log idref="psi" />
+      <log idref="omega" />
+      <log idref="trajectory" />
+    </logger>
+  </run>
 </beast>

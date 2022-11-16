@@ -1,56 +1,120 @@
-<project name="timtam-tutorial-3"
-         default="setup"
-         basedir=".">
+<?xml version="1.0"?>
+<project name="cogsworth" basedir=".">
+  <description>
+         _________________________________________________________________________
+        |                                                                         |
+        |          __________  ____________       ______  ____  ________  __      |
+        |         / ____/ __ \/ ____/ ___/ |     / / __ \/ __ \/_  __/ / / /      |
+        |        / /   / / / / / __ \__ \| | /| / / / / / /_/ / / / / /_/ /       |
+        |       / /___/ /_/ / /_/ /___/ /| |/ |/ / /_/ / _, _/ / / / __  /        |
+        |       \____/\____/\____//____/ |__/|__/\____/_/ |_| /_/ /_/ /_/         |
+        |                                                                         |
+        |                                                                         |
+        | The COGSWORTHv1.1 build script contains some useful tasks for working   |
+        | with BEAST.                                                             |
+        |                                                                         |
+        | Usage                                                                   |
+        | -----                                                                   |
+        |                                                                         |
+        | To run the MCMC analysis in demo.xml                                    |
+        |                                                                         |
+        | $ ant -DbeastXML=demo.xml mcmc                                          |
+        |                                                                         |
+        | There are some targets to fetch JAR files, for example                  |
+        |                                                                         |
+        | $ ant get-beast2.6.7                                                    |
+        |                                                                         |
+        | To start tracer there is                                                |
+        |                                                                         |
+        | $ ant tracer                                                            |
+        |                                                                         |
+        | To print this help message and get a full list of available tasks       |
+        |                                                                         |
+        | $ ant -p                                                                |
+        |                                                                         |
+        | Libraries                                                               |
+        | ---------                                                               |
+        |                                                                         |
+        | This script assumes there is a directory called lib containing some of  |
+        | the following JAR files:                                                |
+        |                                                                         |
+        | - beast.jar from https://github.com/CompEvol/beast2/releases            |
+        | - DensiTree.v2.2.7.jar from                                             |
+        |   https://www.cs.auckland.ac.nz/~remco/DensiTree/                       |
+        | - figtree.jar from https://github.com/rambaut/figtree/releases          |
+        | - tracer.jar from https://github.com/beast-dev/tracer/releases          |
+        |                                                                         |
+        | there are some functions to assist in downloading these JAR files such  |
+        | as get-beast2.6.7. You only need the JAR files for the programs that    |
+        | you want to run. The ant manual may be helpful for understanding and    |
+        | extending this script                                                   |
+        |                                                                         |
+        | - https://ant.apache.org/manual/index.html                              |
+        |                                                                         |
+        |_________________________________________________________________________|
+    </description>
+  <path id="classpath">
+    <fileset dir="lib" includes="**/*.jar"/>
+  </path>
 
-    <path id="classpath">
-        <fileset dir="lib"
-                 includes="**/*.jar" />
-    </path>
+  <target name="beauti2.7.1">
+      <exec executable="sh">
+          <arg path="lib/beast/bin/beauti" />
+      </exec>
+  </target>
 
-    <target name="simulate">
-        <echo>Running the MASTER simulation...</echo>
-        <java fork="true"
-              classname="beast.app.beastapp.BeastMain">
-            <classpath>
-                <path refid="classpath" />
-            </classpath>
-            <arg path="epidemic-simulation.xml" />
-        </java>
-    </target>
+  <target name="simulate">
+      <exec executable="sh">
+          <arg path="lib/beast/bin/beast" />
+          <arg line="-seed 1" />
+          <arg line="-overwrite" />
+          <arg line="-D 'simId=1,lambda=0.185,mu=0.046,psi=0.008,omega=0.046'" />
+          <arg path="epidemic-simulation.xml"/>
+      </exec>
+  </target>
 
-    <target name="pre-process-simulated-data">
-        <echo>Plotting the simulation data...</echo>
-        <exec executable="Rscript">
-            <arg path="pre-processing.R" />
-        </exec>
-        <exec executable="Rscript">
-            <arg path="print-disaster-data.R" />
-        </exec>
-    </target>
+  <target name="mcmc2.7.1">
+      <echo>Running the MCMC sampler...</echo>
+      <exec executable="sh">
+          <arg path="lib/beast/bin/beast" />
+          <arg line="-seed 1" />
+          <arg line="-overwrite" />
+          <arg path="${beastXML}"/>
+      </exec>
+  </target>
 
-    <target name="setup" depends="simulate,pre-process-simulated-data" />
+  <target name="mcmc-keep-going">
+    <java fork="true" classname="beast.app.beastapp.BeastMain">
+      <classpath>
+        <path refid="classpath"/>
+      </classpath>
+      <arg line="-seed 1 -resume"/>
+      <arg path="${beastXML}"/>
+    </java>
+  </target>
+  <target name="clean">
+      <delete file="fake.txt" />
+  </target>
 
-    <target name="mcmc">
-        <echo>Running the MCMC sampler...</echo>
-        <java fork="true"
-              classname="beast.app.beastapp.BeastMain">
-            <classpath>
-                <path refid="classpath" />
-            </classpath>
-            <arg path="fleeeeeeeb.xml" />
-        </java>
-    </target>
+  <target name="tracer">
+    <java fork="true" jar="lib/tracer/lib/tracer.jar">
+    </java>
+  </target>
 
-    <target name="clean">
-        <delete file="aggregated-occurrences.csv" />
-        <delete file="sample-sequences.fasta" />
-        <delete file="tutorial-4-simulation-output.nexus" />
-        <delete file="tutorial-4-simulation-output.json" />
-        <delete file="tutorial-4-simulation-trajectory.png" />
-        <delete file="tutorial-4-marginals.png" />
-        <delete file="tutorial-4-occurrence-counts.png" />
-        <delete file="tutorial-4-prevalence.png" />
-        <delete file="tutorial-4-sequence-counts.png" />
-        <delete file="tutorial-4-simulation-trajectory.png" />
-    </target>
+  <target name="get-tracer1.7.2">
+    <mkdir dir="lib" />
+    <get src="https://github.com/beast-dev/tracer/releases/download/v1.7.2/Tracer_v1.7.2.tgz" dest="lib/Tracer_v1.7.2.tgz" verbose="on" />
+    <untar src="lib/Tracer_v1.7.2.tgz" dest="lib/tracer" compression="gzip" />
+  </target>
+
+  <target name="get-beast2.7.1">
+    <mkdir dir="lib" />
+    <get src="https://github.com/CompEvol/beast2/releases/download/v2.7.1/BEAST.v2.7.1.Linux.x86.tgz" dest="lib/BEAST.v2.7.1.Linux.x86.tgz" verbose="on" />
+    <untar src="lib/BEAST.v2.7.1.Linux.x86.tgz" dest="lib/" compression="gzip" />
+    <chmod file="lib/beast/bin/beast" perm="750"/>
+    <chmod file="lib/beast/bin/beauti" perm="750"/>
+    <chmod file="lib/beast/jre/bin/java" perm="750"/>
+  </target>
+
+  <target name="setuplib" depends="get-beast2.7.1,get-tracer1.7.2" />
 </project>
