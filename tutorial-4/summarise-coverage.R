@@ -18,6 +18,16 @@ read_beast2_log <- function(filename, burn = 0, take_last = NA) {
 }
 
 get_comparison_record <- function(log_fp, summary_fp) {
+  if (!file.exists(log_fp)) {
+    return(data.frame(
+      prevalence = NA,
+      prevalence_lower = NA,
+      prevalence_upper = NA,
+      min_ess = 0,
+      log_size = 0,
+      log_file = log_fp
+    ))
+  }
   post_samples <- read_beast2_log(log_fp, burn = 50) |>
     select(-Sample, -clockRate)
   if (nrow(post_samples) < 100) {
@@ -36,6 +46,7 @@ get_comparison_record <- function(log_fp, summary_fp) {
     prevalence_lower = final_prev_ci[1],
     prevalence_upper = final_prev_ci[2],
     min_ess = min(effectiveSize(post_mcmc)),
+    log_size = nrow(post_samples),
     log_file = log_fp
   )
 }
@@ -63,8 +74,7 @@ make_prevalence_plot <- function(plot_df, prevalence_png) {
 
 main <- function(args) {
   num_sims <- as.integer(args[1])
-  ## num_sims <- 10
-  log_files <- sprintf("out/tutorial-4-id-%d-mcmc.log", seq.int(num_sims))
+  log_files <- sprintf("out/tutorial-4-id-%d-r0-mcmc.log", seq.int(num_sims))
   summary_jsons <-
     sprintf("out/tutorial-4-id-%d-summary.json", seq.int(num_sims))
   plot_df <- map2(log_files, summary_jsons, get_comparison_record) |>
@@ -81,7 +91,6 @@ main <- function(args) {
   print("The number of times a successful run contained the prevalence...")
   with(
     data = filter(plot_df, min_ess > required_ess),
-    ## data = plot_df,
     expr = {
       (prevalence_upper > prevalence) & (prevalence > prevalence_lower)
     }) |>

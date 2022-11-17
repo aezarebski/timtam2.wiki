@@ -7,7 +7,7 @@ pids=()
 for i in $(seq 1 $1)
 do
     echo $i
-    ./lib/beast/bin/beast -seed 1 -overwrite out/tutorial-4-id-$i.xml & pids+=($!)
+    ./lib/beast/bin/beast -seed 1 -overwrite out/tutorial-4-id-$i-r0.xml & pids+=($!)
 done
 
 wait "${pids[@]}"

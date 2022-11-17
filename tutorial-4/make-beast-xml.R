@@ -25,7 +25,6 @@ my_colours <- list(
   )
 )
 
-
 ## _____________________________________________________________________________
 
 make_trajectory_plot <- function(sim_data, summary_json, trajectory_png) {
@@ -182,7 +181,8 @@ beautify_xml <- function(x) {
 
 ## _____________________________________________________________________________
 
-make_beast_xml <- function(output_xml, input_fasta, time_series_csv, xml_template) {
+make_beast_xml <- function(output_xml, input_fasta,
+                           time_series_csv, xml_template) {
   beast <- read_xml(xml_template)
   data_node <- xml_find_first(beast, "//data")
   msa <- read.FASTA(input_fasta)
@@ -190,7 +190,9 @@ make_beast_xml <- function(output_xml, input_fasta, time_series_csv, xml_templat
     leaf_name <- names(msa[ix])
     leaf_seq <- str_flatten(as.character(msa)[[ix]])
     seq_node <- read_xml("<sequence spec='beast.base.evolution.alignment.Sequence' totalcount='4'></sequence>")
-    xml_set_attr(seq_node, attr = 'id', value = str_flatten(c("seq_", leaf_name)))
+    xml_set_attr(
+      seq_node, attr = 'id', value = str_flatten(c("seq_", leaf_name))
+    )
     xml_set_attr(seq_node, attr = 'taxon', value = leaf_name)
     xml_set_attr(seq_node, attr = 'value', value = leaf_seq)
     xml_add_child(data_node, seq_node)
@@ -210,12 +212,13 @@ make_beast_xml <- function(output_xml, input_fasta, time_series_csv, xml_templat
   )
   xml_set_attr(trait_node, attr = 'value', value = trait_val)
 
-  mu_node <- xml_find_first(beast, "//distribution/mu")
-  mu_val <- "config.xml" |>
+  sigma_node <- xml_find_first(beast, "//distribution/sigma")
+  sigma_val <- "config.xml" |>
     read_xml() |>
-    xml_find_first("//simulation/mu") |>
+    xml_find_first("//simulation/netRemovalRate") |>
     xml_attr("value")
-  xml_set_text(mu_node, value = mu_val)
+  xml_set_text(sigma_node, value = sigma_val)
+
   origin_time_node <- xml_find_first(beast, "//distribution/originTime")
   sim_duration <- read_xml("config.xml") |>
     xml_find_first("//simulation/duration") |>
@@ -237,22 +240,23 @@ make_beast_xml <- function(output_xml, input_fasta, time_series_csv, xml_templat
 
 seq_length <- 1000
 seq_rate <- 1e-3
-xml_template <- "timtam-empty.xml"
+xml_template <- "timtam-r0-empty.xml"
 
 args <- commandArgs(trailingOnly = TRUE)
 num_sims <- as.integer(args[1])
 
-for (sim_id in 1:num_sims) {
+for (sim_id in seq.int(num_sims)) {
   sim_traj <- sprintf("out/tutorial-4-simulation-%d-output.log", sim_id)
   trajectory_png <- sprintf("out/tutorial-4-id-%d-trajectory.png", sim_id)
   input_nexus <- sprintf("out/tutorial-4-simulation-%d-output.tree", sim_id)
   output_fasta <- sprintf("out/tutorial-4-id-%d-sequences.fasta", sim_id)
   output_csv <- sprintf("out/tutorial-4-id-%d-time-series.csv", sim_id)
-  output_xml <- sprintf("out/tutorial-4-id-%d.xml", sim_id)
+  output_xml <- sprintf("out/tutorial-4-id-%d-r0.xml", sim_id)
   summary_json <- sprintf("out/tutorial-4-id-%d-summary.json", sim_id)
 
   generate_msa_and_figures(
-    sim_traj, summary_json, trajectory_png, seq_length, seq_rate, input_nexus, output_fasta, output_csv
+    sim_traj, summary_json, trajectory_png, seq_length, seq_rate, input_nexus,
+    output_fasta, output_csv
   )
   make_beast_xml(output_xml, output_fasta, output_csv, xml_template)
 }
