@@ -211,7 +211,6 @@ make_beast_xml <- function(output_xml, input_fasta, time_series_csv, xml_templat
   xml_set_attr(trait_node, attr = 'value', value = trait_val)
 
   mu_node <- xml_find_first(beast, "//distribution/mu")
-  browser()
   mu_val <- "config.xml" |>
     read_xml() |>
     xml_find_first("//simulation/mu") |>
@@ -222,6 +221,12 @@ make_beast_xml <- function(output_xml, input_fasta, time_series_csv, xml_templat
     xml_find_first("//simulation/duration") |>
     xml_attr("value")
   xml_set_text(origin_time_node, value = sim_duration)
+  init_tree_node <- xml_find_first(beast, "//init[@spec='RandomTree']")
+  xml_set_attr(
+    init_tree_node,
+    attr = 'rootHeight',
+    value = as.character(as.numeric(sim_duration) - 0.1)
+  )
 
   write_xml(beast, output_xml)
   beautify_xml(output_xml)

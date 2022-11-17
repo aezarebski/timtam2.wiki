@@ -10,7 +10,8 @@
   + [X] Fix hard coded variables in =make-beast-xml.R=
   + [X] Fix hard coded variables in =run-simulations.R=
 - [X] Fix the hard coded value of μ so that it actually pulls in the correct value
-- [ ] Ensure the epidemic doesn't go extinct in the simulation
+- [X] Ensure the epidemic doesn't go extinct in the simulation
+- [X] Ensure that the starting tree is consistent with the data
 - [ ] Use sensible prior distributions when generating the simulation parameters
 - [ ] Ensure that the analysis and the simulations use the same priors
 - [ ] Clean up the file structure to avoid complexity in which files to run
