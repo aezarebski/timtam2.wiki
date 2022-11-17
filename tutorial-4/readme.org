@@ -15,5 +15,6 @@
 - [ ] Use sensible prior distributions when generating the simulation parameters
 - [ ] Ensure that the analysis and the simulations use the same priors
 - [ ] Clean up the file structure to avoid complexity in which files to run
-- [ ] Include basic quality checks on the MCMC results before including them in the summary
+- [X] Include basic quality checks on the MCMC results before including them in the summary
+- [ ] Record additional diagnostics for deep diving into poor runs
 - [ ] Extend the summary to include the reproduction number

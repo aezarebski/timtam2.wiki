@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 
-NUM_SIMS=10
+NUM_SIMS=20
 
 Rscript run-simulations.R $NUM_SIMS
 sh foo.txt
