@@ -12,9 +12,11 @@
 - [X] Fix the hard coded value of μ so that it actually pulls in the correct value
 - [X] Ensure the epidemic doesn't go extinct in the simulation
 - [X] Ensure that the starting tree is consistent with the data
+- [X] Include basic quality checks on the MCMC results before including them in the summary
+- [ ] Switch this to use the R-naught parameterisation.
+- [ ] Extend the summary to include the reproduction number
 - [ ] Use sensible prior distributions when generating the simulation parameters
 - [ ] Ensure that the analysis and the simulations use the same priors
 - [ ] Clean up the file structure to avoid complexity in which files to run
-- [X] Include basic quality checks on the MCMC results before including them in the summary
 - [ ] Record additional diagnostics for deep diving into poor runs
-- [ ] Extend the summary to include the reproduction number
+- [ ] Work out how to run a *big* number of simulations

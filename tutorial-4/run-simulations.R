@@ -36,14 +36,10 @@ main <- function(args) {
     sim_cmd <- random_sim_cmd(ix, "./lib/beast/bin/beast", "-seed 1 -overwrite", "epidemic-simulation.xml")
     all_cmds[ix] <- sim_cmd
   }
-  writeLines(text=all_cmds, con="foo.txt")
+  writeLines(text=all_cmds, con="run-simulations.sh")
 }
 
 if (!interactive()) {
   args <- commandArgs(trailingOnly = TRUE)
   main(args)
-} else {
-  for (ix in 1:3) {
-    print(random_sim_cmd(ix, "./lib/beast/bin/beast", "-seed 1 -overwrite", "epidemic-simulation.xml"))
-  }
 }
