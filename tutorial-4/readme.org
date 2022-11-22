@@ -19,7 +19,8 @@
 - [X] Clean up the file structure to avoid complexity in which files to run
 - [X] Include a recording of the dataset size resulting from each simulation
 - [X] Extend the summary to include the reproduction number
+- [ ] Create an upper and lower bound on sim numbers to make it easier to run batches
 - [ ] Tweak the parameters to ensure there is a wide range of prevalence values
 - [X] Use sensible prior distributions when generating the simulation parameters
-- [ ] Work out how to run a *big* number of simulations
+- [X] Work out how to run a *big* number of simulations
 - [ ] Ensure that the analysis and the simulations use the same priors
