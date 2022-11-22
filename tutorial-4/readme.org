@@ -1,7 +1,9 @@
 * Overview
 
+- [[./main.sh]] :: coordinates the whole thing.
 - [[./config.xml][config.xml]] :: contains global parameters
 - [[./make-beast-xml.R]] :: generates a bunch of XML files for MCMC
+- [[./summarise-coverage.R]] :: generates the summary figures.
 
 * Road map
 
@@ -15,9 +17,9 @@
 - [X] Include basic quality checks on the MCMC results before including them in the summary
 - [X] Switch this to use the R-naught parameterisation.
 - [X] Clean up the file structure to avoid complexity in which files to run
-- [ ] Include a recording of the dataset size resulting from each simulation
+- [X] Include a recording of the dataset size resulting from each simulation
+- [X] Extend the summary to include the reproduction number
 - [ ] Tweak the parameters to ensure there is a wide range of prevalence values
-- [ ] Extend the summary to include the reproduction number
-- [ ] Use sensible prior distributions when generating the simulation parameters
+- [X] Use sensible prior distributions when generating the simulation parameters
 - [ ] Work out how to run a *big* number of simulations
 - [ ] Ensure that the analysis and the simulations use the same priors

@@ -34,14 +34,14 @@ make_trajectory_plot <- function(sim_data, summary_json, trajectory_png) {
     noLongerInfectious = sim_data$psi + sim_data$mu + sim_data$omega
   ) %>% melt(id.vars = "time")
 
-  final_prev <- plot_traj_df |>
-    filter(variable == "infectious") |>
-    tail(1) |>
-    pluck("value")
-  jsonlite::write_json(
-              x = list(final_prevalence = final_prev),
-              path = summary_json
-            )
+  write_json(
+    x = list(
+      final_prevalence = tail(sim_data$x, 1),
+      total_sequences = tail(sim_data$psi, 1),
+      total_occurrences = tail(sim_data$omega, 1)
+    ),
+    path = summary_json
+  )
 
   gg_traj <- ggplot() +
     geom_line(
@@ -243,7 +243,7 @@ seq_rate <- 1e-3
 xml_template <- "timtam-r0-empty.xml"
 
 args <- commandArgs(trailingOnly = TRUE)
-num_sims <- as.integer(args[1])
+num_sims <- ifelse(length(args) > 0, as.integer(args[1]), 5)
 
 for (sim_id in seq.int(num_sims)) {
   sim_traj <- sprintf("out/tutorial-4-simulation-%d-output.log", sim_id)

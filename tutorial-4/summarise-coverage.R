@@ -17,15 +17,24 @@ read_beast2_log <- function(filename, burn = 0, take_last = NA) {
   }
 }
 
-get_comparison_record <- function(log_fp, summary_fp) {
+ci_from_samples <- function(x) {
+  as.numeric(quantile(x, probs=c(0.025, 0.975)))
+}
+
+get_comparison_record <- function(log_fp, summary_fp, sim_fp) {
   if (!file.exists(log_fp)) {
     return(data.frame(
+      r0 = NA,
+      r0_lower = NA,
+      r0_upper = NA,
       prevalence = NA,
       prevalence_lower = NA,
       prevalence_upper = NA,
       min_ess = 0,
       log_size = 0,
-      log_file = log_fp
+      log_file = log_fp,
+      total_sequences = NA,
+      total_occurrences = NA
     ))
   }
   post_samples <- read_beast2_log(log_fp, burn = 50) |>
@@ -35,19 +44,30 @@ get_comparison_record <- function(log_fp, summary_fp) {
       select(-Sample, -clockRate)
   }
   post_mcmc <- as.mcmc(post_samples)
+
   final_prev_ci <- post_samples |>
     pluck("TTHistorySizes") |>
-    quantile(probs=c(0.025, 0.975)) |>
-    as.numeric()
+    ci_from_samples()
   sim_summary <- jsonlite::read_json(summary_fp)
   final_prev_true <- sim_summary |> pluck("final_prevalence") |> unlist()
+
+  r0_ci <- post_samples |>
+    pluck("TTR0") |>
+    ci_from_samples()
+  sim_params <- jsonlite::read_json(sim_fp)
+
   data.frame(
+    r0 = sim_params$r0,
+    r0_lower = r0_ci[1],
+    r0_upper = r0_ci[2],
     prevalence = final_prev_true,
     prevalence_lower = final_prev_ci[1],
     prevalence_upper = final_prev_ci[2],
     min_ess = min(effectiveSize(post_mcmc)),
     log_size = nrow(post_samples),
-    log_file = log_fp
+    log_file = log_fp,
+    total_sequences = sim_summary$total_sequences[[1]],
+    total_occurrences = sim_summary$total_occurrences[[1]]
   )
 }
 
@@ -72,14 +92,39 @@ make_prevalence_plot <- function(plot_df, prevalence_png) {
          units = "cm")
 }
 
+make_r0_plot <- function(plot_df, r0_png) {
+  prev_gg <- ggplot() +
+    geom_abline(intercept = 0, slope = 1) +
+    geom_linerange(
+      data = plot_df,
+      mapping = aes(
+        x = r0,
+        ymin = r0_lower,
+        ymax = r0_upper)
+    ) +
+    labs(x = "R-naught", y = "Estimated R-naught")
+
+  ggsave(filename = r0_png,
+         plot = prev_gg,
+         height = 10.5, width = 14.8,
+         ## A5 height = 14.8, width = 21.0,
+         ## A6 height = 10.5, width = 14.8,
+         ## A7 height = 7.4, width = 10.5,
+         units = "cm")
+}
+
 main <- function(args) {
   num_sims <- as.integer(args[1])
   log_files <- sprintf("out/tutorial-4-id-%d-r0-mcmc.log", seq.int(num_sims))
   summary_jsons <-
     sprintf("out/tutorial-4-id-%d-summary.json", seq.int(num_sims))
-  plot_df <- map2(log_files, summary_jsons, get_comparison_record) |>
+  sim_param_jsons <-
+    sprintf("out/tutorial-4-id-%d-simulation.json", seq.int(num_sims))
+  plot_df <- pmap(list(log_files, summary_jsons, sim_param_jsons),
+                  get_comparison_record) |>
     bind_rows()
   prevalence_png <- "out/tutorial-4-prevalence-estimate-summary.png"
+  r0_png <- "out/tutorial-4-r0-estimate-summary.png"
   summary_csv <- "out/tutorial-4-estimate-summary.csv"
   required_ess <- 10
   write.table(x = plot_df,
@@ -92,12 +137,21 @@ main <- function(args) {
   with(
     data = filter(plot_df, min_ess > required_ess),
     expr = {
-      (prevalence_upper > prevalence) & (prevalence > prevalence_lower)
-    }) |>
-    table() |>
-    print()
+      ((prevalence_upper > prevalence) & (prevalence > prevalence_lower)) |>
+        table() |>
+        print()
+    })
+  print("The number of times a successful run contained the reproduction number...")
+  with(
+    data = filter(plot_df, min_ess > required_ess),
+    expr = {
+      ((r0_upper > r0) & (r0 > r0_lower)) |>
+        table() |>
+        print()
+    })
 
   make_prevalence_plot(filter(plot_df, min_ess > required_ess), prevalence_png)
+  make_r0_plot(filter(plot_df, min_ess > required_ess), r0_png)
 }
 
 if (!interactive()) {

@@ -38,7 +38,7 @@ name="alignment">
             </tree>
             <parameter id="clockRate.c:sample-sequences" spec="parameter.RealParameter" lower="0.0" name="stateNode">0.001</parameter>
             <stateNode id="TTHistorySizes.t:sample-sequences" spec="parameter.IntegerParameter">2000</stateNode>
-            <parameter id="TTR0.t:sample-sequences" spec="parameter.RealParameter" lower="0.0" name="stateNode">1.85</parameter>
+            <parameter id="TTR0.t:sample-sequences" spec="parameter.RealParameter" lower="0.0" upper="6.0" name="stateNode">1.85</parameter>
             <parameter id="TTPropPsi.t:sample-sequences" spec="parameter.RealParameter" lower="0.0" name="stateNode" upper="1.0">0.1</parameter>
             <parameter id="TTPropTS.t:sample-sequences" spec="parameter.RealParameter" lower="0.0" name="stateNode" upper="1.0">0.4</parameter>
         </state>
