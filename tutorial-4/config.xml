@@ -1,6 +1,6 @@
 <configuration>
   <simulation>
-    <duration value='50.0' />
+    <duration value='60.0' />
     <netRemovalRate value='0.2' />
   </simulation>
 </configuration>
