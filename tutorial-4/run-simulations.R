@@ -1,7 +1,6 @@
 library(stringr)
 library(xml2)
 library(jsonlite)
-set.seed(1)
 
 random_sim_cmd <- function(sim_id, beast_exe, opts, epi_xml, out_json) {
   not_valid <- TRUE
@@ -54,9 +53,11 @@ random_sim_cmd <- function(sim_id, beast_exe, opts, epi_xml, out_json) {
 }
 
 main <- function(args) {
-  num_sims <- as.integer(args[1])
+  from_sim_num <- as.integer(args[1])
+  to_sim_num <- as.integer(args[2])
+  set.seed(from_sim_num)
   all_cmds <- sapply(
-    seq.int(num_sims),
+    seq.int(from_sim_num, to_sim_num),
     function(ix) {
       random_sim_cmd(
         ix,

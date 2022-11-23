@@ -1,9 +1,17 @@
 #!/usr/bin/env sh
 
-NUM_SIMS=10
+# FROM_SIM_NUM=1
+# TO_SIM_NUM=10
 
-Rscript run-simulations.R $NUM_SIMS
+# FROM_SIM_NUM=11
+# TO_SIM_NUM=20
+
+FROM_SIM_NUM=21
+TO_SIM_NUM=30
+
+Rscript run-simulations.R $FROM_SIM_NUM $TO_SIM_NUM
 sh run-simulations.sh
-Rscript make-beast-xml.R $NUM_SIMS
-bash run-mcmc.sh $NUM_SIMS
-Rscript summarise-coverage.R $NUM_SIMS
+Rscript make-beast-xml.R $FROM_SIM_NUM $TO_SIM_NUM
+bash run-mcmc.sh $FROM_SIM_NUM $TO_SIM_NUM
+
+# Rscript summarise-coverage.R

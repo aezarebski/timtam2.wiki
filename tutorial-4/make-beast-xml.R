@@ -243,9 +243,15 @@ seq_rate <- 1e-3
 xml_template <- "timtam-r0-empty.xml"
 
 args <- commandArgs(trailingOnly = TRUE)
-num_sims <- ifelse(length(args) > 0, as.integer(args[1]), 5)
+if (length(args) > 0) {
+   from_sim_num <- as.integer(args[1])
+   to_sim_num <- as.integer(args[2])
+} else {
+  from_sim_num <- 1
+  to_sim_num <- 5
+}
 
-for (sim_id in seq.int(num_sims)) {
+for (sim_id in seq.int(from_sim_num, to_sim_num)) {
   sim_traj <- sprintf("out/tutorial-4-simulation-%d-output.log", sim_id)
   trajectory_png <- sprintf("out/tutorial-4-id-%d-trajectory.png", sim_id)
   input_nexus <- sprintf("out/tutorial-4-simulation-%d-output.tree", sim_id)

@@ -82,7 +82,7 @@ make_prevalence_plot <- function(plot_df, prevalence_png) {
         ymax = prevalence_upper)
     ) +
     labs(x = "Prevalence", y = "Estimated prevalence")
-
+  message(sprintf("writing plot with %d results to %s", nrow(plot_df), prevalence_png))
   ggsave(filename = prevalence_png,
          plot = prev_gg,
          height = 10.5, width = 14.8,
@@ -113,15 +113,34 @@ make_r0_plot <- function(plot_df, r0_png) {
          units = "cm")
 }
 
+#' Get the filepaths for the various results of other computations.
+get_computation_filepaths <- function() {
+  log_files <- list.files(
+    path = "out",
+    pattern = "tutorial-4-id-[0-9]+-r0-mcmc.log",
+    full.names = TRUE
+  )
+  summary_jsons <- list.files(
+    path = "out",
+    pattern = "tutorial-4-id-[0-9]+-summary.json",
+    full.names = TRUE
+  )
+  sim_param_jsons <- list.files(
+    path = "out",
+    pattern = "tutorial-4-id-[0-9]+-simulation.json",
+    full.names = TRUE
+  )
+  if (length(log_files) != length(summary_jsons) |
+      length(summary_jsons) != length(sim_param_jsons)) {
+    stop("Could not find correct files.")
+  }
+  list(log_files, summary_jsons, sim_param_jsons)
+}
+
 main <- function(args) {
-  num_sims <- as.integer(args[1])
-  log_files <- sprintf("out/tutorial-4-id-%d-r0-mcmc.log", seq.int(num_sims))
-  summary_jsons <-
-    sprintf("out/tutorial-4-id-%d-summary.json", seq.int(num_sims))
-  sim_param_jsons <-
-    sprintf("out/tutorial-4-id-%d-simulation.json", seq.int(num_sims))
-  plot_df <- pmap(list(log_files, summary_jsons, sim_param_jsons),
-                  get_comparison_record) |>
+  plot_df <-
+    get_computation_filepaths() |>
+    pmap(get_comparison_record) |>
     bind_rows()
   prevalence_png <- "out/tutorial-4-prevalence-estimate-summary.png"
   r0_png <- "out/tutorial-4-r0-estimate-summary.png"
