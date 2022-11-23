@@ -26,3 +26,4 @@
 - [ ] Ensure that the analysis and the simulations use the same priors
 - [ ] Ensure all of the ESS meet the standard 200 threshold
 - [ ] Use a sensible starting tree to speed up the inference
+- [ ] Make the figures consistent with the figures in the other tutorials
