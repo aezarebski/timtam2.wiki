@@ -2,8 +2,8 @@
 
 - [[./main.sh]] :: coordinates the whole thing.
 - [[./config.xml][config.xml]] :: contains global parameters
-- [[./make-beast-xml.R]] :: generates a bunch of XML files for MCMC
 - [[./summarise-coverage.R]] :: generates the summary figures.
+- [[./make-beast-xml.R]] :: generates a bunch of XML files for MCMC
 
 * Road map
 
@@ -19,8 +19,10 @@
 - [X] Clean up the file structure to avoid complexity in which files to run
 - [X] Include a recording of the dataset size resulting from each simulation
 - [X] Extend the summary to include the reproduction number
-- [ ] Create an upper and lower bound on sim numbers to make it easier to run batches
+- [X] Create an upper and lower bound on sim numbers to make it easier to run batches
 - [ ] Tweak the parameters to ensure there is a wide range of prevalence values
 - [X] Use sensible prior distributions when generating the simulation parameters
 - [X] Work out how to run a *big* number of simulations
 - [ ] Ensure that the analysis and the simulations use the same priors
+- [ ] Ensure all of the ESS meet the standard 200 threshold
+- [ ] Use a sensible starting tree to speed up the inference
