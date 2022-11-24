@@ -130,11 +130,23 @@ get_computation_filepaths <- function() {
     pattern = "tutorial-4-id-[0-9]+-simulation.json",
     full.names = TRUE
   )
-  if (length(log_files) != length(summary_jsons) |
+
+  ## Because we run all the simulations before carrying out the logging we only
+  ## expect to have log files for a subset of the simulations.
+  num_log_files <- length(log_files)
+  if (num_log_files >= length(summary_jsons) |
       length(summary_jsons) != length(sim_param_jsons)) {
     stop("Could not find correct files.")
   }
-  list(log_files, summary_jsons, sim_param_jsons)
+
+  ## We need to extract just the simulation files relevant to the log files we
+  ## have.
+  my_pattern <- log_files |>
+    str_extract(pattern = "id-[0-9]+-") |>
+    str_flatten(collapse="|")
+  sj_mask <- summary_jsons |> str_detect(pattern = my_pattern)
+  spj_mask <- sim_param_jsons |> str_detect(pattern = my_pattern)
+  list(log_files,summary_jsons[sj_mask],sim_param_jsons[spj_mask])
 }
 
 main <- function(args) {
