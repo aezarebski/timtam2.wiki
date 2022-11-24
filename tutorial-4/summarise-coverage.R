@@ -95,6 +95,8 @@ make_prevalence_plot <- function(plot_df, prevalence_png) {
         y = prevalence_point
       )
     ) +
+    scale_y_log10() +
+    scale_x_log10() +
     labs(x = "Prevalence", y = "Estimated prevalence") +
     theme_bw()
   ggsave(filename = prevalence_png,
