@@ -68,7 +68,7 @@ main <- function(args) {
       )
     }
   )
-  writeLines(text=all_cmds, con="run-simulations.sh")
+  writeLines(text=all_cmds, con=sprintf("run-simulations-%d.sh", from_sim_num))
 }
 
 if (!interactive()) {
