@@ -18,7 +18,7 @@ read_beast2_log <- function(filename, burn = 0, take_last = NA) {
 }
 
 ci_from_samples <- function(x) {
-  as.numeric(quantile(x, probs=c(0.025, 0.975)))
+  as.numeric(quantile(x, probs=c(0.025, 0.500, 0.975)))
 }
 
 get_comparison_record <- function(log_fp, summary_fp, sim_fp) {
@@ -26,9 +26,11 @@ get_comparison_record <- function(log_fp, summary_fp, sim_fp) {
     return(data.frame(
       r0 = NA,
       r0_lower = NA,
+      r0_point = NA,
       r0_upper = NA,
       prevalence = NA,
       prevalence_lower = NA,
+      prevalence_point = NA,
       prevalence_upper = NA,
       min_ess = 0,
       log_size = 0,
@@ -59,10 +61,12 @@ get_comparison_record <- function(log_fp, summary_fp, sim_fp) {
   data.frame(
     r0 = sim_params$r0,
     r0_lower = r0_ci[1],
-    r0_upper = r0_ci[2],
+    r0_point = r0_ci[2],
+    r0_upper = r0_ci[3],
     prevalence = final_prev_true,
     prevalence_lower = final_prev_ci[1],
-    prevalence_upper = final_prev_ci[2],
+    prevalence_point = final_prev_ci[2],
+    prevalence_upper = final_prev_ci[3],
     min_ess = min(effectiveSize(post_mcmc)),
     log_size = nrow(post_samples),
     log_file = log_fp,
@@ -79,10 +83,20 @@ make_prevalence_plot <- function(plot_df, prevalence_png) {
       mapping = aes(
         x = prevalence,
         ymin = prevalence_lower,
-        ymax = prevalence_upper)
+        ymax = prevalence_upper
+      ),
+      size = 2,
+      alpha = 0.3
     ) +
-    labs(x = "Prevalence", y = "Estimated prevalence")
-  message(sprintf("writing plot with %d results to %s", nrow(plot_df), prevalence_png))
+    geom_point(
+      data = plot_df,
+      mapping = aes(
+        x = prevalence,
+        y = prevalence_point
+      )
+    ) +
+    labs(x = "Prevalence", y = "Estimated prevalence") +
+    theme_bw()
   ggsave(filename = prevalence_png,
          plot = prev_gg,
          height = 10.5, width = 14.8,
@@ -93,19 +107,29 @@ make_prevalence_plot <- function(plot_df, prevalence_png) {
 }
 
 make_r0_plot <- function(plot_df, r0_png) {
-  prev_gg <- ggplot() +
+  r0_gg <- ggplot() +
     geom_abline(intercept = 0, slope = 1) +
     geom_linerange(
       data = plot_df,
       mapping = aes(
         x = r0,
         ymin = r0_lower,
-        ymax = r0_upper)
+        ymax = r0_upper
+      ),
+      size = 2,
+      alpha = 0.3
     ) +
-    labs(x = "R-naught", y = "Estimated R-naught")
-
+    geom_point(
+      data = plot_df,
+      mapping = aes(
+        x = r0,
+        y = r0_point
+      )
+    ) +
+    labs(x = "R-naught", y = "Estimated R-naught") +
+    theme_bw()
   ggsave(filename = r0_png,
-         plot = prev_gg,
+         plot = r0_gg,
          height = 10.5, width = 14.8,
          ## A5 height = 14.8, width = 21.0,
          ## A6 height = 10.5, width = 14.8,
@@ -115,21 +139,12 @@ make_r0_plot <- function(plot_df, r0_png) {
 
 #' Get the filepaths for the various results of other computations.
 get_computation_filepaths <- function() {
-  log_files <- list.files(
-    path = "out",
-    pattern = "tutorial-4-id-[0-9]+-r0-mcmc.log",
-    full.names = TRUE
-  )
-  summary_jsons <- list.files(
-    path = "out",
-    pattern = "tutorial-4-id-[0-9]+-summary.json",
-    full.names = TRUE
-  )
-  sim_param_jsons <- list.files(
-    path = "out",
-    pattern = "tutorial-4-id-[0-9]+-simulation.json",
-    full.names = TRUE
-  )
+  matching_files <- function(pattern) {
+    list.files(path = "out",pattern = pattern,full.names = TRUE)
+  }
+  log_files <- matching_files("tutorial-4-id-[0-9]+-r0-mcmc.log")
+  summary_jsons <- matching_files("tutorial-4-id-[0-9]+-summary.json")
+  sim_param_jsons <- matching_files("tutorial-4-id-[0-9]+-simulation.json")
 
   ## Because we run all the simulations before carrying out the logging we only
   ## expect to have log files for a subset of the simulations.
