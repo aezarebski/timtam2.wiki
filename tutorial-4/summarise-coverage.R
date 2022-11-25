@@ -6,6 +6,7 @@ library(jsonlite)
 library(magrittr)
 library(coda)
 library(stringr)
+library(xml2)
 
 read_beast2_log <- function(filename, burn = 0, take_last = NA) {
   y <- read.csv(filename, sep = "\t", comment.char = "#")
@@ -22,7 +23,7 @@ ci_from_samples <- function(x) {
   as.numeric(quantile(x, probs=c(0.025, 0.500, 0.975)))
 }
 
-get_comparison_record <- function(log_fp, summary_fp, sim_fp) {
+get_comparison_record <- function(log_fp, summary_fp, sim_fp, num_burn) {
   if (!file.exists(log_fp)) {
     return(data.frame(
       r0 = NA,
@@ -40,7 +41,7 @@ get_comparison_record <- function(log_fp, summary_fp, sim_fp) {
       total_occurrences = NA
     ))
   }
-  post_samples <- read_beast2_log(log_fp, burn = 50) |>
+  post_samples <- read_beast2_log(log_fp, burn = num_burn) |>
     select(-Sample, -clockRate)
   if (nrow(post_samples) < 100) {
     post_samples <- read_beast2_log(log_fp, burn = 0) |>
@@ -167,15 +168,32 @@ get_computation_filepaths <- function() {
   list(log_files,summary_jsons[sj_mask],sim_param_jsons[spj_mask])
 }
 
+read_mcmc_params <- function(config_xml) {
+  config_xml <- "config.xml"
+  config <- read_xml(config_xml)
+  num_burn <- config |>
+    xml_find_first("//mcmc/numBurn") |>
+    xml_attr("value") |>
+    as.integer()
+  min_ess <- config |>
+    xml_find_first("//mcmc/minESS") |>
+    xml_attr("value") |>
+    as.numeric()
+  list(
+    num_burn = num_burn,
+    min_ess = min_ess
+  )
+}
+
 main <- function(args) {
+  mcmc_params <- read_mcmc_params()
   plot_df <-
     get_computation_filepaths() |>
-    pmap(get_comparison_record) |>
+    pmap(\(x,y,z) get_comparison_record(x, y, z, mcmc_params$num_burn)) |>
     bind_rows()
   prevalence_png <- "out/tutorial-4-prevalence-estimate-summary.png"
   r0_png <- "out/tutorial-4-r0-estimate-summary.png"
   summary_csv <- "out/tutorial-4-estimate-summary.csv"
-  required_ess <- 100
   write.table(x = plot_df,
               file = summary_csv,
               sep = ",",
@@ -184,7 +202,7 @@ main <- function(args) {
   print(plot_df)
   print("The number of times a successful run contained the prevalence...")
   with(
-    data = filter(plot_df, min_ess > required_ess),
+    data = filter(plot_df, min_ess > mcmc_params$min_ess),
     expr = {
       ((prevalence_upper > prevalence) & (prevalence > prevalence_lower)) |>
         table() |>
@@ -192,15 +210,18 @@ main <- function(args) {
     })
   print("The number of times a successful run contained the reproduction number...")
   with(
-    data = filter(plot_df, min_ess > required_ess),
+    data = filter(plot_df, min_ess > mcmc_params$min_ess),
     expr = {
       ((r0_upper > r0) & (r0 > r0_lower)) |>
         table() |>
         print()
     })
 
-  make_prevalence_plot(filter(plot_df, min_ess > required_ess), prevalence_png)
-  make_r0_plot(filter(plot_df, min_ess > required_ess), r0_png)
+  make_prevalence_plot(
+    filter(plot_df, min_ess > mcmc_params$min_ess),
+    prevalence_png
+  )
+  make_r0_plot(filter(plot_df, min_ess > mcmc_params$min_ess), r0_png)
 }
 
 if (!interactive()) {

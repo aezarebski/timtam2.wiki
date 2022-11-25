@@ -3,4 +3,8 @@
     <duration value='75.0' />
     <netRemovalRate value='0.2' />
   </simulation>
+  <mcmc>
+    <numBurn value='1000' />
+    <minESS value='200' />
+  </mcmc>
 </configuration>
