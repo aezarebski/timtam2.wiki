@@ -47,13 +47,12 @@ get_comparison_record <- function(log_fp, summary_fp, sim_fp, num_burn) {
     post_samples <- read_beast2_log(log_fp, burn = 0) |>
       select(-Sample, -clockRate)
   }
-  post_mcmc <- as.mcmc(post_samples)
+  post_mcmc <- coda::as.mcmc(post_samples)
 
   final_prev_ci <- post_samples |>
     pluck("TTHistorySizes") |>
     ci_from_samples()
   sim_summary <- jsonlite::read_json(summary_fp)
-  final_prev_true <- sim_summary |> pluck("final_prevalence") |> unlist()
 
   r0_ci <- post_samples |>
     pluck("TTR0") |>
@@ -65,7 +64,7 @@ get_comparison_record <- function(log_fp, summary_fp, sim_fp, num_burn) {
     r0_lower = r0_ci[1],
     r0_point = r0_ci[2],
     r0_upper = r0_ci[3],
-    prevalence = final_prev_true,
+    prevalence = unlist(sim_summary$final_prevalence),
     prevalence_lower = final_prev_ci[1],
     prevalence_point = final_prev_ci[2],
     prevalence_upper = final_prev_ci[3],
