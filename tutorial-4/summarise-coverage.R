@@ -5,6 +5,7 @@ library(ggplot2)
 library(jsonlite)
 library(magrittr)
 library(coda)
+library(stringr)
 
 read_beast2_log <- function(filename, burn = 0, take_last = NA) {
   y <- read.csv(filename, sep = "\t", comment.char = "#")
@@ -151,7 +152,7 @@ get_computation_filepaths <- function() {
   ## Because we run all the simulations before carrying out the logging we only
   ## expect to have log files for a subset of the simulations.
   num_log_files <- length(log_files)
-  if (num_log_files >= length(summary_jsons) |
+  if (num_log_files > length(summary_jsons) |
       length(summary_jsons) != length(sim_param_jsons)) {
     stop("Could not find correct files.")
   }
@@ -174,7 +175,7 @@ main <- function(args) {
   prevalence_png <- "out/tutorial-4-prevalence-estimate-summary.png"
   r0_png <- "out/tutorial-4-r0-estimate-summary.png"
   summary_csv <- "out/tutorial-4-estimate-summary.csv"
-  required_ess <- 10
+  required_ess <- 100
   write.table(x = plot_df,
               file = summary_csv,
               sep = ",",
