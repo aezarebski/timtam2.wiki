@@ -1,0 +1,42 @@
+<beast version='2.0' namespace='beast.base.inference.parameter:beast.base.inference:remaster'>
+
+  <param id="lambda" spec="RealParameter" value="$(lambda)"/>
+  <param id="mu" spec="RealParameter" value="$(mu)"/>
+  <param id="psi" spec="RealParameter" value="$(psi)"/>
+  <param id="omega" spec="RealParameter" value="$(omega)"/>
+  <param id="maxTime" spec="RealParameter" value="$(duration)"/>
+
+  <run spec="Simulator" nSims="1" >
+
+    <simulate id="tree" spec="SimulatedTree" >
+      <trajectory id="trajectory"
+                  spec="StochasticTrajectory"
+                  maxTime="@maxTime"
+                  mustHave="Psi&gt;10 &amp;&amp; Psi&lt;500 &amp;&amp; X&lt;5000 &amp;&amp; X&gt;100" >
+
+        <population id="X" spec="RealParameter" value="1" />
+        <samplePopulation id="Psi" spec="RealParameter" value="0" />
+        <population id="Omega" spec="RealParameter" value="0" />
+        <population id="Mu" spec="RealParameter" value="0" />
+
+        <reaction spec="Reaction" rate="@lambda" >X -> 2X</reaction>
+        <reaction spec="Reaction" rate="@mu" >X -> Mu</reaction>
+        <reaction spec="Reaction" rate="@psi" >X -> Psi</reaction>
+        <reaction spec="Reaction" rate="@omega" >X -> Omega</reaction>
+
+      </trajectory>
+    </simulate>
+
+    <logger fileName="out/tutorial-4-simulation-$(simId)-output.tree" mode="tree">
+      <log spec="TypedTreeLogger" tree="@tree" />
+    </logger>
+
+    <logger fileName="out/tutorial-4-simulation-$(simId)-output.log" >
+      <log idref="lambda" />
+      <log idref="mu" />
+      <log idref="psi" />
+      <log idref="omega" />
+      <log idref="trajectory" />
+    </logger>
+  </run>
+</beast>

@@ -9,9 +9,8 @@ library(targets)
 
 # Set target options:
 tar_option_set(
-  packages = c("tibble"), # packages that your targets need to run
+  packages = c("processx", "dplyr", "purrr", "stringr", "ape"),
   format = "rds" # default storage format
-  # Set other options as needed.
 )
 
 # tar_make_clustermq() configuration (okay to leave alone):
@@ -29,5 +28,15 @@ tar_source()
 list(
   tar_target(num_sims, get_num_sims()),
   tar_target(uids, make_uids(num_sims)),
-  tar_target(params, simulate_parameters(uids), pattern = map(uids))
+  tar_target(params, simulate_parameters(uids), pattern = map(uids)),
+  tar_target(
+    epidemic,
+    simulate_epidemic(uids, params),
+    pattern = map(uids, params)
+  ),
+  tar_target(
+    msa,
+    simulate_genomes(epidemic$recon_tree, params),
+    map(epidemic, params)
+  )
 )
