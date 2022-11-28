@@ -1,5 +1,5 @@
 get_num_sims <- function() {
-  6
+  3
 }
 
 config_r0 <- function() {
@@ -13,6 +13,15 @@ config_sigma <- function() {
 
 get_sim_duration <- function() {
   75.0 # days
+}
+
+#' The substitution rate (per site per day) and sequence length.
+config_seq <- function() {
+  list(rate = 1e-3, length = 1e3)
+}
+
+config_beast_template <- function() {
+  "timtam-r0-empty.xml"
 }
 
 #' Sample from Dirichlet distribution.
@@ -30,4 +39,12 @@ config_epi_log <- function(uid) {
 
 config_epi_tree <- function(uid) {
   sprintf("out/tutorial-4-simulation-%s-output.tree", uid)
+}
+
+config_fasta <- function(uid) {
+  sprintf("out/tutorial-4-id-%d-sequences.fasta", uid)
+}
+
+config_beast_xml <- function(uid) {
+  sprintf("out/tutorial-4-id-%d-r0.xml", uid)
 }
