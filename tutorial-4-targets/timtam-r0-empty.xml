@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><beast beautitemplate='Standard' beautistatus='' namespace="beast.core:beast.evolution.alignment:beast.evolution.tree.coalescent:beast.core.util:beast.evolution.nuc:beast.evolution.operators:beast.evolution.sitemodel:beast.evolution.substitutionmodel:beast.evolution.likelihoodbeast.base.evolution.alignment:beast.pkgmgmt:beast.base.core:beast.base.inference:beast.base.evolution.tree.coalescent:beast.pkgmgmt:beast.base.core:beast.base.inference.util:beast.evolution.nuc:beast.base.evolution.operator:beast.base.inference.operator:beast.base.evolution.sitemodel:beast.base.evolution.substitutionmodel:beast.base.evolution.likelihood" required="" version="2.7">
+
+    <data
+id="sample-sequences"
+spec="beast.base.evolution.alignment.Alignment"
+name="alignment">
+    </data>
+
+    <map name="Uniform" >beast.base.inference.distribution.Uniform</map>
+
+    <map name="Exponential" >beast.base.inference.distribution.Exponential</map>
+
+    <map name="LogNormal" >beast.base.inference.distribution.LogNormalDistributionModel</map>
+
+    <map name="Normal" >beast.base.inference.distribution.Normal</map>
+
+    <map name="Beta" >beast.base.inference.distribution.Beta</map>
+
+    <map name="Gamma" >beast.base.inference.distribution.Gamma</map>
+
+    <map name="LaplaceDistribution" >beast.base.inference.distribution.LaplaceDistribution</map>
+
+    <map name="prior" >beast.base.inference.distribution.Prior</map>
+
+    <map name="InverseGamma" >beast.base.inference.distribution.InverseGamma</map>
+
+    <map name="OneOnX" >beast.base.inference.distribution.OneOnX</map>
+
+    <run id="mcmc" spec="MCMC" chainLength="10000000">
+        <state id="state" spec="State" storeEvery="5000">
+            <tree id="Tree.t:sample-sequences" spec="beast.base.evolution.tree.Tree" name="stateNode">
+                <trait id="dateTrait.t:sample-sequences" spec="beast.base.evolution.tree.TraitSet" traitname="date" value="">
+                    <taxa id="TaxonSet.sample-sequences" spec="beast.base.evolution.alignment.TaxonSet">
+                        <alignment idref="sample-sequences"/>
+                    </taxa>
+                </trait>
+                <taxonset idref="TaxonSet.sample-sequences"/>
+            </tree>
+            <parameter id="clockRate.c:sample-sequences" spec="parameter.RealParameter" lower="0.0" name="stateNode">0.001</parameter>
+            <stateNode id="TTHistorySizes.t:sample-sequences" spec="parameter.IntegerParameter">2000</stateNode>
+            <parameter id="TTR0.t:sample-sequences" spec="parameter.RealParameter" lower="0.0" upper="6.0" name="stateNode">1.85</parameter>
+            <parameter id="TTPropPsi.t:sample-sequences" spec="parameter.RealParameter" lower="0.0" name="stateNode" upper="1.0">0.1</parameter>
+            <parameter id="TTPropTS.t:sample-sequences" spec="parameter.RealParameter" lower="0.0" name="stateNode" upper="1.0">0.4</parameter>
+        </state>
+        <init id="RandomTree.t:sample-sequences" spec="RandomTree" estimate="false" initial="@Tree.t:sample-sequences" taxa="@sample-sequences">
+            <populationModel id="ConstantPopulation0.t:sample-sequences" spec="ConstantPopulation">
+                <parameter id="randomPopSize.t:sample-sequences" spec="parameter.RealParameter" name="popSize">1.0</parameter>
+            </populationModel>
+        </init>
+        <distribution id="posterior" spec="CompoundDistribution">
+            <distribution id="prior" spec="CompoundDistribution">
+                <distribution id="TimTamTimeSeries.t:sample-sequences" spec="timtam.TimTam" historySizes="@TTHistorySizes.t:sample-sequences" parameterisation="timeSeriesR0" propPsi="@TTPropPsi.t:sample-sequences" propTimeSeries="@TTPropTS.t:sample-sequences" r0="@TTR0.t:sample-sequences" tree="@Tree.t:sample-sequences">
+                    <sigma id="TTNetRemovalRate.t:sample-sequences" spec="parameter.RealParameter" estimate="false" lower="0.0"></sigma>
+                    <originTime id="TTOriginTime.t:sample-sequences" spec="parameter.RealParameter" estimate="false" ></originTime>
+                    <disasterTimes id="TTDisasterTimes.t:sample-sequences" spec="parameter.RealParameter" estimate="false"></disasterTimes>
+                    <disasterSizes id="TTDisasterSizes.t:sample-sequences" spec="parameter.IntegerParameter" estimate="false"></disasterSizes>
+                    <parameter id="TTHistoryTimes.t:sample-sequences" spec="parameter.RealParameter" estimate="false" name="historyTimes">0.0</parameter>
+                </distribution>
+                <prior id="TTPropPsiPrior.t:sample-sequences" name="distribution" x="@TTPropPsi.t:sample-sequences">
+                    <Beta id="Beta.0" name="distr">
+                        <parameter id="RealParameter.5" spec="parameter.RealParameter" estimate="false" name="alpha">2.0</parameter>
+                        <parameter id="RealParameter.6" spec="parameter.RealParameter" estimate="false" name="beta">2.0</parameter>
+                    </Beta>
+                </prior>
+                <prior id="TTPropTimeSeriesPrior.t:sample-sequences" name="distribution" x="@TTPropTS.t:sample-sequences">
+                    <Beta id="Beta.1" name="distr">
+                        <parameter id="RealParameter.7" spec="parameter.RealParameter" estimate="false" name="alpha">2.0</parameter>
+                        <parameter id="RealParameter.8" spec="parameter.RealParameter" estimate="false" name="beta">2.0</parameter>
+                    </Beta>
+                </prior>
+                <prior id="TTR0Prior.t:sample-sequences" name="distribution" x="@TTR0.t:sample-sequences">
+                    <Normal id="Normal.0" name="distr">
+                        <parameter id="RealParameter.1" spec="parameter.RealParameter" estimate="false" name="mean">2.0</parameter>
+                        <parameter id="RealParameter.2" spec="parameter.RealParameter" estimate="false" name="sigma">2.0</parameter>
+                    </Normal>
+                </prior>
+            </distribution>
+            <distribution id="likelihood" spec="CompoundDistribution" useThreads="true">
+                <distribution id="treeLikelihood.sample-sequences" spec="ThreadedTreeLikelihood" data="@sample-sequences" tree="@Tree.t:sample-sequences">
+                    <siteModel id="SiteModel.s:sample-sequences" spec="SiteModel">
+                        <parameter id="mutationRate.s:sample-sequences" spec="parameter.RealParameter" estimate="false" lower="0.0" name="mutationRate">1.0</parameter>
+                        <parameter id="gammaShape.s:sample-sequences" spec="parameter.RealParameter" estimate="false" lower="0.1" name="shape">1.0</parameter>
+                        <parameter id="proportionInvariant.s:sample-sequences" spec="parameter.RealParameter" estimate="false" lower="0.0" name="proportionInvariant" upper="1.0">0.0</parameter>
+                        <substModel id="JC69.s:sample-sequences" spec="JukesCantor"/>
+                    </siteModel>
+                    <branchRateModel id="StrictClock.c:sample-sequences" spec="beast.base.evolution.branchratemodel.StrictClockModel" clock.rate="@clockRate.c:sample-sequences"/>
+                </distribution>
+            </distribution>
+        </distribution>
+        <operator id="TTR0Scaler.t:sample-sequences" spec="ScaleOperator" parameter="@TTR0.t:sample-sequences" scaleFactor="0.9" weight="1.0"/>
+        <operator id="TTR0Walk.t:sample-sequences" spec="operator.RealRandomWalkOperator" parameter="@TTR0.t:sample-sequences" weight="1.0" windowSize="0.01"/>
+        <operator id="TTPropPsiScaler.t:sample-sequences" spec="ScaleOperator" parameter="@TTPropPsi.t:sample-sequences" scaleFactor="0.9" weight="1.0"/>
+        <operator id="TTPropPsiWalk.t:sample-sequences" spec="operator.RealRandomWalkOperator" parameter="@TTPropPsi.t:sample-sequences" weight="1.0" windowSize="0.01"/>
+        <operator id="TTPropTimeSeriesScaler.t:sample-sequences" spec="ScaleOperator" parameter="@TTPropTS.t:sample-sequences" scaleFactor="0.9" weight="1.0"/>
+        <operator id="TTPropTimeSeriesWalk.t:sample-sequences" spec="operator.RealRandomWalkOperator" parameter="@TTPropTS.t:sample-sequences" weight="1.0" windowSize="0.01"/>
+        <operator id="TTHistorySizesWalk.t:sample-sequences" spec="operator.IntRandomWalkOperator" parameter="@TTHistorySizes.t:sample-sequences" weight="3.0" windowSize="20"/>
+        <operator id="TimTamTimeSeriesBICEPSEpochTop.t:sample-sequences" spec="EpochFlexOperator" scaleFactor="0.1" tree="@Tree.t:sample-sequences" weight="2.0"/>
+        <operator id="TimTamTimeSeriesBICEPSEpochAll.t:sample-sequences" spec="EpochFlexOperator" fromOldestTipOnly="false" scaleFactor="0.1" tree="@Tree.t:sample-sequences" weight="2.0"/>
+        <operator id="TimTamTimeSeriesBICEPSTreeFlex.t:sample-sequences" spec="TreeStretchOperator" scaleFactor="0.01" tree="@Tree.t:sample-sequences" weight="2.0"/>
+        <operator id="TimTamTimeSeriesTreeRootScaler.t:sample-sequences" spec="kernel.BactrianScaleOperator" rootOnly="true" scaleFactor="0.1" tree="@Tree.t:sample-sequences" upper="10.0" weight="3.0"/>
+        <operator id="TimTamTimeSeriesUniformOperator.t:sample-sequences" spec="kernel.BactrianNodeOperator" tree="@Tree.t:sample-sequences" weight="30.0"/>
+        <operator id="TimTamTimeSeriesSubtreeSlide.t:sample-sequences" spec="kernel.BactrianSubtreeSlide" tree="@Tree.t:sample-sequences" weight="15.0"/>
+        <operator id="TimTamTimeSeriesNarrow.t:sample-sequences" spec="Exchange" tree="@Tree.t:sample-sequences" weight="15.0"/>
+        <operator id="TimTamTimeSeriesWide.t:sample-sequences" spec="Exchange" isNarrow="false" tree="@Tree.t:sample-sequences" weight="3.0"/>
+        <operator id="TimTamTimeSeriesWilsonBalding.t:sample-sequences" spec="WilsonBalding" tree="@Tree.t:sample-sequences" weight="3.0"/>
+        <logger id="tracelog" spec="Logger" fileName="out/$(filebase)-mcmc.log" logEvery="1000" model="@posterior" sanitiseHeaders="true" sort="smart">
+            <log idref="posterior"/>
+            <log idref="likelihood"/>
+            <log idref="prior"/>
+            <log idref="treeLikelihood.sample-sequences"/>
+            <log id="TreeHeight.t:sample-sequences" spec="beast.base.evolution.tree.TreeStatLogger" tree="@Tree.t:sample-sequences"/>
+            <log idref="clockRate.c:sample-sequences"/>
+            <log idref="TTHistorySizes.t:sample-sequences"/>
+            <log idref="TTR0.t:sample-sequences"/>
+            <log idref="TTPropPsi.t:sample-sequences"/>
+            <log idref="TTPropTS.t:sample-sequences"/>
+        </logger>
+        <logger id="screenlog" spec="Logger" logEvery="10000">
+            <log idref="posterior"/>
+            <log idref="likelihood"/>
+            <log idref="prior"/>
+        </logger>
+        <operatorschedule id="OperatorSchedule" spec="OperatorSchedule"/>
+    </run>
+
+</beast>
