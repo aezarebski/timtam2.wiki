@@ -47,8 +47,18 @@ list(
   ),
   tar_target(
     beast_xml,
-    make_beast_xml(uids, msa, time_series_data),
-    pattern = map(uids, msa, time_series_data),
+    make_beast_xml(uids, msa, time_series_data, params),
+    pattern = map(uids, msa, time_series_data, params),
     format = "file"
+  ),
+  tar_target(
+    mcmc_samples,
+    run_beast_xml(beast_xml, config_beast_log(uids)),
+    pattern = map(beast_xml, uids)
+  ),
+  tar_target(
+    mcmc_summary,
+    summarise_post_samples(mcmc_samples, uid),
+    pattern = map(mcmc_samples, uid)
   )
 )

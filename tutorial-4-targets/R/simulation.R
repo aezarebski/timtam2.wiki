@@ -6,7 +6,7 @@ make_uids <- function(num_sims) {
 simulate_parameters <- function(uid) {
   set.seed(uid)
   r0 <- config_r0()
-  sigma <- config_sigma()
+  sigma <- config_sigma() # net removal rate
   props <- config_proportions()
   lambda <- r0 * sigma
   mu <- sigma * props[1]
@@ -14,6 +14,7 @@ simulate_parameters <- function(uid) {
   omega <- sigma * props[3]
   seq_params <- config_seq()
   list(
+    sigma = sigma,
     r0 = r0,
     lambda = lambda,
     mu = mu,
@@ -26,9 +27,11 @@ simulate_parameters <- function(uid) {
 
 
 simulate_epidemic <- function(uid, params) {
-  exe <- "./lib/beast/bin/beast"
-  args <- c("-D", sprintf('simId=%s,duration=60,lambda=0.267791559365578,mu=0.0940954433510937,psi=0.00270030984542121,omega=0.103204246803485', uid), 'epidemic-simulation.xml')
-  processx::run(command = exe, args = args)
+  warning("THe parameters are hard coded in simulate_epidemic")
+  ## TODO put parameters from params object.
+  run_beast(
+    "epidemic-simulation.xml",
+    c("-D", sprintf('simId=%s,duration=60,lambda=0.267791559365578,mu=0.0940954433510937,psi=0.00270030984542121,omega=0.103204246803485', uid)))
 
   ## TODO Clean up this mess!
   sim_data <- uid |>
@@ -115,7 +118,7 @@ time_series_df <- function(sim_data, fasta_fp) {
 }
 
 
-make_beast_xml <- function(uid, fasta_fp, disaster_df) {
+make_beast_xml <- function(uid, fasta_fp, disaster_df, params) {
   beast_root <- xml2::read_xml(config_beast_template())
   data_node <- xml2::xml_find_first(beast_root, "//data")
   msa <- ape::read.FASTA(fasta_fp)
@@ -133,47 +136,31 @@ make_beast_xml <- function(uid, fasta_fp, disaster_df) {
   }
 
   d_time_node <- xml2::xml_find_first(beast_root, "//disasterTimes")
-  stop("need to turn these numeric vectors into space separated strings")
-  xml2::xml_set_text(x = d_time_node, value = disaster_df$times)
+  xml2::xml_set_text(x = d_time_node, value = numeric_as_ssv(disaster_df$times))
   d_size_node <- xml2::xml_find_first(beast_root, "//disasterSizes")
-  xml2::xml_set_text(x = d_size_node, value = disaster_df$sizes)
+  xml2::xml_set_text(x = d_size_node, value = numeric_as_ssv(disaster_df$sizes))
 
+  trait_node <- xml2::xml_find_first(beast_root, "//state/tree/trait")
+  trait_val <- str_flatten(
+    map_chr(names(msa), \(n) sprintf("%s=%s", n, str_extract(n, "[.0-9]+$"))),
+    collapse = ","
+  )
+  xml2::xml_set_attr(trait_node, attr = "value", value = trait_val)
 
+  sigma_node <- xml2::xml_find_first(beast_root, "//distribution/sigma")
+  xml2::xml_set_text(sigma_node, value = as.character(params$sigma))
 
-
-
-
-  stop("this code needs fixing...")
-  ## trait_node <- xml2::xml_find_first(beast_root, "//state/tree/trait")
-  ## trait_val <- str_flatten(
-  ##   map_chr(names(msa), \(n) sprintf("%s=%s", n, str_extract(n, "[.0-9]+$"))),
-  ##   collapse = ","
-  ## )
-  ## xml2::xml_set_attr(trait_node, attr = "value", value = trait_val)
-
-  ## sigma_node <- xml2::xml_find_first(beast_root, "//distribution/sigma")
-  ## sigma_val <- "config.xml" |>
-  ##   read_xml() |>
-  ##   xml2::xml_find_first("//simulation/netRemovalRate") |>
-  ##   xml2::xml_attr("value")
-  ## xml2::xml_set_text(sigma_node, value = sigma_val)
-
-  ## origin_time_node <- xml2::xml_find_first(beast_root, "//distribution/originTime")
-  ## sim_duration <- read_xml("config.xml") |>
-  ##   xml2::xml_find_first("//simulation/duration") |>
-  ##   xml2::xml_attr("value")
-  ## xml2::xml_set_text(origin_time_node, value = sim_duration)
-  ## init_tree_node <- xml2::xml_find_first(beast_root, "//init[@spec='RandomTree']")
-  ## xml2::xml_set_attr(
-  ##   init_tree_node,
-  ##   attr = "rootHeight",
-  ##   value = as.character(as.numeric(sim_duration) - 0.1)
-  ## )
-
-
-
-
-
+  origin_time_node <-
+    xml2::xml_find_first(beast_root, "//distribution/originTime")
+  sim_duration <- get_sim_duration()
+  xml2::xml_set_text(origin_time_node, value = as.character(sim_duration))
+  init_tree_node <-
+    xml2::xml_find_first(beast_root, "//init[@spec='RandomTree']")
+  xml2::xml_set_attr(
+    init_tree_node,
+    attr = "rootHeight",
+    value = as.character(sim_duration - 0.1)
+  )
 
   output_xml <- config_beast_xml(uid)
   xml2::write_xml(beast_root, output_xml)

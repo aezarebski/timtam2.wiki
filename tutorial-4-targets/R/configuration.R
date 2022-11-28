@@ -48,3 +48,7 @@ config_fasta <- function(uid) {
 config_beast_xml <- function(uid) {
   sprintf("out/tutorial-4-id-%d-r0.xml", uid)
 }
+
+config_beast_log <- function(uid) {
+  sprintf("out/tutorial-4-id-%d-r0-mcmc.log", uid)
+}
