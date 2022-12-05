@@ -89,13 +89,20 @@ save_plot_a6 <- function(gg, fn) {
 }
 
 write_score_card <- function(mcmc_summary) {
+  prev_table <- as.list(table(mcmc_summary$contains_prevalence))
+  r0_table <- as.list(table(mcmc_summary$contains_r0))
+  num_records <- nrow(mcmc_summary)
   write_json(
     x = list(
-      contains_prevalence = as.list(table(mcmc_summary$contains_prevalence)),
-      contains_r0 = as.list(table(mcmc_summary$contains_r0)),
+      contains_prevalence = prev_table,
+      prevalence_well_calibrated =
+        calibration_test(prev_table$`TRUE`, num_records),
+      contains_r0 = r0_table,
+      r0_well_calibrated = calibration_test(r0_table$`TRUE`, num_records),
       ess_summary = as.list(summary(mcmc_summary$min_ess))
     ),
     path = "out/score-card.json",
-    pretty = TRUE
+    pretty = TRUE,
+    auto_unbox = TRUE
   )
 }
