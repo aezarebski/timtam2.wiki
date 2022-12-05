@@ -60,3 +60,11 @@ config_chain_length <- function() {
 config_num_to_burn <- function() {
   10
 }
+
+config_prev_plot_filename <- function() {
+  "out/prevalence-estimates.png"
+}
+
+config_r0_plot_filename <- function() {
+  "out/r0-estimates.png"
+}

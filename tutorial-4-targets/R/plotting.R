@@ -79,3 +79,11 @@ plot_r0_estimates <- function(mcmc_summary) {
     labs(x = "R-naught", y = "Estimated R-naught") +
     theme_bw()
 }
+
+save_plot_a6 <- function(gg, fn) {
+ ggsave(filename = fn,
+        plot = gg,
+        height = 10.5, width = 14.8,
+        units = "cm")
+ return(fn)
+}

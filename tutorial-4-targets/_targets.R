@@ -81,5 +81,15 @@ list(
   tar_target(
     r0_plot_gg,
     plot_r0_estimates(mcmc_summary)
+  ),
+  tar_target(
+    prev_png,
+    save_plot_a6(prev_plot_gg, config_prev_plot_filename()),
+    format = "file"
+  ),
+  tar_target(
+    r0_png,
+    save_plot_a6(r0_plot_gg, config_r0_plot_filename()),
+    format = "file"
   )
 )
