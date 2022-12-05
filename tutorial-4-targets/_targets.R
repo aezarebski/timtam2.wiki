@@ -9,7 +9,10 @@ library(targets)
 
 # Set target options:
 tar_option_set(
-  packages = c("processx", "dplyr", "purrr", "stringr", "ape", "phangorn"),
+  packages = c(
+    "processx", "dplyr", "purrr", "stringr", "ape", "phangorn", "coda",
+    "ggplot2"
+  ),
   format = "rds" # default storage format
 )
 
@@ -33,6 +36,11 @@ list(
     epidemic,
     simulate_epidemic(uids, params),
     pattern = map(uids, params)
+  ),
+  tar_target(
+    epi_summary,
+    summarise_epidemic(uids, params, epidemic$simulation),
+    pattern = map(uids, params, epidemic)
   ),
   tar_target(
     msa,
@@ -63,7 +71,15 @@ list(
   ),
   tar_target(
     mcmc_summary,
-    summarise_post_samples(mcmc_samples, uid),
-    pattern = map(mcmc_samples, uid)
+    summarise_post_samples(mcmc_samples, epi_summary, params, uids),
+    pattern = map(mcmc_samples, epi_summary, params, uids)
+  ),
+  tar_target(
+    prev_plot_gg,
+    plot_prevalence_estimates(mcmc_summary)
+  ),
+  tar_target(
+    r0_plot_gg,
+    plot_r0_estimates(mcmc_summary)
   )
 )

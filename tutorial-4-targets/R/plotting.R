@@ -1,4 +1,81 @@
-summarise_post_samples <- function(mcmc_samples, uid) {
-  stop("need to do the summary here.")
-  data.frame()
+summarise_post_samples <- function(mcmc_samples, epi_summary, params, uid) {
+  coda_mcmc <- coda::as.mcmc(dplyr::select(mcmc_samples, -log_file))
+  r0_ci <- ci_from_samples(mcmc_samples$TTR0)
+  final_prev <- epi_summary$final_prevalence
+  prev_ci <- ci_from_samples(mcmc_samples$TTHistorySizes)
+
+  summary_df <- data.frame(
+    uid = uid,
+    min_ess = min(coda::effectiveSize(coda_mcmc)),
+    r0_true = params$r0,
+    r0_lower = r0_ci[1],
+    r0_point = r0_ci[2],
+    r0_upper = r0_ci[3],
+    contains_r0 = r0_ci[1] < params$r0 & params$r0 < r0_ci[3],
+    prevalence_true = final_prev,
+    prevalence_lower = prev_ci[1],
+    prevalence_point = prev_ci[2],
+    prevalence_upper = prev_ci[3],
+    contains_prevalence = (prev_ci[1] < final_prev & final_prev < prev_ci[3])
+  ) |>
+    dplyr::bind_cols(as.data.frame(epi_summary))
+  return(summary_df)
+}
+
+summarise_epidemic <- function(uid, params, sim_df) {
+  list(
+    final_prevalence = tail(sim_df$x, 1),
+    total_sequences = tail(sim_df$psi, 1),
+    total_occurrences = tail(sim_df$omega, 1)
+  )
+}
+
+plot_prevalence_estimates <- function(mcmc_summary) {
+  ggplot() +
+    geom_abline(intercept = 0, slope = 1) +
+    geom_linerange(
+      data = mcmc_summary,
+      mapping = aes(
+        x = prevalence_true,
+        ymin = prevalence_lower,
+        ymax = prevalence_upper
+      ),
+      size = 2,
+      alpha = 0.3
+    ) +
+    geom_point(
+      data = mcmc_summary,
+      mapping = aes(
+        x = prevalence_true,
+        y = prevalence_point
+      )
+    ) +
+    scale_y_log10() +
+    scale_x_log10() +
+    labs(x = "Prevalence", y = "Estimated prevalence") +
+    theme_bw()
+}
+
+plot_r0_estimates <- function(mcmc_summary) {
+  ggplot() +
+    geom_abline(intercept = 0, slope = 1) +
+    geom_linerange(
+      data = mcmc_summary,
+      mapping = aes(
+        x = r0_true,
+        ymin = r0_lower,
+        ymax = r0_upper
+      ),
+      size = 2,
+      alpha = 0.3
+    ) +
+    geom_point(
+      data = mcmc_summary,
+      mapping = aes(
+        x = r0_true,
+        y = r0_point
+      )
+    ) +
+    labs(x = "R-naught", y = "Estimated R-naught") +
+    theme_bw()
 }
