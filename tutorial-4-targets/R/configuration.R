@@ -1,5 +1,5 @@
 get_num_sims <- function() {
-  6
+  40
 }
 
 config_r0 <- function() {
@@ -12,7 +12,7 @@ config_sigma <- function() {
 }
 
 config_sim_duration <- function() {
-  60.0 # days
+  100.0 # days
 }
 
 #' The substitution rate (per site per day) and sequence length.
@@ -54,7 +54,7 @@ config_beast_log <- function(uid) {
 }
 
 config_chain_length <- function() {
-  100000
+  1000000
 }
 
 config_num_to_burn <- function() {

@@ -87,3 +87,15 @@ save_plot_a6 <- function(gg, fn) {
         units = "cm")
  return(fn)
 }
+
+write_score_card <- function(mcmc_summary) {
+  write_json(
+    x = list(
+      contains_prevalence = as.list(table(mcmc_summary$contains_prevalence)),
+      contains_r0 = as.list(table(mcmc_summary$contains_r0)),
+      ess_summary = as.list(summary(mcmc_summary$min_ess))
+    ),
+    path = "out/score-card.json",
+    pretty = TRUE
+  )
+}
