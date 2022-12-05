@@ -41,13 +41,14 @@ numeric_as_ssv <- function(xs) {
   }
 }
 
-
 run_beast <- function(beast_xml, ...) {
   exe <- "./lib/beast/bin/beast"
   args <- c(..., beast_xml)
-  processx::run(command = exe, args = args)
+  ## processx::run(command = exe, args = args)
+  processx::run(command = exe, args = args,
+                timeout = 1 * 60 * 60, # seconds
+                error_on_status = FALSE)
 }
-
 
 run_beast_xml <- function(beast_xml, log_file, num_to_burn, ...) {
   run_beast(beast_xml, ...)

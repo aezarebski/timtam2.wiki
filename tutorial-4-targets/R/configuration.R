@@ -54,11 +54,11 @@ config_beast_log <- function(uid) {
 }
 
 config_chain_length <- function() {
-  1000000
+  10000000
 }
 
 config_num_to_burn <- function() {
-  10
+  0
 }
 
 config_prev_plot_filename <- function() {
