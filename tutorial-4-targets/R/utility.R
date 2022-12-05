@@ -1,4 +1,25 @@
 
+
+#' Read a BEAST2 log file into a data frame.
+#'
+#' @param filename is the path to the log file.
+#' @param burn is the number to remove from the start.
+#' @param take_last is the number to take from the end.
+#'
+#' @return data frame containing the samples.
+#'
+read_beast2_log <- function(filename, burn=0, take_last=NA) {
+  y <- read.csv(filename, sep = "\t", comment.char = "#")
+  if (is.na(take_last) & burn >= 0) {
+    return(tail(y, nrow(y) - burn))
+  } else if (!is.na(take_last) & burn == 0) {
+    return(tail(y, take_last))
+  } else {
+    stop("Unsupported arguments given to read_beast2_log.")
+  }
+}
+
+
 #' Format an XML file in place using js-beautify
 #'
 #' @param x is the filepath
@@ -28,7 +49,13 @@ run_beast <- function(beast_xml, ...) {
 }
 
 
-run_beast_xml <- function(beast_xml, log_file, ...) {
+run_beast_xml <- function(beast_xml, log_file, num_to_burn, ...) {
   run_beast(beast_xml, ...)
-  read.table(log_file, header = TRUE)
+  read_beast2_log(log_file, burn = num_to_burn) |>
+    dplyr::mutate(log_file = log_file) |>
+    dplyr::select(-Sample, -clockRate)
+}
+
+ci_from_samples <- function(x) {
+  as.numeric(quantile(x, probs = c(0.025, 0.500, 0.975)))
 }

@@ -26,7 +26,7 @@ name="alignment">
 
     <map name="OneOnX" >beast.base.inference.distribution.OneOnX</map>
 
-    <run id="mcmc" spec="MCMC" chainLength="10000000">
+    <run id="mcmc" spec="MCMC" chainLength="$(chainLength)">
         <state id="state" spec="State" storeEvery="5000">
             <tree id="Tree.t:sample-sequences" spec="beast.base.evolution.tree.Tree" name="stateNode">
                 <trait id="dateTrait.t:sample-sequences" spec="beast.base.evolution.tree.TraitSet" traitname="date" value="">

@@ -52,3 +52,11 @@ config_beast_xml <- function(uid) {
 config_beast_log <- function(uid) {
   sprintf("out/tutorial-4-id-%d-r0-mcmc.log", uid)
 }
+
+config_chain_length <- function() {
+  100000
+}
+
+config_num_to_burn <- function() {
+  10
+}
