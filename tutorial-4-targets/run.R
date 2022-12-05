@@ -1,10 +1,11 @@
 #!/usr/bin/env Rscript
 
-# This is a helper script to run the pipeline.
-# Choose how to execute the pipeline below.
-# See https://books.ropensci.org/targets/hpc.html
-# to learn about your options.
+## targets::tar_make()
+targets::tar_make_clustermq(workers = 6)
 
-targets::tar_make()
-# targets::tar_make_clustermq(workers = 2) # nolint
-# targets::tar_make_future(workers = 2) # nolint
+## if (FALSE) {
+##   tar_make()
+##   tar_load(mcmc_samples)
+##   tar_load(mcmc_summary)
+##   tar_load(epi_summary)
+## }

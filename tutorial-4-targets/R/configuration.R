@@ -1,9 +1,9 @@
 get_num_sims <- function() {
-  3
+  6
 }
 
 config_r0 <- function() {
-  runif(n = 1, min = 1.1, max = 2.0)
+  runif(n = 1, min = 1.1, max = 1.5)
 }
 
 #' The net removal rate.
@@ -11,8 +11,8 @@ config_sigma <- function() {
   0.2
 }
 
-get_sim_duration <- function() {
-  75.0 # days
+config_sim_duration <- function() {
+  60.0 # days
 }
 
 #' The substitution rate (per site per day) and sequence length.

@@ -21,17 +21,21 @@ simulate_parameters <- function(uid) {
     psi = psi,
     omega = omega,
     seq_length = seq_params$length,
-    seq_rate = seq_params$rate
+    seq_rate = seq_params$rate,
+    duration = config_sim_duration()
   )
 }
 
 
 simulate_epidemic <- function(uid, params) {
-  warning("THe parameters are hard coded in simulate_epidemic")
-  ## TODO put parameters from params object.
+  data_string <-
+    str_interp(
+      "simId=$[d]{uid},duration=$[f]{duration},lambda=$[.5f]{lambda},mu=$[.5f]{mu},psi=$[.5f]{psi},omega=$[.5f]{omega}",
+      as.environment(c(params, list(uid = uid)))
+             )
   run_beast(
     "epidemic-simulation.xml",
-    c("-D", sprintf('simId=%s,duration=60,lambda=0.267791559365578,mu=0.0940954433510937,psi=0.00270030984542121,omega=0.103204246803485', uid)))
+    c("-D", data_string))
 
   ## TODO Clean up this mess!
   sim_data <- uid |>
@@ -152,7 +156,7 @@ make_beast_xml <- function(uid, fasta_fp, disaster_df, params) {
 
   origin_time_node <-
     xml2::xml_find_first(beast_root, "//distribution/originTime")
-  sim_duration <- get_sim_duration()
+  sim_duration <- params$duration
   xml2::xml_set_text(origin_time_node, value = as.character(sim_duration))
   init_tree_node <-
     xml2::xml_find_first(beast_root, "//init[@spec='RandomTree']")
