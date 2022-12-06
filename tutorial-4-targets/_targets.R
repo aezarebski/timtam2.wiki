@@ -96,5 +96,10 @@ list(
     score_card,
     write_score_card(filter(mcmc_summary, min_ess > config_min_ess())),
     format = "file"
+  ),
+  tar_target(
+    good_mcmc_samples,
+    filtered_for_min_ess(mcmc_samples, config_min_ess()),
+    pattern = map(mcmc_samples)
   )
 )

@@ -39,16 +39,17 @@ coverage_records <- function(xss, x0s, bs) {
   dplyr::bind_rows(purrr::map(bs, f))
 }
 
-
-## xs <- mcmc_samples |> select(TTPropPsi, log_file)
-## xss <- xs |> base::split(~log_file) |> purrr::map(\(x) x$TTPropPsi)
-## x0s <- xss |> purrr::map(mean)
-## coverage_records(xss, x0s, list(0.95, 0.8, 0.02))
-
-
-
-
-
+#' The original dataframe of posterior samples if they meed a minimum effective
+#' sample size otherwise it is empty.
+#'
+filtered_for_min_ess <- function(mcmc_samples, min_needed_ess) {
+  coda_mcmc <- coda::as.mcmc(dplyr::select(mcmc_samples, -log_file))
+  if (min_needed_ess <= min(coda::effectiveSize(coda_mcmc))) {
+    mcmc_samples
+  } else {
+    data.frame()
+  }
+}
 
 summarise_post_samples <- function(mcmc_samples, epi_summary, params, uid) {
   coda_mcmc <- coda::as.mcmc(dplyr::select(mcmc_samples, -log_file))
