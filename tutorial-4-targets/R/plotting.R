@@ -1,3 +1,55 @@
+
+
+
+#' A dataframe reporting the empirical coverage of the credible intervals based
+#' on the posterior samples at a range of desired coverage levels.
+#'
+#' @param xss list of numeric vectors of posterior samples
+#' @param x0s list of true values
+#' @param bs list of desired coverage levels
+#'
+coverage_records <- function(xss, x0s, bs) {
+  credible_interval <- function(xs, b) {
+    as.numeric(quantile(x = xs, probs = c((1 - b) / 2, 1 - (1 - b) / 2)))
+  }
+
+  cov_prob_est <- function(crd_ints, x0s) {
+    crd_contains_truth = \(crd_int, x0) crd_int[1] <= x0 & x0 <= crd_int[2]
+    tmp <- as.list(
+      table(as.logical(purrr::map2(crd_ints, x0s, crd_contains_truth)))
+    )
+    if (!is.element("TRUE", names(tmp))) {
+      tmp$`TRUE` <- 0
+    }
+    if (!is.element("FALSE", names(tmp))) {
+      tmp$`FALSE` <- 0
+    }
+    qbeta(p = c(0.025, 0.5,  0.975),
+          shape1 = tmp$`TRUE` + 1, shape2 = tmp$`FALSE` + 1)
+  }
+
+  f <- function(b) {
+    cris <- purrr::map(xss, \(xs) credible_interval(xs, b))
+    cpe <- cov_prob_est(cris, x0s)
+    data.frame(desired = b,
+               empirical_lower = cpe[1],
+               empirical_med = cpe[2],
+               empirical_upper = cpe[3])
+  }
+  dplyr::bind_rows(purrr::map(bs, f))
+}
+
+
+## xs <- mcmc_samples |> select(TTPropPsi, log_file)
+## xss <- xs |> base::split(~log_file) |> purrr::map(\(x) x$TTPropPsi)
+## x0s <- xss |> purrr::map(mean)
+## coverage_records(xss, x0s, list(0.95, 0.8, 0.02))
+
+
+
+
+
+
 summarise_post_samples <- function(mcmc_samples, epi_summary, params, uid) {
   coda_mcmc <- coda::as.mcmc(dplyr::select(mcmc_samples, -log_file))
   r0_ci <- ci_from_samples(mcmc_samples$TTR0)
