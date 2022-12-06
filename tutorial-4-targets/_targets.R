@@ -76,11 +76,11 @@ list(
   ),
   tar_target(
     prev_plot_gg,
-    plot_prevalence_estimates(mcmc_summary)
+    plot_prevalence_estimates(filter(mcmc_summary, min_ess > config_min_ess()))
   ),
   tar_target(
     r0_plot_gg,
-    plot_r0_estimates(mcmc_summary)
+    plot_r0_estimates(filter(mcmc_summary, min_ess > config_min_ess()))
   ),
   tar_target(
     prev_png,
@@ -94,7 +94,7 @@ list(
   ),
   tar_target(
     score_card,
-    write_score_card(mcmc_summary),
+    write_score_card(filter(mcmc_summary, min_ess > config_min_ess())),
     format = "file"
   )
 )

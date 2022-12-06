@@ -68,3 +68,7 @@ config_prev_plot_filename <- function() {
 config_r0_plot_filename <- function() {
   "out/r0-estimates.png"
 }
+
+config_min_ess <- function() {
+  100
+}
