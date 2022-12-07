@@ -60,6 +60,7 @@ summarise_post_samples <- function(mcmc_samples, epi_summary, params, uid) {
   summary_df <- data.frame(
     uid = uid,
     min_ess = min(coda::effectiveSize(coda_mcmc)),
+    num_samples = nrow(mcmc_samples),
     r0_true = params$r0,
     r0_lower = r0_ci[1],
     r0_point = r0_ci[2],
