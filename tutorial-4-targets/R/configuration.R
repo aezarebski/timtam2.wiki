@@ -77,3 +77,7 @@ config_min_ess <- function() {
 config_ci_prob <- function() {
   0.95
 }
+
+config_mcmc_summary_csv <- function() {
+  "out/mcmc-summary.csv"
+}
