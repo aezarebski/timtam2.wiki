@@ -51,16 +51,18 @@ filtered_for_min_ess <- function(mcmc_samples, min_needed_ess) {
   }
 }
 
-summarise_post_samples <- function(mcmc_samples, epi_summary, params, uid) {
+summarise_post_samples <- function(mcmc_samples, epi_summary, params, ci_prob,
+                                   uid) {
   coda_mcmc <- coda::as.mcmc(dplyr::select(mcmc_samples, -log_file))
-  r0_ci <- ci_from_samples(mcmc_samples$TTR0)
+  r0_ci <- ci_from_samples(mcmc_samples$TTR0, ci_prob)
   final_prev <- epi_summary$final_prevalence
-  prev_ci <- ci_from_samples(mcmc_samples$TTHistorySizes)
+  prev_ci <- ci_from_samples(mcmc_samples$TTHistorySizes, ci_prob)
 
   summary_df <- data.frame(
     uid = uid,
     min_ess = min(coda::effectiveSize(coda_mcmc)),
     num_samples = nrow(mcmc_samples),
+    ci_prob = ci_prob,
     r0_true = params$r0,
     r0_lower = r0_ci[1],
     r0_point = r0_ci[2],
@@ -101,7 +103,8 @@ plot_prevalence_estimates <- function(mcmc_summary) {
       data = mcmc_summary,
       mapping = aes(
         x = prevalence_true,
-        y = prevalence_point
+        y = prevalence_point,
+        colour = contains_prevalence
       )
     ) +
     scale_y_log10() +
@@ -127,7 +130,8 @@ plot_r0_estimates <- function(mcmc_summary) {
       data = mcmc_summary,
       mapping = aes(
         x = r0_true,
-        y = r0_point
+        y = r0_point,
+        colour = contains_r0
       )
     ) +
     labs(x = "R-naught", y = "Estimated R-naught") +
@@ -142,21 +146,24 @@ save_plot_a6 <- function(gg, fn) {
  return(fn)
 }
 
-write_score_card <- function(mcmc_summary) {
+write_score_card <- function(mcmc_summary, ci_prob, output_file) {
   prev_table <- as.list(table(mcmc_summary$contains_prevalence))
   r0_table <- as.list(table(mcmc_summary$contains_r0))
   num_records <- nrow(mcmc_summary)
+  result <- list(
+    contains_prevalence = prev_table,
+    prevalence_well_calibrated =
+      calibration_test(prev_table$`TRUE`, num_records, prob = ci_prob),
+    contains_r0 = r0_table,
+    r0_well_calibrated = calibration_test(r0_table$`TRUE`, num_records,
+                                          prob = ci_prob),
+    ess_summary = as.list(summary(mcmc_summary$min_ess))
+  )
   write_json(
-    x = list(
-      contains_prevalence = prev_table,
-      prevalence_well_calibrated =
-        calibration_test(prev_table$`TRUE`, num_records),
-      contains_r0 = r0_table,
-      r0_well_calibrated = calibration_test(r0_table$`TRUE`, num_records),
-      ess_summary = as.list(summary(mcmc_summary$min_ess))
-    ),
-    path = "out/score-card.json",
+    x = result,
+    path = output_file,
     pretty = TRUE,
     auto_unbox = TRUE
   )
+  return(output_file)
 }

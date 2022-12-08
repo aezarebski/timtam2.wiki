@@ -71,7 +71,8 @@ list(
   ),
   tar_target(
     mcmc_summary,
-    summarise_post_samples(mcmc_samples, epi_summary, params, uids),
+    summarise_post_samples(mcmc_samples, epi_summary, params, config_ci_prob(),
+                           uids),
     pattern = map(mcmc_samples, epi_summary, params, uids)
   ),
   tar_target(
@@ -94,7 +95,11 @@ list(
   ),
   tar_target(
     score_card,
-    write_score_card(filter(mcmc_summary, min_ess > config_min_ess())),
+    write_score_card(
+      filter(mcmc_summary, min_ess > config_min_ess()),
+      config_ci_prob(),
+      "out/score-card.json"
+    ),
     format = "file"
   ),
   tar_target(

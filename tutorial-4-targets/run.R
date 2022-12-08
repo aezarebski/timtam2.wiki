@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 
 ## targets::tar_make()
-targets::tar_make_clustermq(workers = 20)
+targets::tar_make_clustermq(workers = 15)
 
 ## if (FALSE) {
 ##   tar_make()

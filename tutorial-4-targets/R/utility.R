@@ -46,7 +46,7 @@ run_beast <- function(beast_xml, ...) {
   args <- c(..., beast_xml)
   ## processx::run(command = exe, args = args)
   processx::run(command = exe, args = args,
-                timeout = 1 * 60 * 60, # seconds
+                timeout = 3 * 60 * 60, # seconds
                 error_on_status = FALSE)
 }
 
@@ -57,8 +57,12 @@ run_beast_xml <- function(beast_xml, log_file, num_to_burn, ...) {
     dplyr::select(-Sample, -clockRate)
 }
 
-ci_from_samples <- function(x) {
-  as.numeric(quantile(x, probs = c(0.025, 0.500, 0.975)))
+ci_from_samples <- function(x, ci_prob) {
+  ## hdi_ci <- bayestestR::hdi(x, ci = ci_prob)
+  ## c(hdi_ci$CI_low, median(x), hdi_ci$CI_high)
+
+  tw <- 0.5 * (1 - ci_prob) # tail weight
+  as.numeric(quantile(x, probs = c(tw, 0.500, 1 - tw)))
 }
 
 #' Hypothesis test on the binomial probability.
@@ -76,4 +80,19 @@ calibration_test <- function(x_obs, size, prob=0.95) {
     p_val = p_val,
     reject_null = p_val < 0.05
   )
+}
+
+read_remaster_simulation <- function(uid) {
+  uid |>
+    config_epi_log() |>
+    readLines() |>
+    pluck(2) |>
+    str_split("\t") |>
+    unlist() |>
+    tail(1) |>
+    str_split(";") |>
+    unlist() |>
+    str_split(":") |>
+    map(function(x) eval(parse(text = paste0(c("data.frame(", paste0(tolower(x), collapse = ","), ")"), collapse = "")))) |>
+    bind_rows()
 }

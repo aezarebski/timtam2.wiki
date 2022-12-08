@@ -1,5 +1,5 @@
 get_num_sims <- function() {
-  40
+  60
 }
 
 config_r0 <- function() {
@@ -54,7 +54,7 @@ config_beast_log <- function(uid) {
 }
 
 config_chain_length <- function() {
-  10000000
+  20000000
 }
 
 config_num_to_burn <- function() {
@@ -70,5 +70,10 @@ config_r0_plot_filename <- function() {
 }
 
 config_min_ess <- function() {
-  100
+  200
+}
+
+#' The coverage desired.
+config_ci_prob <- function() {
+  0.95
 }
