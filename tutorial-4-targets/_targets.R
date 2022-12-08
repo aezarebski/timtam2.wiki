@@ -76,6 +76,13 @@ list(
     pattern = map(mcmc_samples, epi_summary, params, uids)
   ),
   tar_target(
+    summary_csv,
+    write_mcmc_summary(
+      mcmc_summary,
+      config_mcmc_summary_csv()
+    )
+  ),
+  tar_target(
     prev_plot_gg,
     plot_prevalence_estimates(filter(mcmc_summary, min_ess > config_min_ess()))
   ),

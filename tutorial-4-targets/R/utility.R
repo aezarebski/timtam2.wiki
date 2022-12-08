@@ -96,3 +96,11 @@ read_remaster_simulation <- function(uid) {
     map(function(x) eval(parse(text = paste0(c("data.frame(", paste0(tolower(x), collapse = ","), ")"), collapse = "")))) |>
     bind_rows()
 }
+
+write_mcmc_summary <- function(mcmc_summary, output_csv) {
+ write.table(x = mcmc_summary,
+             file = output_csv,
+             sep = ",",
+             row.names = FALSE)
+ return(output_csv)
+}

@@ -42,6 +42,8 @@ name="alignment">
             <parameter id="TTPropPsi.t:sample-sequences" spec="parameter.RealParameter" lower="0.0" name="stateNode" upper="1.0">0.1</parameter>
             <parameter id="TTPropTS.t:sample-sequences" spec="parameter.RealParameter" lower="0.0" name="stateNode" upper="1.0">0.4</parameter>
         </state>
+        <!-- The Random initial tree seems to work better than the UPGMA tree that is used in this comment. -->
+        <!-- <init id='RandomTree.t:sample-sequences' spec='beast.base.evolution.tree.ClusterTree' initial="@Tree.t:sample-sequences" clusterType='upgma' taxa='@sample-sequences' /> -->
         <init id="RandomTree.t:sample-sequences" spec="RandomTree" estimate="false" initial="@Tree.t:sample-sequences" taxa="@sample-sequences">
             <populationModel id="ConstantPopulation0.t:sample-sequences" spec="ConstantPopulation">
                 <parameter id="randomPopSize.t:sample-sequences" spec="parameter.RealParameter" name="popSize">1.0</parameter>

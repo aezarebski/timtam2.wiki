@@ -25,7 +25,7 @@ coverage_records <- function(xss, x0s, bs) {
       tmp$`FALSE` <- 0
     }
     qbeta(p = c(0.025, 0.5,  0.975),
-          shape1 = tmp$`TRUE` + 1, shape2 = tmp$`FALSE` + 1)
+          shape1 = tmp$`TRUE` + 0.5, shape2 = tmp$`FALSE` + 0.5)
   }
 
   f <- function(b) {
