@@ -35,22 +35,10 @@ simulate_epidemic <- function(uid, params) {
              )
   run_beast(
     "epidemic-simulation.xml",
-    c("-D", data_string))
+    c("-D", data_string)
+  )
 
-  ## TODO Clean up this mess!
-  sim_data <- uid |>
-    config_epi_log() |>
-    readLines() |>
-    pluck(2) |>
-    str_split("\t") |>
-    unlist() |>
-    tail(1) |>
-    str_split(";") |>
-    unlist() |>
-    str_split(":") |>
-    map(function(x) eval(parse(text = paste0(c("data.frame(", paste0(tolower(x), collapse = ","), ")"), collapse = "")))) |>
-    bind_rows()
-
+  sim_data <- read_remaster_simulation(uid)
   recon_tree <- ape::read.nexus(config_epi_tree(uid))
 
   list(

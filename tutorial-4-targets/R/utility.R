@@ -44,7 +44,6 @@ numeric_as_ssv <- function(xs) {
 run_beast <- function(beast_xml, ...) {
   exe <- "./lib/beast/bin/beast"
   args <- c(..., beast_xml)
-  ## processx::run(command = exe, args = args)
   processx::run(command = exe, args = args,
                 timeout = 3 * 60 * 60, # seconds
                 error_on_status = FALSE)
@@ -82,6 +81,7 @@ calibration_test <- function(x_obs, size, prob=0.95) {
   )
 }
 
+#' Read a remaster simulation log file into a sensible data frame.
 read_remaster_simulation <- function(uid) {
   uid |>
     config_epi_log() |>
