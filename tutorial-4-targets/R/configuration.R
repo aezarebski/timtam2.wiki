@@ -81,3 +81,14 @@ config_ci_prob <- function() {
 config_mcmc_summary_csv <- function() {
   "out/mcmc-summary.csv"
 }
+
+#' Number of seconds to run the simulation before timing out.
+config_sim_timeout <- function() {
+  ## 60 * 2
+  4
+}
+
+#' Number of seconds to run the mcmc loop before timing out.
+config_mcmc_timeout <- function() {
+  60 * 60 * 1
+}

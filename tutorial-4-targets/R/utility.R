@@ -41,16 +41,17 @@ numeric_as_ssv <- function(xs) {
   }
 }
 
-run_beast <- function(beast_xml, ...) {
+run_beast <- function(beast_xml, timeout, ...) {
   exe <- "./lib/beast/bin/beast"
   args <- c(..., beast_xml)
   processx::run(command = exe, args = args,
-                timeout = 3 * 60 * 60, # seconds
-                error_on_status = FALSE)
+                ## timeout = 3 * 60 * 60, # seconds
+                timeout = timeout,
+                error_on_status = FALSE, cleanup_tree = TRUE)
 }
 
-run_beast_xml <- function(beast_xml, log_file, num_to_burn, ...) {
-  run_beast(beast_xml, ...)
+run_beast_xml <- function(beast_xml, log_file, timeout, num_to_burn, ...) {
+  run_beast(beast_xml, timeout, ...)
   read_beast2_log(log_file, burn = num_to_burn) |>
     dplyr::mutate(log_file = log_file) |>
     dplyr::select(-Sample, -clockRate)

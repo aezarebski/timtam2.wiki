@@ -39,18 +39,18 @@ list(
   ),
   tar_target(
     epi_summary,
-    summarise_epidemic(uids, params, epidemic$simulation),
+    summarise_epidemic(uids, params, epidemic),
     pattern = map(uids, params, epidemic)
   ),
   tar_target(
     msa,
-    simulate_genomes(uids, epidemic$recon_tree, epidemic$simulation, params),
-    pattern = map(uids, epidemic, params),
-    format = "file"
+    simulate_genomes(uids, epidemic, params),
+    pattern = map(uids, epidemic, params)
+    ## format = "file"
   ),
   tar_target(
     time_series_data,
-    time_series_df(epidemic$simulation, msa),
+    time_series_df(epidemic, msa),
     pattern = map(epidemic, msa)
   ),
   tar_target(
@@ -64,6 +64,7 @@ list(
     run_beast_xml(
       beast_xml,
       config_beast_log(uids),
+      config_mcmc_timeout(),
       config_num_to_burn(),
       c("-D", sprintf("chainLength=%d", config_chain_length()))
     ),
@@ -108,10 +109,5 @@ list(
       "out/score-card.json"
     ),
     format = "file"
-  ),
-  tar_target(
-    good_mcmc_samples,
-    filtered_for_min_ess(mcmc_samples, config_min_ess()),
-    pattern = map(mcmc_samples)
   )
 )

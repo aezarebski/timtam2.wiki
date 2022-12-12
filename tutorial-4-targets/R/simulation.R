@@ -33,23 +33,42 @@ simulate_epidemic <- function(uid, params) {
       "simId=$[d]{uid},duration=$[f]{duration},lambda=$[.5f]{lambda},mu=$[.5f]{mu},psi=$[.5f]{psi},omega=$[.5f]{omega}",
       as.environment(c(params, list(uid = uid)))
              )
-  run_beast(
+  ps_return_val <- run_beast(
     "epidemic-simulation.xml",
+    config_sim_timeout(),
     c("-D", data_string)
   )
 
-  sim_data <- read_remaster_simulation(uid)
-  recon_tree <- ape::read.nexus(config_epi_tree(uid))
-
-  list(
-    simulation = sim_data,
-    recon_tree = recon_tree
-  )
+  if (!ps_return_val$timeout) {
+    sim_data <- read_remaster_simulation(uid)
+    recon_tree <- ape::read.nexus(config_epi_tree(uid))
+    result <- list(
+      left = NULL,
+      right = list(
+        simulation = sim_data,
+        recon_tree = recon_tree
+      )
+    )
+  } else {
+    result <- list(left = "Simulation timed out.", right = NULL)
+  }
+  return(result)
 }
 
 
 #' The multiple sequence alignment on the reconstructed tree.
-simulate_genomes <- function(uid, recon_tree, sim_data, params) {
+simulate_genomes <- function(uid, sim, params) {
+  output_fasta <- config_fasta(uid)
+  if (is.null(sim$right)) {
+    print("left on simulate_genomes")
+    print(output_fasta)
+    processx::run(command = "touch", args = output_fasta)
+    return(sim)
+  } else {
+    sim_data <- sim$right$simulation
+    recon_tree <- sim$right$recon_tree
+  }
+
   tmp_tip_labs <- recon_tree$tip.label
   fwd_times_rel <- recon_tree |>
     node.depth.edgelength() |>
@@ -70,14 +89,19 @@ simulate_genomes <- function(uid, recon_tree, sim_data, params) {
 
   seqs <-
     phangorn::simSeq(recon_tree, l = params$seq_length, rate = params$seq_rate)
-  output_fasta <- config_fasta(uid)
   phangorn::write.phyDat(seqs, output_fasta, format = "fasta")
-  output_fasta
+  list(left = NULL, right = output_fasta)
 }
 
 
 #' Aggregate the point process of observations into a time series.
-time_series_df <- function(sim_data, fasta_fp) {
+time_series_df <- function(sim, fasta_fp) {
+  if (is.null(sim$left)) {
+    sim_data <- sim$right$simulation
+  } else {
+    return(sim)
+  }
+
   if (tail(sim_data$omega, 1) < 1) {
     print(tail(sim_data, 5))
     stop("Invalid simulation data! Check the number of omega events")
@@ -104,9 +128,13 @@ time_series_df <- function(sim_data, fasta_fp) {
     as.numeric() |>
     max()
 
-  data.frame(
-    times = last_sample_time - agg_occ_df$time,
-    sizes = agg_occ_df$size)
+  list(
+    left = NULL,
+    right = data.frame(
+      times = last_sample_time - agg_occ_df$time,
+      sizes = agg_occ_df$size
+    )
+  )
 }
 
 

@@ -9,10 +9,12 @@
   <run spec="Simulator" nSims="1" >
 
     <simulate id="tree" spec="SimulatedTree" >
+      <!-- Include constraints via endsWhen to terminate simulations that explode. -->
       <trajectory id="trajectory"
                   spec="StochasticTrajectory"
                   maxTime="@maxTime"
-                  mustHave="Psi&gt;10 &amp;&amp; Psi&lt;1000 &amp;&amp; X&lt;100000 &amp;&amp; X&gt;100" >
+                  mustHave="Psi&gt;10 &amp;&amp; Psi&lt;1000 &amp;&amp; X&lt;100000 &amp;&amp; X&gt;50"
+                  endsWhen="X&gt;100000" >
 
         <population id="X" spec="RealParameter" value="1" />
         <samplePopulation id="Psi" spec="RealParameter" value="0" />

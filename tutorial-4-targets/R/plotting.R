@@ -78,12 +78,21 @@ summarise_post_samples <- function(mcmc_samples, epi_summary, params, ci_prob,
   return(summary_df)
 }
 
-summarise_epidemic <- function(uid, params, sim_df) {
-  list(
-    final_prevalence = tail(sim_df$x, 1),
-    total_sequences = tail(sim_df$psi, 1),
-    total_occurrences = tail(sim_df$omega, 1)
-  )
+summarise_epidemic <- function(uid, params, sim) {
+  if (is.null(sim$left)) {
+    sim_df <- sim$right$simulation
+    result <- list(
+      left = NULL,
+      right =list(
+        final_prevalence = tail(sim_df$x, 1),
+        total_sequences = tail(sim_df$psi, 1),
+        total_occurrences = tail(sim_df$omega, 1)
+      )
+    )
+  } else {
+    result <- sim
+  }
+  return(result)
 }
 
 plot_prevalence_estimates <- function(mcmc_summary) {
