@@ -3,6 +3,7 @@ suppressPackageStartupMessages(library(purrr))
 suppressPackageStartupMessages(library(stringr))
 library(reshape2)
 library(ggplot2)
+suppressPackageStartupMessages(library(cowplot))
 library(jsonlite)
 library(magrittr)
 
@@ -22,7 +23,6 @@ read_beast2_log <- function(filename, burn = 0, take_last = NA) {
 my_colours <- list(
   truth = list(dark = "#d73027", light = "#fee090"),
   estimate = list(dark = "#4575b4", light = "#e0f3f8")
-
 )
 
 timtam_log <- "timtam.log"
@@ -43,7 +43,7 @@ timtam_post <- timtam_log %>%
   read_beast2_log(burn = num_to_burn) %>%
   mutate(r0_1 = TTR0.1, r0_2 = TTR0.2, r0_3 = TTR0.3)
 
-#'==============================================================================
+#' ==============================================================================
 #' START R_EFF SUMMARY
 #'
 #' Since the effective reproduction number of this process depends on the
@@ -78,9 +78,9 @@ sim_r_eff <- data.frame(
   r_eff = sim_data$S * true_inf_rate / net_removal_rate
 )
 #' END R_EFF SUMMARY
-#'==============================================================================
+#' ==============================================================================
 
-#'==============================================================================
+#' ==============================================================================
 #' START STEP FUNCTION SUMMARY
 #'
 #' Summarising the step function is a bit fiddly, so feel free to skip this part
@@ -116,7 +116,7 @@ eval(parse(text = paste0(c("sf_samples <- list(", paste0(sprintf("timtam_post$r0
 estimate_cri <- step_function_cri(sf_times, sf_samples)
 
 #' END STEP FUNCTION SUMMARY
-#'==============================================================================
+#' ==============================================================================
 
 gg_r_eff <-
   ggplot() +
@@ -143,10 +143,12 @@ gg_r_eff <-
   ) +
   theme_bw()
 
-ggsave(filename = params_png,
-       plot = gg_r_eff,
-       height = 10.5, width = 14.8,
-       units = "cm")
+ggsave(
+  filename = params_png,
+  plot = gg_r_eff,
+  height = 10.5, width = 14.8,
+  units = "cm"
+)
 
 ## Make a figure showing what the posterior distribution of the prevalence looks
 ## like.
@@ -211,7 +213,90 @@ prev_fig <- ggplot() +
   ) +
   theme_bw()
 
-ggsave(filename = prev_png,
-       plot = prev_fig,
-       height = 10.5, width = 14.8,
-       units = "cm")
+ggsave(
+  filename = prev_png,
+  plot = prev_fig,
+  height = 10.5, width = 14.8,
+  units = "cm"
+)
+
+#' ==============================================================================
+#' START RECONSTRUCTED TREE PROPERTY ESTIMATES
+#'
+
+recon_tree_json <- "tutorial-8-recon-tree-summary.json"
+if (file.exists(recon_tree_json)) {
+  recon_tree_summary <- read_json(recon_tree_json)
+  recon_tree_png <- "tutorial-8-recon-tree.png"
+
+  tree_length_gg <- ggplot() +
+    geom_histogram(
+      data = timtam_post,
+      mapping = aes(x = Tree.treeLength, y = ..density..),
+      fill = my_colours$estimate$light
+    ) +
+    geom_vline(
+      xintercept = recon_tree_summary$tree_length,
+      linetype = "dashed",
+      colour = my_colours$truth$dark
+    ) +
+    labs(x = "Tree length", y = NULL) +
+    theme_bw()
+
+  tree_height_gg <- ggplot() +
+    geom_histogram(
+      data = timtam_post,
+      mapping = aes(x = Tree.height, y = ..density..),
+      fill = my_colours$estimate$light
+    ) +
+    geom_vline(
+      xintercept = recon_tree_summary$tree_height,
+      linetype = "dashed",
+      colour = my_colours$truth$dark
+    ) +
+    geom_vline(
+      xintercept = sim_duration,
+      linetype = "solid",
+      colour = my_colours$truth$dark
+    ) +
+    annotate(
+      geom = "curve",
+      xend = 40, yend = 0.2,
+      x = 39, y = 0.2,
+      curvature = -0.3,
+      arrow = arrow(length = unit(2, "mm")),
+      colour = my_colours$truth$dark
+    ) +
+    annotate(
+      geom = "text",
+      x = 39.5, y = 0.17,
+      label = "Known simulation duration",
+      hjust = "right",
+      colour = my_colours$truth$dark,
+      size = 4
+    ) +
+    labs(x = "Tree height", y = NULL) +
+    theme_bw()
+
+  tree_gg <- plot_grid(
+    ggplot() +
+      theme_bw(base_rect_size = 0) +
+      labs(title = "Reconstructed tree statistics"),
+    tree_length_gg,
+    tree_height_gg,
+    ncol = 1,
+    rel_heights = c(0.1, 1.0, 1.0)
+  )
+
+  ggsave(
+    filename = recon_tree_png,
+    plot = tree_gg,
+    height = 10.5 * 2.1, width = 14.8,
+    units = "cm"
+  )
+} else {
+  warning("Missing reconstructed tree summary so skipping final plot.")
+}
+
+#' END RECONSTRUCTED TREE PROPERTY ESTIMATES
+#' ==============================================================================

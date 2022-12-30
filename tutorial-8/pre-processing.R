@@ -35,6 +35,7 @@ agg_occ_csv <- "aggregated-occurrences.csv"
 samples_fasta <- "sample-sequences.fasta"
 trajectory_png <- "tutorial-8-simulation-trajectory.png"
 occurrences_png <- "tutorial-8-occurrence-time-series.png"
+recon_tree_stats_json <- "tutorial-8-recon-tree-summary.json"
 seq_length <- 1000
 seq_rate <- 1e-3
 
@@ -126,6 +127,23 @@ seqs <- simSeq(
   rate = seq_rate
 )
 write.phyDat(seqs, samples_fasta, format = "fasta")
+
+recon_tree_summary <- list(
+  num_tips = length(recon_tree$tip.label),
+  tree_height = max(node.depth.edgelength(recon_tree)),
+  tree_length = sum(recon_tree$edge.length),
+  fwd_time_first_seq = min(filter(sim_data, psi == 1)$t),
+  fwd_time_last_seq = min(filter(sim_data, psi == max(psi))$t),
+  fwd_time_tmrca =
+    min(filter(sim_data, psi == max(psi))$t) -
+    max(node.depth.edgelength(recon_tree))
+)
+jsonlite::write_json(
+            x = recon_tree_summary,
+            path = recon_tree_stats_json,
+            auto_unbox = T,
+            pretty = TRUE
+          )
 
 ## _____________________________________________________________________________
 

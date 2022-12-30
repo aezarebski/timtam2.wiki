@@ -176,3 +176,17 @@ The plots produced by the provided R script from your analysis should look very
 similar to the ones shown above but not identical. Remember that the MCMC
 samples across parameter space randomly, but while the exact values vary from
 one run to the next, the distribution of these values should be mostly the same.
+
+Finally, we might be interested in some of the summary statistics of the
+reconstructed tree to see how well they have been estimated. If you have run the
+scripts above in order, a JSON file should have been produced which recorded the
+true values from the simulation. The following figure shows the posterior
+marginal distributions of the tree height and length and their true values. Note
+that the tree height is constrained by our assumption about the known origin
+time.
+
+[[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-8-recon-tree.png]]
+
+* Epidemic simulation
+
+The epidemic was simulated using remaster with the model specification [[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/tutorial-8/epidemic-simulation.xml][here]].
