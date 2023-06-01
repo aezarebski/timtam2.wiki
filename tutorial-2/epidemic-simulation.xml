@@ -1,0 +1,27 @@
+<beast version='2.0' namespace='beast.base.inference.parameter:beast.base.inference:remaster'>
+    <run spec="Simulator" nSims="1" >
+        <simulate id="tree" spec="SimulatedTree" >
+            <trajectory id="trajectory" spec="StochasticTrajectory" maxTime="70.0" >
+
+                <population id="X" spec="RealParameter" value="1" />
+                <samplePopulation id="Y" spec="RealParameter" value="0" />
+                <population id="Z" spec="RealParameter" value="0" />
+                <population id="W" spec="RealParameter" value="0" />
+
+                <reaction spec="Reaction" rate="0.185" >X -> 2X</reaction>
+                <reaction spec="Reaction" rate="0.046" >X -> W</reaction>
+                <reaction spec="Reaction" rate="0.008" >X -> Y</reaction>
+                <reaction spec="Reaction" rate="0.046" >X -> Z</reaction>
+
+            </trajectory>
+        </simulate>
+
+        <logger fileName="simulation-output.nexus" mode="tree">
+            <log spec="TypedTreeLogger" tree="@tree" />
+        </logger>
+
+        <logger fileName="simulation-output.traj" >
+            <log idref="trajectory" />
+        </logger>
+    </run>
+</beast>
