@@ -1,5 +1,7 @@
 
-source("./timtamslam.R")
+## install.packages("devtools")
+## devtools::install_github("aezarebski/timtamslam")
+library(timtamslam)
 
 ## Set up the sequence data
 

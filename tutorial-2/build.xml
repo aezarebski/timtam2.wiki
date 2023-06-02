@@ -30,6 +30,7 @@
         </exec>
     </target>
 
+    <target name="mcmc" depends="mcmc2.7.3" />
     <target name="mcmc2.7.3">
         <echo>Running the MCMC sampler...</echo>
         <exec executable="sh">
@@ -79,6 +80,9 @@
     <target name="preprocess">
         <exec executable="Rscript">
             <arg path="pre-processing.R" />
+        </exec>
+        <exec executable="Rscript">
+            <arg path="setup-data-with-times.R" />
         </exec>
     </target>
 
