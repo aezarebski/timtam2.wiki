@@ -7,6 +7,7 @@
 	$ ant remaster -DbeastXML=epidemic-simulation.xml
 	$ ant preprocess
 	$ ant beauti
+	$ ant postprocess
   </description>
 
     <path id="classpath">
@@ -83,6 +84,12 @@
         </exec>
         <exec executable="Rscript">
             <arg path="setup-data-with-times.R" />
+        </exec>
+    </target>
+
+    <target name="postprocess">
+        <exec executable="Rscript">
+            <arg path="postprocessing.R" />
         </exec>
     </target>
 
