@@ -7,6 +7,8 @@ There are instructions for the installation of TimTam [[https://github.com/aezar
 * Tutorials
 
 - [[https://github.com/aezarebski/timtam2/wiki/Constant-Parameters-Canonical][Constant Parameters]] considers a constant parameter birth-death-sampling model.
+- [[https://github.com/aezarebski/timtam2/wiki/Constant-Parameters-Dates][Constant Parameters with calendar dates]] considers a constant parameter
+  birth-death-sampling model where observations have dates: =YYYY-MM-DD=.
 - [[https://github.com/aezarebski/timtam2/wiki/Constant-Parameters-R0][Constant Parameters and R0]] is similar to the tutorial above, but considers an
   alternative parameterisation.
 - [[https://github.com/aezarebski/timtam2/wiki/Constant-Parameters-History][Constant Parameters and historical prevalence]] extends the R0 example above to
