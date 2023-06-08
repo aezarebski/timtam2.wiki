@@ -2,8 +2,9 @@ suppressPackageStartupMessages(library(dplyr))
 suppressPackageStartupMessages(library(purrr))
 library(reshape2)
 library(ggplot2)
-library(jsonlite)
-library(magrittr)
+suppressPackageStartupMessages(library(jsonlite))
+suppressPackageStartupMessages(library(magrittr))
+library(stringr)
 
 read_beast2_log <- function(filename, burn = 0, take_last = NA) {
   y <- read.csv(filename, sep = "\t", comment.char = "#")
@@ -92,14 +93,14 @@ params_fig <- ggplot() +
     data = timtam_post,
     mapping = aes(
       x = value,
-      y = ..density..),
+      y = after_stat(density)),
     binwidth = r0_binwidth, fill = r0_fill_hex,
     colour = my_colours$estimate$dark
   ) +
   geom_vline(
     xintercept = true_r_naught,
     colour = my_colours$truth$dark,
-    size = 1.5
+    linewidth = 1.5
   ) +
   labs(
     x = "Reproduction number",
@@ -140,7 +141,7 @@ if (is.element("TTHistorySizes", names(tmp))) {
   prev_fig <- ggplot() +
     geom_histogram(
       data = prev_df,
-      mapping = aes(x = prevalence, y = ..density..),
+      mapping = aes(x = prevalence, y = after_stat(density)),
       binwidth = prev_binwidth,
       fill = prev_fill_hex,
       colour = my_colours$estimate$dark
@@ -149,7 +150,7 @@ if (is.element("TTHistorySizes", names(tmp))) {
       xintercept = true_final_prev,
       linetype = "solid",
       colour = my_colours$truth$dark,
-      size = 1.5
+      linewidth = 1.5
     ) +
     labs(
       x = "Prevalence",

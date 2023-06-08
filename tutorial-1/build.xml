@@ -7,6 +7,7 @@
 
       Some useful targets include
 
+      - ant setuplib
       - ant simulateepidemic
       - ant preprocess
       - ant beauti
@@ -53,29 +54,28 @@
             <arg line="-overwrite" />
             <arg path="timtam.xml" />
         </exec>
-        <!-- <java fork="true"
-             classname="beast.app.beastapp.BeastMain">
-             <classpath>
-             <path refid="classpath" />
-             </classpath>
-             <arg line="-seed 1"/>
-             <arg path="timtam.xml" />
-             </java> -->
     </target>
 
+    <target name="setuplib" depends="setuplib2.7.3" />
+    <target name="setuplib2.7.3"
+	    depends="get-beast2.7.3,get-tracer1.7.2" />
 
     <target name="get-beast2.6.7">
       <mkdir dir="lib" />
       <get src="https://github.com/CompEvol/beast2/releases/download/v2.6.7/beast.jar" dest="lib/beast.jar" verbose="on" />
     </target>
 
-    <target name="get-beast2.7.1">
-      <mkdir dir="lib" />
-      <get src="https://github.com/CompEvol/beast2/releases/download/v2.7.1/BEAST.v2.7.1.Linux.x86.tgz" dest="lib/BEAST.v2.7.1.Linux.x86.tgz" verbose="on" />
-      <untar src="lib/BEAST.v2.7.1.Linux.x86.tgz" dest="lib/" compression="gzip" />
-      <chmod file="lib/beast/bin/beast" perm="750"/>
-      <chmod file="lib/beast/bin/beauti" perm="750"/>
-      <chmod file="lib/beast/jre/bin/java" perm="750"/>
+    <target name="get-beast2.7.3">
+        <mkdir dir="lib" />
+        <get src="https://github.com/CompEvol/beast2/releases/download/v2.7.3/BEAST.v2.7.3.Linux.x86.tgz"
+	     dest="lib/BEAST.v2.7.3.Linux.x86.tgz"
+	     verbose="on" />
+        <untar src="lib/BEAST.v2.7.3.Linux.x86.tgz"
+	       dest="lib/"
+	       compression="gzip" />
+        <chmod file="lib/beast/bin/beast" perm="750" />
+        <chmod file="lib/beast/bin/beauti" perm="750" />
+        <chmod file="lib/beast/jre/bin/java" perm="750" />
     </target>
 
     <target name="tracer">
