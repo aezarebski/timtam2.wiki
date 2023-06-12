@@ -1,81 +1,96 @@
-<project name="timtam-tutorial-2" basedir="." default="run">
+<?xml version="1.0"?>
+<project name="timtam-dated" basedir=".">
 
-    <property name="lib.dir" value="lib" />
-    <property name="seed" value="1" />
-    <property name="chainLength" value="2000000" />
-    <property name="timtam.xml" value="timtam-analysis.xml" />
-    <property name="timtam.log" value="timtam-posterior-samples.log" />
+  <description>
+        $ ant -p
+        $ ant setuplib
+	$ ant remaster -DbeastXML=epidemic-simulation.xml
+	$ ant preprocess
+	$ ant beauti
+	$ ant postprocess
+  </description>
 
     <path id="classpath">
-        <fileset dir="${lib.dir}" includes="**/*.jar"/>
+        <fileset dir="lib" includes="**/*.jar" />
     </path>
 
-    <target name="mastersimulation">
-        <echo>Running the MASTER simulation...</echo>
-        <java fork="true" classname="beast.app.beastapp.BeastMain">
-            <classpath>
-                <path refid="classpath"/>
-            </classpath>
-            <arg path="simulation.xml" />
-        </java>
-        <echo>Finished the MASTER simulation</echo>
+    <target name="beauti" depends="beauti2.7.3" />
+    <target name="beauti2.7.3">
+        <exec executable="sh">
+            <arg path="lib/beast/bin/beauti" />
+        </exec>
     </target>
 
-    <target name="preprocessing">
-        <echo>Pre-processing simulation data...</echo>
+    <target name="remaster">
+        <echo>Running the remaster simulation defined in ${beastXML}</echo>
+        <exec executable="sh">
+            <arg path="lib/beast/bin/beast" />
+            <arg line="-seed 2" />
+            <arg line="-overwrite" />
+            <arg path="${beastXML}" />
+        </exec>
+    </target>
+
+    <target name="mcmc" depends="mcmc2.7.3" />
+    <target name="mcmc2.7.3">
+        <echo>Running the MCMC sampler...</echo>
+        <exec executable="sh">
+            <arg path="lib/beast/bin/beast" />
+            <arg line="-seed 1" />
+            <arg line="-overwrite" />
+            <arg path="${beastXML}" />
+        </exec>
+    </target>
+
+    <target name="clean">
+        <delete file="fake.txt" />
+    </target>
+
+    <target name="setuplib" depends="setuplib2.7.3" />
+    <target name="setuplib2.7.3"
+	    depends="get-beast2.7.3,get-tracer1.7.2" />
+
+    <target name="tracer">
+        <java fork="true" jar="lib/tracer/lib/tracer.jar">
+        </java>
+    </target>
+
+    <target name="get-tracer1.7.2">
+        <mkdir dir="lib" />
+        <get src="https://github.com/beast-dev/tracer/releases/download/v1.7.2/Tracer_v1.7.2.tgz"
+	     dest="lib/Tracer_v1.7.2.tgz"
+	     verbose="on" />
+        <untar src="lib/Tracer_v1.7.2.tgz"
+	       dest="lib/tracer"
+	       compression="gzip" />
+    </target>
+
+    <target name="get-beast2.7.3">
+        <mkdir dir="lib" />
+        <get src="https://github.com/CompEvol/beast2/releases/download/v2.7.3/BEAST.v2.7.3.Linux.x86.tgz"
+	     dest="lib/BEAST.v2.7.3.Linux.x86.tgz"
+	     verbose="on" />
+        <untar src="lib/BEAST.v2.7.3.Linux.x86.tgz"
+	       dest="lib/"
+	       compression="gzip" />
+        <chmod file="lib/beast/bin/beast" perm="750" />
+        <chmod file="lib/beast/bin/beauti" perm="750" />
+        <chmod file="lib/beast/jre/bin/java" perm="750" />
+    </target>
+
+    <target name="preprocess">
         <exec executable="Rscript">
             <arg path="pre-processing.R" />
         </exec>
-        <echo>Finished pre-processing</echo>
-    </target>
-
-    <target name="makebeastxml">
-        <echo>Making the XML file...</echo>
-        <exec executable="Rscript" >
-            <arg path="populate-xml-template.R" />
-        </exec>
-        <echo>Finished making the XML file</echo>
-    </target>
-
-    <target name="beasttimtam">
-        <echo>Running the BEAST chain for TimTam with the time series...</echo>
-        <java fork="true" classname="beast.app.beastapp.BeastMain">
-            <classpath>
-                <path refid="classpath"/>
-            </classpath>
-            <arg line="-overwrite -seed ${seed} -D &quot;logFileName=${timtam.log},chainLength=${chainLength}&quot;" />
-            <arg path="${timtam.xml}" />
-        </java>
-        <echo>Finished the BEAST chain for TimTam with the time series</echo>
-    </target>
-
-    <target name="postprocessing">
-        <echo>Post-processing the posterior samples...</echo>
         <exec executable="Rscript">
-            <arg path="post-processing.R" />
+            <arg path="setup-data-with-times.R" />
         </exec>
-        <echo>Finished the post-processing</echo>
     </target>
 
-    <target name="setup" depends="mastersimulation,preprocessing,makebeastxml" />
-    <target name="beast" depends="beasttimtam" />
-    <target name="run" depends="setup,beast,postprocessing" />
-
-    <target name="clean">
-        <delete file="simulation-output.nexus" />
-        <delete file="simulation-output.json" />
-        <delete file="tutorial-2-aggregated-occurrences.csv" />
-        <delete file="tutorial-2-aggregated-occurrences.png" />
-        <delete file="tutorial-2-plot-data.json" />
-        <delete file="tutorial-2-sample-sequences.fasta" />
-        <delete file="tutorial-2-tempest.png" />
-        <delete file="tutorial-2-trajectories.png" />
-        <delete file="tutorial-2-marginals.png" />
-        <delete file="tutorial-2-r-naught.png" />
-        <delete file="tutorial-2-prevalence.png" />
-        <delete file="timtam-analysis.xml" />
-        <delete file="timtam-analysis.xml.state" />
-        <delete file="timtam-posterior-samples.log" />
-        <delete file="timtam-posterior-samples.log.trees" />
+    <target name="postprocess">
+        <exec executable="Rscript">
+            <arg path="postprocessing.R" />
+        </exec>
     </target>
+
 </project>
