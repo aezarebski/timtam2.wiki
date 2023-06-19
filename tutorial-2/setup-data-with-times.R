@@ -1,7 +1,7 @@
 
 ## install.packages("devtools")
 ## devtools::install_github("aezarebski/timtamslam")
-library(timtamslam)
+library(timtamslamR)
 
 ## Set up the sequence data
 
@@ -22,7 +22,15 @@ write_fasta(y, "sample-sequences-new-times.fasta")
 ## Set up the occurrence data
 
 p <- get_present(x, y)
+
 z <- read.csv("aggregated-occurrences.csv")
 z <- rename_time_series(p, z)
 write.csv(z, "aggregated-occurrences-new-times.csv",
           row.names=FALSE)
+
+sink("disaster-strings.txt")
+print("Here are the disaster sizes:\n")
+paste(z$size, sep = "", collapse = " ")
+print("Here are the backward-times of the disasters:\n")
+paste(z$bwd_times, sep = "", collapse = " ")
+sink()

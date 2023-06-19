@@ -17,57 +17,61 @@ label in the format =YYYY-MM-DD=.
 
 * Data and model
 
-The dataset and model that we will use are the same as in the [[https://github.com/aezarebski/timtam2/wiki/Constant-Parameters-Canonical][Constant Parameters]] tutorial, but now we will use slightly different data files:
+The dataset and model we will use are the same as in the [[https://github.com/aezarebski/timtam2/wiki/Constant-Parameters-Canonical][Constant Parameters]] tutorial, but now we will use slightly different data files:
 
 - [[https://github.com/aezarebski/timtam2/wiki/tutorial-2/sample-sequences.fasta][sample-sequences.fasta]]
 - [[https://github.com/aezarebski/timtam2/wiki/tutorial-2/aggregated-occurrences.csv][aggregated-occurrences.csv]]
 
-In these files, the sample dates are only known up to a calendar date:
+In these files, the sample dates are given as a calendar date:
 =YYYY-MM-DD=, rather than having an exact time associated with each of
 the sequences.
 
 * Analysis
 
-1. Create a work folder in your computer and download the [[https://github.com/aezarebski/timtam2/wiki/tutorial-2/sample-sequences.fasta][sample-sequences.fasta]] and
+1. Create a new folder in your computer and download the [[https://github.com/aezarebski/timtam2/wiki/tutorial-2/sample-sequences.fasta][sample-sequences.fasta]] and
    [[https://github.com/aezarebski/timtam2/wiki/tutorial-2/aggregated-occurrences.csv][aggregated-occurrences.csv]] files there.
 2. Run the [[https://github.com/aezarebski/timtam2/wiki/tutorial-2/setup-data-with-times.R][setup-data-with-times.R]] to run a preprocessing step that
    distributes the sequenced samples across their date and computes
-   the adjusted times for the time series.
+   the adjusted times for the time series. You should find three new
+   files were produced: =aggregated-occurrences-new-times.csv= and
+   =sample-sequences-new-times.fasta= and =disaster-strings.txt=. A
+   couple of figures will also be generated showing how the sequences
+   have been distributed through time.
 3. Create an XML file using BEAUti.
    1. Load the sequence data into BEAUti
-   2. Parse the tip-dates using the default auto-configured values function. In
-      order for this to work, you will need to adjust the formatter so that it
-      will take everything after the last underscore (i.e. =_=).
+   2. Parse the tip-dates using the default auto-configured values
+      function. You will need to adjust the formatter to take
+      everything after the last underscore (i.e. =_=).
    3. Leave the site model tab with the default values.
    4. Set the clock rate to =0.001= in the clock model tab.
    5. Select the /Tim Tam Model/ on the tree prior tab.
    6. (Optional) set the chain length to a smaller value if you are in a hurry;
       1,000,000 MCMC steps should do.
    7. Save the resulting file as an XML.
-4. *TODO* Include the step here which sets up the time series data.
-5. Now it's time to tweak the XML by opening it in a text editor and making the
-   following edits:
-   - Remove operators relating to the clock rate, as we are working with a known
-     (from the simulation parameters) evolutionary rate. There should be two of
-     these clock operators, you can identify them because they begin with
-     ~<operator id="clock.rate"~.
+5. Now it's time to tweak the XML by opening it in a text editor and
+   making the following edits:
+   - Remove operators relating to the clock rate, as we are working
+     with a known (from the simulation parameters) evolutionary rate.
+     There should be two of these clock operators, you can identify
+     them because they begin with ~<operator id="clock.rate"~.
    - Ensure the =originTime= is set to \(70.0\).
-   - Remove all references to =historySizes= and =historyChecks=, these are used
-     to estimate historical prevalence and are not needed for this example.
-     *WARNING* removing the history size checks will mean that you can't
-     estimate the prevalence, if you are interested in how to do this, read the
-     subsequent tutorials or look at the [[https://github.com/aezarebski/timtam2/wiki/tutorial-2/timtam-attempt-2.xml][timtam.xml]] which still has these included.
-   - Copy and paste the two number series from the R script output as the values
-     of =disasterTimes= and =disasterSizes= respectively, in the TimTam
-     distribution node. You should recognise it by the =id=
-     =TimTam.t:sample-sequences=. This will format the time series of the
-     sampling times and sizes so that they are included properly.
+   - Remove all references to =historySizes= and =historyChecks=,
+     these are used to estimate historical prevalence and are not
+     needed for this example. *WARNING* removing the history size
+     checks will mean that you can't estimate the prevalence, if you
+     are interested in how to do this, read the subsequent tutorials
+     or look at the [[https://github.com/aezarebski/timtam2/wiki/tutorial-2/timtam-attempt-2.xml][timtam.xml]] which still has these included.
+   - Copy and paste the values in =disaster-strings.txt= as the value
+     of the =disasterTimes= and =disasterSizes= nodes respectively, in
+     the TimTam distribution node. You should recognise it by the =id=
+     =TimTam.t:sample-sequences=. This will format the time series of
+     the sampling times and sizes so that they are included properly.
    - The final XML should look like [[https://github.com/aezarebski/timtam2/wiki/tutorial-2/timtam-attempt-2.xml][timtam.xml]]
-6. Run MCMC by executing the XML file on BEAST (you may want to grab a coffee
-   while this is running.)
-7. Plot the results using [[https://github.com/aezarebski/timtam2/wiki/tutorial-2/postprocessing.R][postprocessing.R]]. This will produce two figures
-   similar to the ones shown below, summarising some of the epidemiological
-   estimates from your analysis.
+6. Run MCMC by executing the XML file on BEAST (you may want to grab a
+   coffee while this is running.)
+7. Plot the results using [[https://github.com/aezarebski/timtam2/wiki/tutorial-2/postprocess.R][postprocess.R]]. This will produce two figures
+   similar to the ones shown below, summarising some of the
+   epidemiological estimates from your analysis.
 
 * Results
 
@@ -82,33 +86,40 @@ The next figure shows how these have been distributed to unique times
 
 [[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-2-sequence-times.png]]
 
-By following this tutorial, we have used a multiple sequence alignment and a
-time series of observed (but not sequenced) case data to estimate the basic
-reproduction number of a pathogen and the prevalence of the disease at the time
-of the last observation in our simulated epidemic.
+By following this tutorial, we have used a multiple sequence alignment
+and a time series of observed (but not sequenced) case data to
+estimate the basic reproduction number of a pathogen and the
+prevalence of the disease at the time of the last observation in our
+simulated epidemic.
 
-The first figure shows the posterior distribution of the (basic) reproduction
-number as inferred during your BEAST run. The true value for the reproduction
-number (defined as a known value in the simulation) is shown as a vertical line.
+The first figure shows the posterior distribution of the (basic)
+reproduction number as inferred during your BEAST run. The true value
+for the reproduction number (defined as a known value in the
+simulation) is shown as a vertical line.
 
 [[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-2-marginals.png]]
 
-Note how in the plot, the 95% HPD includes the real value of the basic reproduction
-number. We would expect to recover the true value of an estimated parameter credible
-interval when working with real-world data.
+Note how in the plot, the 95% HPD includes the real value of the basic
+reproduction number. We would expect to recover the true value of an
+estimated parameter credible interval when working with real-world
+data.
 
 If you have run the MCMC with the history size checks included, the
-post-processing will generate a second figure. The second figure shows the
-posterior distribution of the prevalence at the time of the last observation,
-i.e. the number of infectious people at the present time. Recall from the
-observation we made above that this number should be approximately 2250
-infectious cases at that time. How does the estimate from the figure below and
-the estimate from your own analysis compare to the true number of infectious
-cases at this last time point?
+post-processing will generate a second figure. The second figure shows
+the posterior distribution of the prevalence at the time of the last
+observation, i.e. the number of infectious people at the present time.
+Recall from the observation we made above that this number should be
+approximately 2250 infectious cases at that time. How does the
+estimate from the figure below and the estimate from your own analysis
+compare to the true number of infectious cases at this last time
+point?
 
 [[https://raw.githubusercontent.com/wiki/aezarebski/timtam2/images/tutorial-2-prevalence.png]]
 
-The plots produced by the provided R script from your analysis should look very
-similar to the ones shown above but not identical. Remember that the MCMC
-samples across parameter space randomly, but while the exact values vary from
-one run to the next, the distribution of these values should be mostly the same.
+The plots produced by the provided R script from your analysis should
+look very similar to the ones shown above but not identical. Remember
+that the MCMC samples across parameter space randomly, but while the
+exact values vary from one run to the next, the distribution of these
+values should be mostly the same.
+
+#  LocalWords:  BEAUti fasta
