@@ -1,5 +1,8 @@
 #+title: TimTam
 
+There is a companion R package [[https://github.com/aezarebski/timtamslamR][timtamslamR]] designed to help with
+timtam.
+
 * Installation
 
 There are instructions for the installation of TimTam [[https://github.com/aezarebski/timtam2/wiki/Installation][here]].

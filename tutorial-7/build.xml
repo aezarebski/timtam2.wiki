@@ -1,75 +1,54 @@
-<project name="timtam-tutorial-7"
-         basedir=".">
+<?xml version="1.0"?>
+<project name="timtam-history" basedir=".">
 
-    <description>
-      Usage
-      -----
+  <description>
+        $ ant -p
+        $ ant setuplib
+	$ ant remaster -DbeastXML=epidemic-simulation.xml
+	$ ant preprocess
 
-      Some useful targets include
+	-- Analysis starts here
 
-      - ant simulateepidemic
-      - ant preprocess
-      - ant beauti
-      - ant mcmc
-      - ant tracer
-
-    </description>
+	$ ant beauti
+	$ ant mcmc -DbeastXML=timtam.xm
+	$ ant postprocess
+  </description>
 
     <path id="classpath">
-        <fileset dir="lib"
-                 includes="**/*.jar" />
+        <fileset dir="lib" includes="**/*.jar" />
     </path>
 
-    <target name="simulateepidemic">
-        <echo>Running the MASTER simulation...</echo>
-        <exec executable="sh">
-            <arg path="lib/beast/bin/beast" />
-            <arg line="-overwrite" />
-            <arg line="-seed 2" />
-            <arg path="epidemic-simulation.xml" />
-        </exec>
-        <echo>Finished the MASTER simulation</echo>
-    </target>
-
-    <target name="beauti">
+    <target name="beauti" depends="beauti2.7.3" />
+    <target name="beauti2.7.3">
         <exec executable="sh">
             <arg path="lib/beast/bin/beauti" />
         </exec>
     </target>
 
-    <target name="preprocess">
-        <echo>Pre-processing simulation data...</echo>
-        <exec executable="Rscript">
-            <arg path="pre-processing.R" />
+    <target name="remaster">
+        <echo>Running the remaster simulation defined in ${beastXML}</echo>
+        <exec executable="sh">
+            <arg path="lib/beast/bin/beast" />
+            <arg line="-seed 2" />
+            <arg line="-overwrite" />
+            <arg path="${beastXML}" />
         </exec>
-        <echo>Finished pre-processing</echo>
     </target>
 
-    <target name="mcmc">
+    <target name="mcmc" depends="mcmc2.7.3" />
+    <target name="mcmc2.7.3">
         <echo>Running the MCMC sampler...</echo>
         <exec executable="sh">
             <arg path="lib/beast/bin/beast" />
             <arg line="-seed 1" />
             <arg line="-overwrite" />
-            <arg path="timtam.xml" />
+            <arg path="${beastXML}" />
         </exec>
     </target>
 
-    <target name="setuplib" depends="get-beast2.7.1,get-tracer1.7.2" />
-
-    <target name="get-beast2.6.7">
-      <mkdir dir="lib" />
-      <get src="https://github.com/CompEvol/beast2/releases/download/v2.6.7/beast.jar" dest="lib/beast.jar" verbose="on" />
-    </target>
-
-    <target name="get-beast2.7.1">
-      <mkdir dir="lib" />
-      <get src="https://github.com/CompEvol/beast2/releases/download/v2.7.1/BEAST.v2.7.1.Linux.x86.tgz" dest="lib/BEAST.v2.7.1.Linux.x86.tgz" verbose="on" />
-      <untar src="lib/BEAST.v2.7.1.Linux.x86.tgz" dest="lib/" compression="gzip" />
-      <chmod file="lib/beast/bin/beast" perm="750"/>
-      <chmod file="lib/beast/bin/beauti" perm="750"/>
-      <chmod file="lib/beast/jre/bin/java" perm="750"/>
-    </target>
+    <target name="setuplib" depends="setuplib2.7.3" />
+    <target name="setuplib2.7.3"
+	    depends="get-beast2.7.3,get-tracer1.7.2" />
 
     <target name="tracer">
         <java fork="true" jar="lib/tracer/lib/tracer.jar">
@@ -78,18 +57,37 @@
 
     <target name="get-tracer1.7.2">
         <mkdir dir="lib" />
-        <get src="https://github.com/beast-dev/tracer/releases/download/v1.7.2/Tracer_v1.7.2.tgz" dest="lib/Tracer_v1.7.2.tgz" verbose="on" />
-        <untar src="lib/Tracer_v1.7.2.tgz" dest="lib/tracer" compression="gzip" />
+        <get src="https://github.com/beast-dev/tracer/releases/download/v1.7.2/Tracer_v1.7.2.tgz"
+	     dest="lib/Tracer_v1.7.2.tgz"
+	     verbose="on" />
+        <untar src="lib/Tracer_v1.7.2.tgz"
+	       dest="lib/tracer"
+	       compression="gzip" />
     </target>
 
-    <target name="clean">
-        <delete file="aggregated-occurrences.csv" />
-        <delete file="sample-sequences.fasta" />
-        <delete file="tutorial-7-simulation-output.nexus" />
-        <delete file="tutorial-7-simulation-output.json" />
-        <delete file="tutorial-7-simulation-trajectory.png" />
-        <delete file="tutorial-7-marginals.png" />
-        <delete file="tutorial-7-occurrence-time-series.png" />
-        <delete file="tutorial-7-prevalence.png" />
+    <target name="get-beast2.7.3">
+        <mkdir dir="lib" />
+        <get src="https://github.com/CompEvol/beast2/releases/download/v2.7.3/BEAST.v2.7.3.Linux.x86.tgz"
+	     dest="lib/BEAST.v2.7.3.Linux.x86.tgz"
+	     verbose="on" />
+        <untar src="lib/BEAST.v2.7.3.Linux.x86.tgz"
+	       dest="lib/"
+	       compression="gzip" />
+        <chmod file="lib/beast/bin/beast" perm="750" />
+        <chmod file="lib/beast/bin/beauti" perm="750" />
+        <chmod file="lib/beast/jre/bin/java" perm="750" />
     </target>
+
+    <target name="preprocess">
+        <exec executable="Rscript">
+            <arg path="pre-processing.R" />
+        </exec>
+    </target>
+
+    <target name="postprocess">
+        <exec executable="Rscript">
+            <arg path="postprocessing.R" />
+        </exec>
+    </target>
+
 </project>

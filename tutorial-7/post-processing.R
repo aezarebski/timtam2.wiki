@@ -96,7 +96,7 @@ params_fig <- ggplot() +
   geom_vline(
     xintercept = true_r_naught,
     colour = my_colours$truth$dark,
-    size = 1.5
+    linewidth = 1.5
   ) +
   labs(
     x = "Reproduction number",
@@ -150,7 +150,7 @@ prev_fig <- ggplot() +
     data = prev_df,
     mapping = aes(x = time, ymin = lower, ymax = upper),
     colour = my_colours$estimate$light,
-    size = 3
+    linewidth = 3
   ) +
   geom_point(
     data = prev_df,
