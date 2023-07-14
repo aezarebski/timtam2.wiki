@@ -5,17 +5,7 @@ library(reshape2)
 library(ggplot2)
 library(jsonlite)
 library(magrittr)
-
-read_beast2_log <- function(filename, burn = 0, take_last = NA) {
-  y <- read.csv(filename, sep = "\t", comment.char = "#")
-  if (is.na(take_last) & burn >= 0) {
-    return(tail(y, nrow(y) - burn))
-  } else if (!is.na(take_last) & burn == 0) {
-    return(tail(y, take_last))
-  } else {
-    stop("Unsupported arguments given to read_beast2_log.")
-  }
-}
+library(timtamslamR)
 
 ## Define some hex codes to use as a colour scheme. These are from
 ## \code{https://colorbrewer2.org/?type=diverging&scheme=RdYlBu&n=7}
@@ -61,22 +51,27 @@ sim_data <- sim_traj |>
 
 true_final_prev <- tail(sim_data$X, 1)
 
-## Make a figure showing what the posterior distribution of the reproduction
-## number looks like. We use the version of the R0 described on the Parameters
-## wiki page.
+## Make a figure showing what the posterior distribution of the
+## reproduction number looks like. We use the version of the R0
+## described on the Parameters wiki page.
 
-timtam_post <- timtam_log %>%
-  read_beast2_log(burn = num_to_burn) %>%
-  select(TTR0) %>%
+timtam_post <- timtam_log |>
+  read_beast2_log(burn = num_to_burn) |>
+  select(TTR0) |>
   melt(id.vars = c())
 
-## It is a bit messy, but the following fill the histogram bars based on whether
-## the value is in the 95% HPD set.
+## It is a bit messy, but the following fill the histogram bars based
+## on whether the value is in the 95% HPD set.
+##
+## TODO This code can probably be substantially simplified by using
+## the ggdist package which is hosted on the ggplot2 extensions page
+## and is the basis of the tidybayes package.
+##
 r0_hppb <- quantile(timtam_post$value, probs = c(0.025, 0.975))
 r0_value_range <- range(timtam_post$value)
 r0_binwidth <- 0.01
 r0_bin_breaks <-
-  ggplot2:::bin_breaks_width(r0_value_range, width = r0_binwidth)$breaks %>%
+  ggplot2:::bin_breaks_width(r0_value_range, width = r0_binwidth)$breaks |>
                                                                 head(-1)
 r0_fill_hex <- ifelse(
   r0_hppb[1] < r0_bin_breaks & r0_bin_breaks < r0_hppb[2],
@@ -89,7 +84,7 @@ params_fig <- ggplot() +
     data = timtam_post,
     mapping = aes(
       x = value,
-      y = ..density..),
+      y = after_stat(density)),
     binwidth = r0_binwidth, fill = r0_fill_hex,
     colour = my_colours$estimate$dark
   ) +
@@ -110,18 +105,22 @@ ggsave(filename = params_png,
        height = 10.5, width = 14.8,
        units = "cm")
 
-## Make a figure showing what the posterior distribution of the prevalence looks
-## like.
-
-prev_helper <- timtam_log %>%
-  read_beast2_log(burn = num_to_burn) %>%
+## Make a figure showing what the posterior distribution of the
+## prevalence looks like.
+##
+## TODO This code can probably be substantially simplified by using
+## the timtamslamR package to compute the estimates of the history
+## sizes.
+##
+prev_helper <- timtam_log |>
+  read_beast2_log(burn = num_to_burn) |>
   select(starts_with("TTHistory"))
 
-size_summary_1 <- prev_helper$TTHistorySizes.1 %>%
-  quantile(probs = c(0.025, 0.5, 0.975)) %>%
+size_summary_1 <- prev_helper$TTHistorySizes.1 |>
+  quantile(probs = c(0.025, 0.5, 0.975)) |>
   as.numeric()
-size_summary_2 <- prev_helper$TTHistorySizes.2 %>%
-  quantile(probs = c(0.025, 0.5, 0.975)) %>%
+size_summary_2 <- prev_helper$TTHistorySizes.2 |>
+  quantile(probs = c(0.025, 0.5, 0.975)) |>
   as.numeric()
 time_df <- data.frame(point = c("size1", "size2"), time = 70.0 - c(10.0, 0.0))
 
