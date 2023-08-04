@@ -45,6 +45,17 @@ make_record <- function(x) {
     as.data.frame()
 }
 
+if (!file.exists(sim_traj)) {
+  stop(
+    paste0(
+      "The file `",
+      sim_traj,
+      "` does not exist. Please run the simulation ",
+      "before running this script."
+    )
+  )
+}
+
 sim_data <- sim_traj |>
   readLines() |>
   pluck(2) |>
@@ -170,18 +181,26 @@ ggsave(
 
 ## _____________________________________________________________________________
 
-seqs <- read.FASTA("sample-sequences.fasta")
-times <- seqs |> names() |> str_extract("[0-9.]+$") |> as.numeric()
-days <- times |> floor()
+## NOTE that because there are already times attached to the sequences
+## there isn't much to be gained from using timtamslamR to get the
+## present time so we will do it by hand here.
+seq_times <-
+  "sample-sequences.fasta" |>
+  read.FASTA() |>
+  names() |>
+  str_extract("[0-9.]+$") |>
+  as.numeric()
+days <- seq_times |> floor()
 present_day <- max(days)
 curr_day_mask <- days == present_day
-present_hours <- (max(times[curr_day_mask]) - present_day) * 24
+present_hours <- (max(seq_times[curr_day_mask]) - present_day) * 24
 present_val <-
   list(
     date = as.Date("2023-04-05"),
     day_number = present_day,
     hours = present_hours
   )
+
 time_series <- read.csv("aggregated-occurrences.csv")
 time_series$bwd_times <-
   (present_val$day_number + (present_val$hours / 24)) - time_series$time
