@@ -184,11 +184,9 @@ ggsave(
 ## NOTE that because there are already times attached to the sequences
 ## there isn't much to be gained from using timtamslamR to get the
 ## present time so we will do it by hand here.
-seqs <- read.FASTA()
 seq_times <-
   "sample-sequences.fasta" |>
   read.FASTA() |>
-  seqs |>
   names() |>
   str_extract("[0-9.]+$") |>
   as.numeric()

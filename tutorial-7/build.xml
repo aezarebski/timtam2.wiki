@@ -10,7 +10,7 @@
 	-- Analysis starts here
 
 	$ ant beauti
-	$ ant mcmc -DbeastXML=timtam.xm
+	$ ant mcmc -DbeastXML=timtam.xml
 	$ ant postprocess
   </description>
 
@@ -86,7 +86,7 @@
 
     <target name="postprocess">
         <exec executable="Rscript">
-            <arg path="postprocessing.R" />
+            <arg path="post-processing.R" />
         </exec>
     </target>
 
