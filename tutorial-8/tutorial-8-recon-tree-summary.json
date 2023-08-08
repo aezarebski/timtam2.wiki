@@ -2,7 +2,7 @@
   "num_tips": 196,
   "tree_height": 39.8659,
   "tree_length": 2084.6078,
-  "fwd_time_first_seq": 11.3693,
-  "fwd_time_last_seq": 39.9774,
-  "fwd_time_tmrca": 0.1115
+  "fwd_time_first_seq": "2023-08-12 08:51:48",
+  "fwd_time_last_seq": "2023-09-09 23:27:24",
+  "fwd_time_tmrca": "2023-09-09 23:26:44"
 }

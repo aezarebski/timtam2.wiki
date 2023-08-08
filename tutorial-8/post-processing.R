@@ -1,22 +1,13 @@
-suppressPackageStartupMessages(library(dplyr))
-suppressPackageStartupMessages(library(purrr))
-suppressPackageStartupMessages(library(stringr))
+library(dplyr)
+library(purrr)
+library(stringr)
 library(reshape2)
 library(ggplot2)
-suppressPackageStartupMessages(library(cowplot))
+library(cowplot)
 library(jsonlite)
 library(magrittr)
 
-read_beast2_log <- function(filename, burn = 0, take_last = NA) {
-  y <- read.csv(filename, sep = "\t", comment.char = "#")
-  if (is.na(take_last) & burn >= 0) {
-    return(tail(y, nrow(y) - burn))
-  } else if (!is.na(take_last) & burn == 0) {
-    return(tail(y, take_last))
-  } else {
-    stop("Unsupported arguments given to read_beast2_log.")
-  }
-}
+library(timtamslamR)
 
 ## Define some hex codes to use as a colour scheme. These are from
 ## \code{https://colorbrewer2.org/?type=diverging&scheme=RdYlBu&n=7}
@@ -25,7 +16,9 @@ my_colours <- list(
   estimate = list(dark = "#4575b4", light = "#e0f3f8")
 )
 
+timtam_xml <- "timtam.xml"
 timtam_log <- "timtam.log"
+timtam_trees <- "timtam-sample-sequences-timed.trees"
 sim_traj <- "tutorial-8-simulation-output.traj"
 params_png <- "tutorial-8-marginals.png"
 prev_png <- "tutorial-8-prevalence.png"
@@ -150,36 +143,37 @@ ggsave(
   units = "cm"
 )
 
-## Make a figure showing what the posterior distribution of the prevalence looks
-## like.
+my_present <- readRDS("last-sequence.Rds")
+my_units <- "days"
+my_beast2_log <- read_beast2_log(timtam_log, burn = num_to_burn)
+my_beast2_trees <- read_beast2_trees(timtam_trees, burn = num_to_burn)
+my_beast2_model <- read_beast2_xml(timtam_xml, my_present, my_units)
+prev_helper <- total_prevalence_log(my_beast2_log, my_beast2_trees, my_beast2_model)
 
-prev_helper <- timtam_log %>%
-  read_beast2_log(burn = num_to_burn) %>%
-  select(starts_with("TTHistory"))
-
-## TODO This makes a hard-coded assumption about the number of times the
-## prevalence is estimated. It would be better to have some way to do this in
-## response to the data that was read in.
-size_summary_1 <- prev_helper$TTHistorySizes.1 %>%
-  quantile(probs = c(0.025, 0.5, 0.975)) %>%
+## The following is just some boring munging to get the prevalence
+## estimates into a sensible format for plotting.
+size_summary_1 <- prev_helper$TTPrevalence.1 |>
+  quantile(probs = c(0.025, 0.5, 0.975)) |>
   as.numeric()
-size_summary_2 <- prev_helper$TTHistorySizes.2 %>%
-  quantile(probs = c(0.025, 0.5, 0.975)) %>%
+size_summary_2 <- prev_helper$TTPrevalence.2 |>
+  quantile(probs = c(0.025, 0.5, 0.975)) |>
   as.numeric()
-time_df <- data.frame(point = c("size1", "size2"), time = sim_duration - c(10.0, 0.0))
-
+time_df <- data.frame(
+  point = c("size1", "size2"),
+  time = sim_duration - c(10.0, 0.0))
 prev_df <-
   data.frame(
     size1 = size_summary_1,
     size2 = size_summary_2,
     type = c("lower", "mid", "upper")
   ) |>
-  melt(id.vars = "type", variable.name = "point", value.name = "size") |>
+  melt(id.vars = "type",
+       variable.name = "point",
+       value.name = "size") |>
   mutate(point = as.character(point)) |>
   full_join(time_df, by = "point") |>
   select(time, type, size) |>
   dcast(time ~ type, value.var = c("size"))
-
 sim_prev_df <-
   data.frame(
     time = as.numeric(sim_data$t),
@@ -187,12 +181,13 @@ sim_prev_df <-
   )
 
 
-prev_fig <- ggplot() +
+prev_fig <-
+  ggplot() +
   geom_linerange(
     data = prev_df,
     mapping = aes(x = time, ymin = lower, ymax = upper),
     colour = my_colours$estimate$light,
-    size = 3
+    linewidth = 3
   ) +
   geom_point(
     data = prev_df,
@@ -232,8 +227,9 @@ if (file.exists(recon_tree_json)) {
   tree_length_gg <- ggplot() +
     geom_histogram(
       data = timtam_post,
-      mapping = aes(x = Tree.treeLength, y = ..density..),
-      fill = my_colours$estimate$light
+      mapping = aes(x = Tree.treeLength, y = after_stat(density)),
+      fill = my_colours$estimate$light,
+      bins = 20
     ) +
     geom_vline(
       xintercept = recon_tree_summary$tree_length,
@@ -246,8 +242,9 @@ if (file.exists(recon_tree_json)) {
   tree_height_gg <- ggplot() +
     geom_histogram(
       data = timtam_post,
-      mapping = aes(x = Tree.height, y = ..density..),
-      fill = my_colours$estimate$light
+      mapping = aes(x = Tree.height, y = after_stat(density)),
+      fill = my_colours$estimate$light,
+      bins = 20
     ) +
     geom_vline(
       xintercept = recon_tree_summary$tree_height,
