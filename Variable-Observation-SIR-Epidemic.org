@@ -4,7 +4,7 @@ Created by Alexander Zarebski
 
 Last edited using
 - =BEAST v2.7.5=
-- =remaster v1.0.0=
+- =remaster v2.3.0=
 - =timtam v0.4.0=
 - =timtamslamR v0.0.1=
 
