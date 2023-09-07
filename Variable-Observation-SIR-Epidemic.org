@@ -19,7 +19,7 @@ prevalence of infection in a simulated epidemic. The data consists of
 a sequence alignment, [[https://github.com/aezarebski/timtam2/wiki/tutorial-3/sample-sequences.fasta][sample-sequences.fasta]] (which has calendar dated
 sequences) and a time series of daily case counts,
 [[https://github.com/aezarebski/timtam2/wiki/tutorial-3/aggregated-occurrences.csv][aggregated-occurrences.csv]] (again with date shown in calendar dates).
-The difference between this tutorial and [[file:./Variable-Parameters-SIR-Epidemic.org][the last one]] is that here we
+The difference between this tutorial and [[https://github.com/aezarebski/timtam2/wiki/Variable-Parameters-SIR-Epidemic][the last one]] is that here we
 consider the case where surveillance didn't start until 2 weeks after
 the start of the outbreak.
 
