@@ -1,4 +1,4 @@
-#+title: Example: Variable Parameters to Model an SIR Epidemic
+#+title: Example: Variable Parameters to Model an SIR Epidemic Part I
 
 Created by Alexander Zarebski
 

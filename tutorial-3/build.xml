@@ -1,51 +1,85 @@
-<project name="timtam-tutorial-3"
-         basedir=".">
+<?xml version="1.0"?>
+<project name="timtam-tutorial-8" basedir=".">
 
-    <path id="classpath">
-        <fileset dir="lib"
-                 includes="**/*.jar" />
-    </path>
+  <description>
+    0. ant setuplib
+    1. ant simulateepidemic
+    2. ant preprocess
+    3. ant beauti
+    4. ant mcmc -DbeastXML=timtam.xml
+    5. ant postprocess
+  </description>
 
-    <target name="simulateEpidemic">
-        <echo>Running the MASTER simulation...</echo>
-        <java fork="true"
-              classname="beast.app.beastapp.BeastMain">
-            <classpath>
-                <path refid="classpath" />
-            </classpath>
-            <arg path="epidemic-simulation.xml" />
-        </java>
-        <echo>Finished the MASTER simulation</echo>
-    </target>
+  <path id="classpath">
+    <fileset dir="lib" includes="**/*.jar" />
+  </path>
 
-    <target name="preProcess">
-        <echo>Pre-processing simulation data...</echo>
-        <exec executable="Rscript">
-            <arg path="pre-processing.R" />
-        </exec>
-        <echo>Finished pre-processing</echo>
-    </target>
+  <target name="beauti"
+	  description="Run BEAUti">
+    <exec executable="sh">
+      <arg path="lib/beast/bin/beauti" />
+    </exec>
+  </target>
 
-    <target name="mcmc">
-        <echo>Running the MCMC sampler...</echo>
-        <java fork="true"
-              classname="beast.app.beastapp.BeastMain">
-            <classpath>
-                <path refid="classpath" />
-            </classpath>
-            <arg line="-seed 1"/>
-            <arg path="timtam.xml" />
-        </java>
-    </target>
+  <target name="mcmc"
+	  description="Run the MCMC sampler">
+    <exec executable="sh">
+      <arg path="lib/beast/bin/beast" />
+      <arg line="-seed 1" />
+      <arg line="-overwrite" />
+      <arg path="${beastXML}" />
+    </exec>
+  </target>
 
-    <target name="clean">
-        <delete file="aggregated-occurrences.csv" />
-        <delete file="sample-sequences.fasta" />
-        <delete file="tutorial-3-simulation-output.nexus" />
-        <delete file="tutorial-3-simulation-output.json" />
-        <delete file="tutorial-3-simulation-trajectory.png" />
-        <delete file="tutorial-3-marginals.png" />
-        <delete file="tutorial-3-occurrence-time-series.png" />
-        <delete file="tutorial-3-prevalence.png" />
-    </target>
+  <target name="simulateepidemic"
+	  description="Simulate the raw dataset using remaster">
+    <exec executable="sh">
+      <arg path="lib/beast/bin/beast" />
+      <arg line="-seed 2" />
+      <arg line="-overwrite" />
+      <arg path="epidemic-simulation.xml" />
+    </exec>
+    <exec executable="Rscript">
+      <arg path="simulation-processing.R" />
+    </exec>
+  </target>
+
+  <target name="preprocess"
+	  description="Process raw data into BEAUti-ready data">
+    <exec executable="Rscript">
+      <arg path="preprocessing.R" />
+    </exec>
+  </target>
+
+  <target name="postprocess"
+	  description="Generate results figures based on the posterior samples">
+    <exec executable="Rscript">
+      <arg path="postprocessing.R" />
+    </exec>
+  </target>
+
+  <target name="setuplib"
+	  depends="get-beast2.7.5,get-tracer1.7.2"
+	  description="Download the relevant BEASTX tools"/>
+
+  <target name="tracer">
+    <java fork="true" jar="lib/tracer/lib/tracer.jar">
+    </java>
+  </target>
+
+  <target name="get-tracer1.7.2">
+    <mkdir dir="lib" />
+    <get src="https://github.com/beast-dev/tracer/releases/download/v1.7.2/Tracer_v1.7.2.tgz" dest="lib/Tracer_v1.7.2.tgz" verbose="on" />
+    <untar src="lib/Tracer_v1.7.2.tgz" dest="lib/tracer" compression="gzip" />
+  </target>
+
+  <target name="get-beast2.7.5">
+    <mkdir dir="lib" />
+    <get src="https://github.com/CompEvol/beast2/releases/download/v2.7.5/BEAST.v2.7.5.Linux.x86.tgz" dest="lib/BEAST.v2.7.5.Linux.x86.tgz" verbose="on" />
+    <untar src="lib/BEAST.v2.7.5.Linux.x86.tgz" dest="lib/" compression="gzip" />
+    <chmod file="lib/beast/bin/beast" perm="750" />
+    <chmod file="lib/beast/bin/beauti" perm="750" />
+    <chmod file="lib/beast/jre/bin/java" perm="750" />
+  </target>
+
 </project>

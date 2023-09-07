@@ -1,29 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<beast version="2.0" namespace="master:master.model:master.steppers:master.conditions:master.postprocessors:master.outputs">
-    <run spec="InheritanceTrajectory" samplePopulationSizes="true" simulationTime="40.0" seed="2">
-        <model spec="Model" id="model">
-            <population spec="Population" id="S" populationName="S" />
-            <population spec="Population" id="I" populationName="I" />
-            <populationType spec="PopulationType" typeName="R" dim="3" id="R" />
-            <reaction spec="Reaction" reactionName="Infection" rate="0.0001">
-                S + I -&gt; 2I
-            </reaction>
-            <reaction spec="Reaction" reactionName="Recovery" rate="0.1">
-                I -&gt; R[0]
-            </reaction>
-            <reaction spec="Reaction" reactionName="Sampling" rate="0.02">
-                I -&gt; R[1]
-            </reaction>
-            <reaction spec="Reaction" reactionName="Occurrence" rate="0.08">
-                I -&gt; R[2]
-            </reaction>
-        </model>
-        <initialState spec="InitState">
-            <populationSize spec="PopulationSize" population="@S" size="3999" />
-            <lineageSeed spec="Individual" population="@I" />
-        </initialState>
-        <lineageEndCondition spec="LineageEndCondition" nLineages="0" />
-        <output spec="NexusOutput" fileName="tutorial-3-simulation-output.nexus" />
-        <output spec="JsonOutput" fileName="tutorial-3-simulation-output.json" />
+<beast version="2.0" namespace="beast.base.inference.parameter:beast.base.inference:remaster">
+  <run spec="Simulator" nSims="1">
+      <simulate spec="SimulatedTree" id="SIRTree">
+          <trajectory spec="StochasticTrajectory" id="SIRTrajectory" maxTime="40">
+              <population spec="RealParameter" id="S" value="3999" />
+              <population spec="RealParameter" id="I" value="1" />
+              <population spec="RealParameter" id="R" value="0" />
+              <samplePopulation spec="RealParameter" id="psi" value="0" />
+              <population spec="RealParameter" id="omega" value="0" />
+
+              <reaction spec="Reaction" rate="0.0001" > I + S -> I + I </reaction>
+	      <!-- Assume that until day 14 there was no surveillance -->
+              <reaction spec="Reaction" rate="0.20 0.10" changeTimes="14.0" > I -> R </reaction>
+              <reaction spec="Reaction" rate="0.00 0.02" changeTimes="14.0" > I -> psi </reaction>
+              <reaction spec="Reaction" rate="0.00 0.08" changeTimes="14.0" > I -> omega </reaction>
+          </trajectory>
+      </simulate>
+
+      <logger spec="Logger" fileName="tutorial-3-simulation-output.traj" >
+          <log idref="SIRTrajectory" />
+      </logger>
+
+      <logger spec="Logger" mode="tree" fileName="tutorial-3-simulation-output.trees" >
+          <log spec="TypedTreeLogger" tree="@SIRTree" />
+      </logger>
+
     </run>
 </beast>

@@ -15,18 +15,16 @@ There are instructions for the installation of TimTam [[https://github.com/aezar
   parameter birth-death-sampling model where observations have dates:
   =YYYY-MM-DD=.
 - [[https://github.com/aezarebski/timtam2/wiki/Constant-Parameters-R0][Constant Parameters and R0]] is similar to the tutorial above, but
-  considers an alternative parameterisation.
+  considers an alternative parameterization.
 - [[https://github.com/aezarebski/timtam2/wiki/Constant-Parameters-History][Constant Parameters and historical prevalence]] extends the R0 example
   above to include estimation of historical prevalence.
-- [[https://github.com/aezarebski/timtam2/wiki/Variable-Parameters-SIR-Epidemic][Variable Parameters for an SIR Epidemic]] extends the history example
+- [[https://github.com/aezarebski/timtam2/wiki/Variable-Parameters-SIR-Epidemic][Variable Parameters for an SIR Epidemic I]] extends the history example
   above to include estimation with a changing R0 to model an epidemic.
+- [[https://github.com/aezarebski/timtam2/wiki/Variable-Observation-SIR-Epidemic][Variable Parameters for an SIR Epidemic II]] extends the previous
+  example to a model in which there was a delay between the start of
+  the outbreak and the start of surveillance.
 
 While working through the tutorials, it might be helpful to have the [[https://www.beast2.org/xml/index.html][BEAST2 XML documentation]] handy.
-
-** Less polished tutorials
-
-- [[https://github.com/aezarebski/timtam2/wiki/Tutorial-3][Tutorial 3]] simulates an SIR type epidemic and then estimates the effective
-  reproduction number through time based off of both genetic and case data.
 
 * Glossary
 
@@ -39,9 +37,9 @@ Where possible this Wiki should use the terminology outlined in this [[https://g
 - [[https://doi.org/10.1093/sysbio/syac037][Andréoletti /et al/ (2022)]] The Occurrence Birth-Death Process for
   combined-evidence analysis in macroevolution and epidemiology
 
-* Citing TimTam
+* Citing Timtam
 
-If you use TIMTAM as part of research that leads to a publication, we ask that
+If you use Timtam as part of research that leads to a publication, we ask that
 you cite the following article:
 
 Zarebski AE, du Plessis L, Parag KV, Pybus OG (2022) A computationally tractable
