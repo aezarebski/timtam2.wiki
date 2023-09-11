@@ -24,6 +24,8 @@ material may be found in the [[https://github.com/aezarebski/timtam2/issues][iss
 Please try to follow the steps listed below:
 
 1. Implement the new feature on =dev=.
+   - Create an issue on GitHub clearly explaining the goal
+   - Use IntelliJ IDEA, it's the simplest solution
 2. Create a =candidate= branch off of =main=.
 3. Merge =dev= into =candidate= and check that the result is satisfactory:
    - All tests are passing and any new features have a test.
@@ -31,6 +33,7 @@ Please try to follow the steps listed below:
    - If there have been big changes, check the tutorials work
 4. Merge =candidate= into =main= and delete =candidate=.
 5. Create and add a new release to GitHub.
+   - =ant build=
 6. Update the [[https://aezarebski.github.io/timtam/package.xml][package XML file]]
 
 ** Documentation
